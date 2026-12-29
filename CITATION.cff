@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "Black Holes: an open course manual"
+type: dataset
+authors:
+  - family-names: "Ramos Buades"
+    given-names: "Antoni"
+    affiliation: "Departament de Física, Universitat de les Illes Balears"
+    orcid: "https://orcid.org/0000-0002-6874-7421"
+version: "1.0"
+date-released: "2026-12-29"
+license: CC-BY-4.0
+repository-code: "https://github.com/antoniramosbuades/black-holes"
+url: "https://antoniramosbuades.github.io/black-holes/"
+# doi: "10.5281/zenodo.XXXXXXX"   # add the concept DOI after the first Zenodo release
+keywords:
+  - black holes
+  - general relativity
+  - geodesics
+  - Penrose diagrams
+  - Schwarzschild metric
+  - Reissner-Nordström metric
+  - Kerr metric
+  - Penrose process
+  - black hole thermodynamics
+  - open educational resource
+abstract: >-
+  Open course manual for the course "Black Holes" of the Master's degree in Advanced
+  Physics and Applied Mathematics at the Universitat de les Illes Balears. It covers
+  geodesics and symmetries, Penrose diagrams, the Schwarzschild, Reissner-Nordström and
+  Kerr black holes, energy extraction and black hole thermodynamics, with worked examples,
+  exercises with complete solutions and companion Python notebooks.

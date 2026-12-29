@@ -1,0 +1,162 @@
+% ---------------------------------------------------------------------------
+%  Black Holes -- an open course manual
+%  Antoni Ramos Buades, Departament de Fisica, Universitat de les Illes Balears
+%  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+% ---------------------------------------------------------------------------
+% To compile selected chapters only, define \only before loading this file, e.g.
+%   latexmk -pdf -usepretex='\def\only{chapters/ch1-geodesics}' bh-manual.tex
+\documentclass[11pt,a4paper,twoside,openright]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{upquote}   % straight quotes in the programs, so that they can be copied
+\usepackage[a4paper,inner=30mm,outer=25mm,top=28mm,bottom=30mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,mathrsfs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\definecolor{uibblue}{RGB}{0,61,121}
+\definecolor{accent}{RGB}{184,50,42}
+\hypersetup{colorlinks=true,linkcolor=uibblue,citecolor=uibblue,urlcolor=accent,
+  pdftitle={Black Holes: an open course manual},
+  pdfauthor={Antoni Ramos Buades},
+  pdfsubject={Geodesics, Penrose diagrams, Schwarzschild, Reissner-Nordstrom and Kerr black holes, black hole thermodynamics},
+  pdfkeywords={black holes, general relativity, Penrose diagrams, Kerr metric, black hole thermodynamics, open educational resource}}
+
+% ---- headings --------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{uibblue}}{\chaptertitlename\ \thechapter}{16pt}{\Huge}
+\titleformat{\section}{\normalfont\Large\bfseries\color{uibblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage\quad\leftmark}
+\fancyhead[RO]{\small\rightmark\quad\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+% ---- theorem-like environments ---------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{example}[definition]{Example}
+\newtheorem{exercise}{Exercise}[chapter]
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+\crefname{exercise}{Exercise}{Exercises}
+
+\newenvironment{objectives}
+  {\par\medskip\noindent{\bfseries\color{uibblue}Learning objectives.} After this chapter you should be able to:\begin{itemize}}
+  {\end{itemize}\medskip}
+\newenvironment{summary}
+  {\section*{Summary}\markright{\MakeUppercase{Summary}}\begin{itemize}}
+  {\end{itemize}}
+\newenvironment{solution}[1]
+  {\par\medskip\noindent{\bfseries Solution to \cref{#1}.}\ }
+  {\par}
+
+% ---- notation ---------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\order}[1]{\mathcal{O}(#1)}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dv}[2]{\frac{\mathrm{d} #1}{\mathrm{d} #2}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dOm}{\dd\Omega^2}                 % metric of the unit two-sphere
+\newcommand{\Lag}{\mathcal{L}}                 % Lagrangian
+\newcommand{\Ham}{\mathcal{H}}                 % Hamiltonian
+\newcommand{\Lie}{\mathcal{L}}                 % Lie derivative, always with a subscript: \Lie_K
+\newcommand{\scri}{\mathscr{I}}                % null infinity: \scri^+, \scri^-
+\newcommand{\Mirr}{M_{\mathrm{irr}}}
+\newcommand{\OmH}{\Omega_{\mathrm{H}}}
+\let\TH\undefined                          % \TH is the letter Thorn in T1 encoding
+\newcommand{\TH}{T_{\mathrm{H}}}
+\newcommand{\Msun}{M_\odot}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\arctanh}{arctanh}
+\newcommand{\nb}[1]{\texttt{#1}}               % notebook and code names
+
+\ifdefined\only\includeonly{\only}\fi
+
+\begin{document}
+
+% ---- title page ---------------------------------------------------------------
+\frontmatter
+\begin{titlepage}
+  \centering
+  \vspace*{26mm}
+  {\color{uibblue}\rule{\textwidth}{1.2pt}\par\vspace{8mm}}
+  {\Huge\bfseries Black Holes\par}
+  \vspace{5mm}
+  {\Large An open course manual:\\ geodesics, Penrose diagrams, the Schwarzschild, Reissner--Nordstr\"om and Kerr solutions, and black hole thermodynamics\par}
+  \vspace{8mm}
+  {\color{uibblue}\rule{\textwidth}{1.2pt}\par}
+  \vspace{16mm}
+  {\Large Antoni Ramos Buades\par}
+  \vspace{3mm}
+  {\large Departament de F\'isica\\ Universitat de les Illes Balears\par}
+  \vfill
+  \IfFileExists{figures/cover.pdf}{\includegraphics[width=0.72\textwidth]{figures/cover.pdf}\par}{}
+  \vfill
+  {\large Version 1.0 \quad December 2026\par}
+  \vspace{4mm}
+  {\small Companion material for the course \emph{Black Holes}\\ (Master's degree in Advanced Physics and Applied Mathematics, UIB)\par}
+\end{titlepage}
+
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{Black Holes. An open course manual}\\
+Antoni Ramos Buades (ORCID: \href{https://orcid.org/0000-0002-6874-7421}{0000-0002-6874-7421})\\
+Departament de F\'isica, Universitat de les Illes Balears, Palma, Spain\\[2mm]
+Version 1.0, December 2026.\\[2mm]
+\noindent\textbf{Licence.} \copyright\ 2026 Antoni Ramos Buades. This work is licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). You are free to share and adapt it for any purpose, provided you give appropriate credit, link to the licence and indicate whether changes were made. Licence text: \url{https://creativecommons.org/licenses/by/4.0/}.\\[2mm]
+\noindent\textbf{How to cite.} A.~Ramos Buades, \emph{Black Holes: an open course manual}, version 1.0, Universitat de les Illes Balears (2026). DOI: to be assigned on deposit.\\[2mm]
+\noindent\textbf{Source files and companion notebooks.} The LaTeX sources, the figures with the Python scripts that generate them, and the Jupyter notebooks that reproduce the computations of this manual are distributed with it in the same repository.\\[2mm]
+\noindent\textbf{Errata.} Corrections and suggestions are welcome through the issue tracker of the repository or by e-mail to the author.
+\vspace*{\fill}
+\cleardoublepage
+
+\tableofcontents
+\include{chapters/preface}
+
+\mainmatter
+\include{chapters/ch1-geodesics}
+\include{chapters/ch2-penrose}
+\include{chapters/ch3-schwarzschild}
+\include{chapters/ch4-rn}
+\include{chapters/ch5-kerr}
+\include{chapters/ch6-energy}
+\include{chapters/ch7-thermo}
+
+\appendix
+\include{chapters/solutions}
+
+\backmatter
+\include{chapters/bibliography}
+
+\end{document}

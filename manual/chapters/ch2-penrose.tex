@@ -1,0 +1,349 @@
+\chapter{Penrose diagrams}\label{ch:penrose}
+
+\begin{objectives}
+  \item define a conformal transformation and prove that it preserves the light cones and the null geodesics;
+  \item introduce null coordinates in Minkowski spacetime, compactify them and derive the rescaled metric;
+  \item draw the Penrose diagram of Minkowski spacetime, identify $i^\pm$, $i^0$ and $\scri^\pm$, and place on it light rays, world lines and curves of constant $t$ and $r$;
+  \item say what each point of a diagram represents and read off causal pasts and futures;
+  \item define the event horizon as the boundary of the past of $\scri^+$;
+  \item analyse the horizon of a uniformly accelerated observer, a model for the black hole horizon.
+\end{objectives}
+
+% =============================================================================
+\section{What we want from a picture}\label{sec:pen-why}
+
+Most questions about black holes are questions about causality. Can a signal sent from here reach a distant observer? Which events does a falling particle see before it reaches the singularity? The answers depend only on the light cones, and we would like to read them from a drawing. An ordinary spacetime diagram has two defects for this purpose. The first is that spacetime is infinite and the sheet of paper is not, so ``escaping to infinity'' happens outside the picture. The second is that in general coordinates the light cones change their shape from point to point, and following a light ray requires solving a differential equation.
+
+A \emph{Penrose diagram} (also called a conformal or Carter--Penrose diagram) corrects both. It is a drawing of the whole spacetime, including its infinity, on a finite region of the plane, in which radial light rays are always straight lines at $45^\circ$. It is obtained in two steps:
+\begin{enumerate}
+  \item a change of coordinates adapted to the light rays, which brings infinity to a finite coordinate distance;
+  \item a \emph{conformal transformation}, a rescaling of the metric that removes the factors that diverge at infinity without altering the light cones.
+\end{enumerate}
+The price is that distances and times are distorted, very strongly near the edges. The diagram keeps the causal structure and gives up the rest. We construct it here for the simplest spacetime and use it in the following chapters for each black hole.
+
+% =============================================================================
+\section{Conformal transformations}\label{sec:pen-conformal}
+
+\begin{definition}[Conformal transformation]\label{def:pen-conformal}
+Two metrics $g_{ab}$ and $\tilde g_{ab}$ on the same manifold are \emph{conformally related} if
+\begin{equation}\label{eq:pen-conformal}
+  \tilde g_{ab}(x)=\Omega^2(x)\,g_{ab}(x) ,
+\end{equation}
+where $\Omega(x)>0$ is a smooth function, the \emph{conformal factor}. The replacement of $g$ by $\tilde g$ is a conformal transformation.
+\end{definition}
+
+This is not a change of coordinates. The points keep their labels and the distances between them change: all lengths and times at the point $x$ are multiplied by the same number $\Omega(x)$. The curvature of $\tilde g$ is in general different, and if $g$ is a solution of Einstein's equations in vacuum, $\tilde g$ usually is not. We use it only as an auxiliary metric. What survives is the content of the next proposition.
+
+\begin{proposition}\label{prop:pen-null}
+Let $\tilde g_{ab}=\Omega^2g_{ab}$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item every vector has the same causal character (timelike, null or spacelike) with respect to both metrics, so the light cones coincide;
+  \item the null geodesics of $g$ and $\tilde g$ are the same curves. If $\lambda$ is an affine parameter for $g$, an affine parameter for $\tilde g$ is given by $\dd\tilde\lambda=\Omega^2\,\dd\lambda$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\tilde g_{ab}v^av^b=\Omega^2\,g_{ab}v^av^b$ has the same sign as $g_{ab}v^av^b$, or vanishes with it.
+
+(ii) Let $x^a(\lambda)$ be a null geodesic of $g$. With $\dot x^a=\dd x^a/\dd\lambda$ and $p_a=g_{ab}\dot x^b$, \cref{eq:geo-pdot} says that $\dot p_a=\frac12\,\partial_ag_{bc}\,\dot x^b\dot x^c$. Parametrise the same curve by $\tilde\lambda$. Its tangent is $\dd x^a/\dd\tilde\lambda=\Omega^{-2}\dot x^a$, and its momentum with respect to $\tilde g$ is
+\[
+  \tilde p_a = \Omega^2g_{ab}\,\Omega^{-2}\dot x^b = p_a .
+\]
+The left-hand side of the geodesic equation for $\tilde g$ is therefore $\dd\tilde p_a/\dd\tilde\lambda=\Omega^{-2}\dot p_a$. The right-hand side is
+\[
+  \frac12\,\partial_a\big(\Omega^2g_{bc}\big)\,\Omega^{-4}\,\dot x^b\dot x^c
+  = \Omega^{-2}\,\frac12\,\partial_ag_{bc}\,\dot x^b\dot x^c+\Omega^{-3}\,\partial_a\Omega\;g_{bc}\,\dot x^b\dot x^c .
+\]
+The last term vanishes because the curve is null, and the two sides are equal.
+\end{proof}
+
+For a timelike curve the last term does not vanish, and the free fall of massive particles is \emph{not} preserved. A timelike world line is still timelike in the diagram, but whether it is a geodesic can only be decided with the original metric.
+
+Two-dimensional metrics are special. The null directions of a surface form two families of curves, which can be labelled by two functions $u$ and $v$. In these \emph{null coordinates} $\dd s^2=-F(u,v)\,\dd u\,\dd v$, since $\dd s^2$ must vanish when either of them is constant. This is the flat metric multiplied by a function, so every two-dimensional spacetime is locally conformal to flat space. A spherically symmetric spacetime reduces to a surface, with coordinates $t$ and $r$, at each point of which there is a sphere. This is why its causal structure can be drawn faithfully on paper.
+
+% =============================================================================
+\section{Minkowski spacetime}\label{sec:pen-minkowski}
+
+\subsection{Null coordinates}
+
+We start from flat spacetime in spherical coordinates, $x=r\sin\theta\cos\phi$, $y=r\sin\theta\sin\phi$, $z=r\cos\theta$:
+\begin{equation}\label{eq:pen-minkowski}
+  \dd s^2=-\dd t^2+\dd r^2+r^2\,\dOm ,\qquad \dOm=\dd\theta^2+\sin^2\theta\,\dd\phi^2 .
+\end{equation}
+Radial light rays, with $\theta$ and $\phi$ constant, satisfy $\dd t=\pm\dd r$. They are the lines $t=r+c_1$, which are \emph{outgoing}, and $t=-r+c_1$, which are \emph{ingoing}. We take the constants as new coordinates,
+\begin{equation}\label{eq:pen-null}
+  \left.\begin{aligned}u&=t-r\\ v&=t+r\end{aligned}\right\}\qquad\Longleftrightarrow\qquad
+  \left\{\begin{aligned}t&=\tfrac12(v+u)\\ r&=\tfrac12(v-u)\end{aligned}\right.
+\end{equation}
+so that $u=$ const along outgoing and $v=$ const along ingoing rays. Since $\dd t^2-\dd r^2=(\dd t-\dd r)(\dd t+\dd r)=\dd u\,\dd v$,
+\begin{equation}\label{eq:pen-metric-uv}
+  \dd s^2=-\dd u\,\dd v+\tfrac14(v-u)^2\,\dOm .
+\end{equation}
+What is the domain of these coordinates? The time $t$ takes all real values but $r\ge0$, and therefore
+\begin{equation}\label{eq:pen-domain}
+  -\infty<u\le v<\infty .
+\end{equation}
+In the plane of \cref{fig:pen-null} the $u$ and $v$ axes are at $45^\circ$, and spacetime is the half-plane $v\ge u$ to the right of the axis $r=0$. The other half of the plane does not represent anything.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pen_null.pdf}
+  \caption{Left: the $(t,r)$ plane of Minkowski spacetime with the null axes $u$ and $v$. Spacetime is the shaded part, $v>u$. Solid lines of slope $+1$ are outgoing radial light rays; dashed lines of slope $-1$ are ingoing. Right: the function $\arctan$, which maps the real line to the interval $(-\frac\pi2,\frac\pi2)$.}
+  \label{fig:pen-null}
+\end{figure}
+
+\subsection{Bringing infinity to a finite distance}
+
+We now need a function that maps the real line to a finite interval. It must be applied to $u$ and $v$ \emph{separately}: if $\tilde u$ depends only on $u$, and $\tilde v$ only on $v$, then the lines of constant $\tilde u$ and $\tilde v$ are still the light rays. We choose
+\begin{equation}\label{eq:pen-arctan}
+  \tilde u=\arctan u ,\qquad \tilde v=\arctan v ,\qquad \tilde u,\tilde v\in\Big(-\frac\pi2,\frac\pi2\Big) ,
+\end{equation}
+(with $u$ and $v$ measured in some unit of length). The arctangent is increasing, so the condition $v\ge u$ becomes $\tilde v\ge\tilde u$. Differentiating $u=\tan\tilde u$ and $v=\tan\tilde v$,
+\[
+  \dd u\,\dd v=\frac{\dd\tilde u\,\dd\tilde v}{\cos^2\tilde u\,\cos^2\tilde v} ,\qquad
+  v-u=\tan\tilde v-\tan\tilde u=\frac{\sin(\tilde v-\tilde u)}{\cos\tilde u\,\cos\tilde v} ,
+\]
+and \cref{eq:pen-metric-uv} becomes
+\begin{equation}\label{eq:pen-metric-compact}
+  \dd s^2=\frac1{4\cos^2\tilde u\,\cos^2\tilde v}\Big[{-}4\,\dd\tilde u\,\dd\tilde v+\sin^2(\tilde v-\tilde u)\,\dOm\Big] .
+\end{equation}
+Nothing has been lost so far; this is flat spacetime in other coordinates. Finally we return to a time and a radial coordinate,
+\begin{equation}\label{eq:pen-TR}
+  T=\tilde v+\tilde u ,\qquad R=\tilde v-\tilde u ,\qquad 0\le R<\pi ,\qquad \abs T<\pi-R ,
+\end{equation}
+for which $4\,\dd\tilde u\,\dd\tilde v=\dd T^2-\dd R^2$ and $2\cos\tilde u\cos\tilde v=\cos T+\cos R$. The result is
+\begin{equation}\label{eq:pen-metric-TR}
+  \dd s^2=\frac{1}{\Omega^2}\,\dd\tilde s^2 ,\qquad
+  \dd\tilde s^2=-\dd T^2+\dd R^2+\sin^2\!R\;\dOm ,\qquad \Omega=\cos T+\cos R .
+\end{equation}
+All the information about distances to infinity is in the factor $\Omega^{-2}$, which diverges at the edges $T=\pm(\pi-R)$ of the domain. The metric $\dd\tilde s^2=\Omega^2\dd s^2$ is conformally related to the physical one, and it is perfectly regular there. We may \emph{add} the edges to the spacetime as a boundary. By \cref{prop:pen-null}, light behaves in the same way in both metrics.
+
+\subsection{The diagram and its infinities}
+
+The Penrose diagram is the $(R,T)$ plane with $T$ vertical, drawn with the flat metric $-\dd T^2+\dd R^2$. Its domain~\labelcref{eq:pen-TR} is the triangle of \cref{fig:pen-minkowski}. Inverting the transformations, the curves of constant $t$ and $r$ follow from (\cref{exr:pen-coordinates})
+\begin{equation}\label{eq:pen-tr-inverse}
+  t=\frac{\sin T}{\cos T+\cos R} ,\qquad r=\frac{\sin R}{\cos T+\cos R} .
+\end{equation}
+
+\begin{figure}[t]
+  \begin{minipage}[t]{0.475\textwidth}
+  \centering
+  \includegraphics[height=100mm]{figures/pen_minkowski.pdf}
+  \caption{Penrose diagram of Minkowski spacetime, computed from \cref{eq:pen-arctan,eq:pen-TR}. Solid: spheres of constant $r=0.25$, $0.5$, $1$, $2$, $4$. Dashed: hypersurfaces of constant $t$, with the values given on the left. All the solid curves go from $i^-$ to $i^+$ and all the dashed ones end at $i^0$.}
+  \label{fig:pen-minkowski}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+  \centering
+  \includegraphics[height=100mm]{figures/pen_rays.pdf}
+  \caption{Light rays and a massive particle in Minkowski spacetime. Solid lines: outgoing radial rays, which end at $\scri^+$. Dashed: ingoing rays, which start at $\scri^-$. The thick ray passes through the centre. The world line $\gamma_P$ starts at $i^-$ and is steeper than $45^\circ$ everywhere. The shaded region is the causal past of $P$, limited by its past light cone.}
+  \label{fig:pen-rays}
+  \end{minipage}
+\end{figure}
+
+Except on the axis, each point of the diagram represents a two-dimensional sphere of radius $r(T,R)$. The left side of the triangle is the axis $r=0$, where the sphere reduces to a point. It is not a boundary of spacetime, only the place where the diagram has been folded. The other sides and the vertices are at infinity, and the limits of $\arctan$ tell us what each of them means.
+
+\begin{description}[leftmargin=1.2em,itemsep=3pt]
+  \item[Future timelike infinity $i^+$,] the vertex $T=\pi$, $R=0$. Here $u,v\to+\infty$. It is reached as $t\to\infty$ at any fixed $r$, and it is the end point of the world line of every free massive particle.
+  \item[Past timelike infinity $i^-$,] the vertex $T=-\pi$, $R=0$, with $u,v\to-\infty$. All free massive particles come from it.
+  \item[Spacelike infinity $i^0$,] the vertex $T=0$, $R=\pi$, with $u\to-\infty$ and $v\to+\infty$. It is reached as $r\to\infty$ at fixed $t$.
+  \item[Future null infinity $\scri^+$] (read ``scri plus''), the upper edge $T=\pi-R$, where $\tilde v=\pi/2$ and $\tilde u$ is finite. Outgoing light rays, $\tilde u=$ const, end here.
+  \item[Past null infinity $\scri^-$,] the lower edge $T=-(\pi-R)$, where $\tilde u=-\pi/2$ and $\tilde v$ is finite. Ingoing light rays, $\tilde v=$ const, start here.
+\end{description}
+
+The direction of the light rays thus gives the boundary its meaning. The two null edges are three-dimensional: $\scri^+$ is the product of a line, with coordinate $u$, and a sphere of directions. A distant astronomer who records a signal is, to an excellent approximation, sitting at $\scri^+$, and the clock reading at the detector is the \emph{retarded time} $u$ up to a constant. This is where the energy radiated in gravitational waves is defined and where the waveforms are extracted (\cref{exr:pen-scri}). In contrast, $i^+$, $i^-$ and $i^0$ are single points of the compactified spacetime, since the radius $\sin R$ of the sphere in the metric $\dd\tilde s^2$ is zero there.
+
+\Cref{fig:pen-rays} adds light rays and a particle. Four features deserve attention.
+
+\emph{Light rays are parallel to the $\tilde u$ and $\tilde v$ directions}, at $45^\circ$ to the axes, everywhere in the diagram. An ingoing ray leaves $\scri^-$, reaches the axis and continues as an outgoing ray towards $\scri^+$. It seems to be reflected, but it has only passed through the centre and come out on the other side, at the antipodal angles.
+
+\emph{Massive particles move at less than $45^\circ$ from the vertical.} Non-radial light rays do too: from $\dd\tilde s^2=0$ we have $\dd T^2-\dd R^2=\sin^2\!R\,\dOm\ge0$, so only radial light has slope exactly $\pm1$. Any causal curve, projected on the diagram, is at least as steep as $45^\circ$.
+
+\emph{Free particles end at $i^+$, but accelerated ones may not.} A particle whose acceleration never stops can approach the speed of light and arrive at a point of $\scri^+$. We shall meet one in \cref{sec:pen-rindler}.
+
+\emph{The causal past of an event $P$} is obtained by drawing the two lines at $45^\circ$ downwards from $P$. It is the region $\tilde u\le\tilde u_P$, $\tilde v\le\tilde v_P$. Everything that has been able to influence $P$, including its whole world line $\gamma_P$ up to that moment, is in it.
+
+
+\begin{remark}\label{rem:pen-spheres}
+A point of the shaded region stands for a whole sphere, and one may ask whether all of it is in the past of $P$. An event at $(t,r)$ whose direction makes an arbitrary angle with that of $P$ is at a distance between $\abs{r-r_P}$ and $r+r_P$. Hence at least one point of the sphere can send a signal to $P$ if $u\le u_P$ and $v\le v_P$, which is the shaded region, and all of them can if $v\le u_P$, which is the part of the region below the ray that arrives at $P$ through the centre. The diagram gives the past of the \emph{sphere} represented by $P$. For the purposes of this manual the distinction is not important.
+\end{remark}
+
+% =============================================================================
+\section{The Einstein static universe}\label{sec:pen-einstein}
+
+The rescaled metric~\labelcref{eq:pen-metric-TR} has an interpretation of its own. The spatial part $\dd R^2+\sin^2\!R\,\dOm$, with $0\le R\le\pi$, is the metric of a three-dimensional sphere of unit radius: $R$ is the polar angle measured from one pole, and the spheres $R=$ const grow up to $R=\pi/2$ and shrink again to a point at $R=\pi$. With $-\infty<T<\infty$, $\dd\tilde s^2$ describes a static universe whose space is a three-sphere. It is called the \emph{Einstein static universe}, after the cosmological model that Einstein proposed in 1917. Only part of it is needed here: \emph{Minkowski spacetime is conformal to the region $\abs T<\pi-R$ of the Einstein static universe}.
+
+If we keep only $T$ and $R$ and let $R$ run over the great circle $-\pi<R\le\pi$, the Einstein universe is a cylinder, and Minkowski spacetime is a diamond wrapped around it (\cref{fig:pen-einstein}). The picture explains why $i^0$ is a point. The two lateral corners of the diamond meet on the back of the cylinder, at the pole $R=\pi$ opposite to the origin. It also shows that $\scri^+$ is the future light cone of $i^0$: the rays that leave $i^0$ in all directions come together again at $i^+$. This construction, due to Penrose, is the starting point for the general definition of an \emph{asymptotically flat} spacetime as one that can be completed with a boundary like that of Minkowski \cite{Wald,HawkingEllis}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.37\textwidth]{figures/pen_einstein.pdf}
+  \caption{Minkowski spacetime (shaded) in the Einstein static universe. The points $R$ and $-R$ belong to the same two-sphere, of radius $\sin\abs R$. On the surface of the cylinder light rays are at $45^\circ$ to the axis. The thick lines are $\scri^\pm$, dashed where they run behind. They meet at $i^0$, on the back.}
+  \label{fig:pen-einstein}
+\end{figure}
+
+% =============================================================================
+\section{Causal pasts and the event horizon}\label{sec:pen-horizon}
+
+We can now say precisely what a black hole is. For a set $S$ of events, or of points of the boundary, let $J^-(S)$ be its \emph{causal past}: the set of events from which some future-directed causal curve (timelike or null) reaches $S$. The causal future $J^+(S)$ is defined in the same way with the time reversed. An event can send a signal to the distant observers if and only if it belongs to $J^-(\scri^+)$.
+
+\begin{definition}[Black hole and event horizon]\label{def:pen-horizon}
+In an asymptotically flat spacetime $\mathcal M$, the \emph{black hole region} is the set of events that cannot send signals to future null infinity,
+\begin{equation}\label{eq:pen-horizon}
+  \mathcal B=\mathcal M\setminus J^-(\scri^+) .
+\end{equation}
+The \emph{event horizon} $\mathcal H^+$ is its boundary in $\mathcal M$, that is, the boundary of the past of $\scri^+$.
+\end{definition}
+
+In Minkowski spacetime every event has an outgoing light ray that ends at $\scri^+$. The past of $\scri^+$ is everything and there is no black hole. In a diagram the test takes seconds: from the upper end of $\scri^+$, that is, from $i^+$, draw the line at $45^\circ$ downwards and to the left. If it enters the spacetime it is the horizon, and what lies above it is the black hole. In Minkowski spacetime $i^+$ is on the axis and there is nothing to its left. In the diagram of a black hole there is a triangle there.
+
+Three consequences of the definition will be important.
+
+\emph{The event horizon is a null hypersurface.} It is generated by light rays that remain on it for ever, neither escaping to infinity nor falling inside \cite{HawkingEllis}. It can be crossed only in one direction.
+
+\emph{It is a global concept.} To decide whether an event is inside a black hole, the entire future of the spacetime must be known. No local measurement can detect the crossing of the horizon. In \cref{exr:pen-shell} an event horizon forms and grows in a region that is still perfectly flat.
+
+\emph{It does not depend on the observer.} The set $\scri^+$ refers to all the distant observers together. One can also define a horizon for a particular world line $\gamma$, the boundary of $J^-(\gamma)$, which separates the events that this observer will be able to see at some time from those that will always remain invisible. Such a horizon can exist even in flat spacetime, as the next section shows.
+
+\paragraph{How to read a Penrose diagram.} The rules we have found are valid for all the diagrams of this manual:
+\begin{enumerate}
+  \item each point is a two-sphere, unless the caption says otherwise;
+  \item radial light rays are lines at $45^\circ$, and every causal curve is at least as steep as they are;
+  \item the future of an event lies between the two lines at $45^\circ$ drawn upwards from it, and its past between the two drawn downwards;
+  \item a vertical or steep boundary is timelike, a horizontal or flat one is spacelike, and a boundary at $45^\circ$ is null; a spacelike boundary in the future cannot be avoided, a timelike one can;
+  \item an event is outside the black hole if a line at $45^\circ$ drawn upwards from it reaches $\scri^+$;
+  \item lengths and times \emph{cannot} be read from the drawing, since a finite distance near the edge represents an infinite interval.
+\end{enumerate}
+
+% =============================================================================
+\section{Worked example: the horizon of an accelerated observer}\label{sec:pen-rindler}
+
+Before studying a black hole we analyse a horizon in flat spacetime. The calculation uses only special relativity, and almost every formula has a counterpart in \cref{ch:schwarzschild}.
+
+Consider motion in the $x$ direction and suppress $y$ and $z$. The coordinate $x$, unlike $r$, takes all real values, and with $u=t-x$, $v=t+x$ there is no restriction $v\ge u$. The compactified spacetime is the complete diamond of \cref{fig:pen-rindler}, in which each point represents a plane. There is one $\scri^+$ on the right, for light that moves to the right, and another one on the left.
+
+\paragraph{The observer.} A rocket has constant proper acceleration $\alpha$: the crew feel a constant weight. Its world line is the hyperbola
+\begin{equation}\label{eq:pen-hyperbola}
+  t=\frac1\alpha\sinh\alpha\tau ,\qquad x=\frac1\alpha\cosh\alpha\tau ,\qquad x^2-t^2=\frac1{\alpha^2} ,
+\end{equation}
+where $\tau$ is the proper time. Indeed $\dot t=\cosh\alpha\tau$ and $\dot x=\sinh\alpha\tau$ satisfy $-\dot t^2+\dot x^2=-1$, and the acceleration $\ddot x^a=\alpha(\sinh\alpha\tau,\cosh\alpha\tau)$ has length $\alpha$. In null coordinates
+\begin{equation}\label{eq:pen-rindler-uv}
+  u=-\frac1\alpha\,\e^{-\alpha\tau} ,\qquad v=\frac1\alpha\,\e^{\alpha\tau} .
+\end{equation}
+As $\tau\to\infty$, $v\to\infty$ but $u\to0$. The observer does not go to $i^+$. The world line ends at the point $\tilde u=0$ in the middle of $\scri^+$.
+
+\paragraph{The horizon.} The past of the whole world line is therefore the region $u<0$. The events with $u=t-x>0$ will never be seen from the rocket, however long the crew wait, and the null line $t=x$ is their \emph{future horizon}. In the same way they can never send signals to the region $v<0$. The two lines divide the diamond into four regions: I, where the rocket is; II, in its future but invisible to it; I$'$, with no causal contact with it in either direction; and II$'$, from which it can receive signals but where it cannot send them. The maximal extension of the Schwarzschild black hole has four regions with the same causal relations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.64\textwidth]{figures/pen_rindler.pdf}
+  \caption{Penrose diagram of the $(t,x)$ plane of flat spacetime with $\alpha=1$. The accelerated observer (thick vertical line) stays in region I and ends at the middle of $\scri^+$. The thin curves are other world lines $x^2-t^2=$ const; dotted lines: $\eta=$ const. The inertial observer at $x=1/\alpha$ (dash-dotted) crosses the horizon $t=x$ and sends light signals before that at $\alpha t=0.35$, $0.65$ and $0.85$.}
+  \label{fig:pen-rindler}
+\end{figure}
+
+\paragraph{A freeze at the horizon.} At $t=0$, when the rocket is momentarily at rest, someone steps out and stays at $x=1/\alpha$. From the point of view of the crew, this inertial observer falls. A clock carried by the inertial observer shows the time $t$, and light signals are sent to the rocket. A signal emitted at $t_{\rm e}$ travels along $u=t_{\rm e}-1/\alpha$ and by \cref{eq:pen-rindler-uv} it is received at the proper time $\tau$ given by
+\begin{equation}\label{eq:pen-freeze}
+  1-\alpha t_{\rm e}=\e^{-\alpha\tau}\qquad\Longrightarrow\qquad \tau=-\frac1\alpha\ln(1-\alpha t_{\rm e}) .
+\end{equation}
+The inertial observer crosses the horizon at $t_{\rm e}=1/\alpha$ and notices nothing special. The crew receive the signals with increasing delays, and the one from $t_{\rm e}=1/\alpha$ never arrives. They see the inertial observer approach the horizon more and more slowly without ever reaching it. The frequency of the light is reduced by
+\begin{equation}\label{eq:pen-rindler-redshift}
+  \frac{\nu_{\rm rec}}{\nu_{\rm em}}=\dv{t_{\rm e}}{\tau}=\e^{-\alpha\tau} ,
+\end{equation}
+so the image fades exponentially, on the time scale $1/\alpha$. For an acceleration equal to that on the surface of the Earth, $1/\alpha=c/g=0.97$~years, and the horizon is at $c^2/g=0.97$ light-years behind the rocket.
+
+\paragraph{Bad coordinates at a good place.} Coordinates adapted to the rocket are
+\begin{equation}\label{eq:pen-rindler-coordinates}
+  u=-\frac1\alpha\,\e^{-\alpha(\eta-\zeta)} ,\qquad v=\frac1\alpha\,\e^{\alpha(\eta+\zeta)} ,\qquad
+  -\dd u\,\dd v=\e^{2\alpha\zeta}\,(-\dd\eta^2+\dd\zeta^2) .
+\end{equation}
+The rocket is at rest at $\zeta=0$, where $\eta=\tau$. The metric does not depend on $\eta$, and $\partial_\eta=\alpha\,(x\,\partial_t+t\,\partial_x)$ is the boost Killing vector of \cref{ex:geo-flat-killing}. These are the \emph{Rindler coordinates}. They cover only region I. On the horizon $\eta\to\infty$, $\zeta\to-\infty$ and $g_{\eta\eta}=-\e^{2\alpha\zeta}\to0$, so the metric seems to be singular. An observer who used only these coordinates might conclude that something terrible happens there. We know that the spacetime is flat, and we also know the remedy: the exponential change of variables~\labelcref{eq:pen-rindler-coordinates}, from $\eta\mp\zeta$ to $u$ and $v$, in which the metric is regular and can be continued to the other three regions.
+
+On the horizon $t=x$ the Killing vector $K=\partial_\eta$ is null, and it satisfies $K^b\nabla_bK^a=\alpha K^a$ (\cref{exr:pen-rindler}). The number that multiplies $K^a$ is called the \emph{surface gravity} $\kappa$ of the horizon. In \cref{ch:schwarzschild} the static coordinate $t$ will play the part of $\eta$, the tortoise coordinate $r_*$ that of $\zeta$, and the Kruskal coordinates $\hat u=-\e^{-\kappa(t-r_*)}$ and $\hat v=\e^{\kappa(t+r_*)}$, with $\kappa=1/(4M)$, that of $u$ and $v$. There is one essential difference. The horizon of the rocket disappears if the engine is switched off, whereas that of a black hole is there for everybody.
+
+The notebook \nb{02\_penrose\_diagrams} draws the diagrams of this chapter step by step and then the one of the Schwarzschild black hole.
+
+% =============================================================================
+\begin{summary}
+  \item A conformal transformation $\tilde g_{ab}=\Omega^2g_{ab}$ preserves light cones and null geodesics, with $\dd\tilde\lambda=\Omega^2\dd\lambda$. It does not preserve distances, curvature or timelike geodesics.
+  \item In Minkowski spacetime $u=t-r$ labels outgoing and $v=t+r$ ingoing radial light rays, with $v\ge u$. With $\tilde u=\arctan u$, $\tilde v=\arctan v$, $T=\tilde v+\tilde u$ and $R=\tilde v-\tilde u$ the metric is $\Omega^{-2}(-\dd T^2+\dd R^2+\sin^2\!R\,\dOm)$, with $\Omega=\cos T+\cos R$.
+  \item The diagram is the triangle $0\le R<\pi$, $\abs T<\pi-R$. Its infinities are $i^\pm$ (ends of free massive particles), $i^0$ (end of spacelike slices) and $\scri^\pm$ (ends of light rays).
+  \item Minkowski spacetime is conformal to a region of the Einstein static universe.
+  \item The black hole region is the set of events outside the past of $\scri^+$; its boundary is the event horizon, a null hypersurface defined globally.
+  \item A uniformly accelerated observer has a horizon in flat spacetime. Objects that cross it appear to freeze and are redshifted as $\e^{-\alpha\tau}$. An exponential change of null coordinates removes the coordinate singularity.
+\end{summary}
+
+% =============================================================================
+\section*{Exercises}\addcontentsline{toc}{section}{Exercises}\markright{\MakeUppercase{Exercises}}
+
+\begin{exercise}[Compact coordinates]\label{exr:pen-coordinates}
+\begin{enumerate}[label=(\alph*)]
+  \item Prove \cref{eq:pen-tr-inverse}, and check that $\Omega=2\cos\tilde u\cos\tilde v$.
+  \item Show that along the axis $t=\tan(T/2)$, and that on the hypersurface $t=0$, $r=\tan(R/2)$.
+  \item Find the equation of the curve $r=r_0$ in the $(R,T)$ plane, in the form $\cos T=\dots$, and the largest value of $R$ on it.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Arriving at infinity]\label{exr:pen-slopes}
+\begin{enumerate}[label=(\alph*)]
+  \item A free particle moves radially with $r=wt$, $0\le w<1$. Show that, as $t\to\infty$, it reaches $i^+$ along a direction with
+  \[
+    \lim_{t\to\infty}\frac{R}{\pi-T}=w .
+  \]
+  All the free particles reach the same point, but the slope at the end remembers the speed.
+  \item Show that the hypersurface $t=wr$, with $\abs w<1$, reaches $i^0$ with $T/(\pi-R)\to w$.
+  \item Where in the diagram does the curve $r=t-\ln t$ end, for large $t$? Is it the world line of a massive particle?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Conformal Killing vectors]\label{exr:pen-ckv}
+A vector field $K$ is a \emph{conformal Killing vector} of $g$ if $\Lie_Kg_{ab}=2\varphi\,g_{ab}$ for some function $\varphi(x)$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $K_a\dot x^a$ is constant along null geodesics, but not along timelike ones unless $\varphi=0$.
+  \item Show that every Killing vector of $g$ is a conformal Killing vector of $\Omega^2g$.
+  \item Check that the dilation $x^a\partial_a$ is a conformal Killing vector of Minkowski spacetime, and verify the conservation law for the ray $x^a(\lambda)=b^a+k^a\lambda$ with $k_ak^a=0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[A detector at null infinity]\label{exr:pen-scri}
+The source of GW150914 was at a distance of about $410$~Mpc and left a black hole of about $62\,\Msun$ \cite{GW150914}. Neglect the expansion of the Universe. Take $\ell=GM/c^2$ of the final black hole as the unit of length in \cref{eq:pen-arctan}, and the end of the signal at $u=0$.
+\begin{enumerate}[label=(\alph*)]
+  \item Compute $\frac\pi2-\tilde v$ for the detector when the end of the signal arrives. What does it tell us about the position of the Earth in the Penrose diagram of the source?
+  \item The part of the signal observed in 2015 lasted about $0.2$~s. Which interval of $\tilde u$ does it occupy?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Rindler horizon]\label{exr:pen-rindler}
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $K=\alpha(x\,\partial_t+t\,\partial_x)$ satisfies $K^b\partial_bK^a=\alpha K^a$ on the line $t=x$.
+  \item Use \cref{eq:geo-redshift} to compute the redshift between two observers at rest at $\zeta_1$ and $\zeta_2$. What is the proper acceleration of an observer at fixed $\zeta$?
+  \item A rocket accelerates at $g=9.81$~m/s$^2$ and at $\tau=0$ drops a probe. For how long, according to the clock of the probe, can it send useful signals? At what time on board has the frequency been reduced by a factor $10^6$, and how long before crossing the horizon did the probe send the signal that arrives then?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[A collapsing shell of light]\label{exr:pen-shell}
+A thin spherical shell of light of total energy $M$ comes in from $\scri^-$ along $v=v_0$ in Minkowski spacetime. Inside the shell ($v<v_0$) the spacetime is flat; outside it is the Schwarzschild metric of mass $M$, where, as \cref{ch:schwarzschild} will show, an outgoing radial light ray escapes to infinity only if it is at $r>2M$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let an outgoing ray $u=$ const start from the centre of the flat region. At what radius does it meet the shell? Deduce that in the flat region the event horizon is the light cone $u=v_0-4M$.
+  \item Describe the evolution of the radius of the horizon as a function of the time $t$ of the flat region. How long before the arrival of the shell at the centre does the horizon form there?
+  \item Evaluate this time for $M=10\,\Msun$ and for $M=4.3\times10^6\,\Msun$, the mass of the black hole at the centre of our Galaxy. Could an observer at the centre know that the horizon has passed?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[A universe with a beginning]\label{exr:pen-frw}
+A spatially flat universe filled with radiation has the metric
+\[
+  \dd s^2=a^2(\eta)\,\big[{-}\dd\eta^2+\dd\chi^2+\chi^2\,\dOm\big] ,\qquad a=a_1\eta ,\quad \eta>0 ,
+\]
+with a curvature singularity, the Big Bang, at $\eta=0$.
+\begin{enumerate}[label=(\alph*)]
+  \item Draw its Penrose diagram. Is the singularity timelike, null or spacelike? Which of the infinities of Minkowski spacetime are present?
+  \item Show that at the time $\eta$ an observer at $\chi=0$ can have received signals only from $\chi\le\eta$, and that the present proper distance to this \emph{particle horizon} is $2t$, where $t=\int a\,\dd\eta$ is the cosmic time.
+  \item Is there an event horizon, that is, does the past of $\scri^+$ have a boundary?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Another compactification: code]\label{exr:pen-code}
+\begin{enumerate}[label=(\alph*)]
+  \item Write a program that draws curves of constant $r$ and $t$ in the Penrose diagram of Minkowski spacetime with a function $h$, $\tilde u=h(u)$ and $\tilde v=h(v)$, that can be changed. Compare $h=\arctan$ and $h=\frac\pi2\tanh$. Which properties of the picture depend on $h$?
+  \item For $h=\frac\pi2\tanh$ show that the curve $r=r_0$ reaches $i^+$ with $R/(\pi-T)\to\tanh2r_0$.
+  \item With $h=\tanh$, find the conformal factor that makes the part $\dd u\,\dd v$ of the metric regular, and the radius of the spheres on $\scri^+$ in the rescaled metric. Why is $\arctan$ a better choice?
+\end{enumerate}
+\end{exercise}

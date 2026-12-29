@@ -1,0 +1,29 @@
+{
+  "title": "Black Holes: an open course manual",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "description": "<p>Open course manual for the course <em>Black Holes</em> (Master's degree in Advanced Physics and Applied Mathematics, Universitat de les Illes Balears). It covers spacetime geometry, geodesics and symmetries, Penrose diagrams, the Schwarzschild, Reissner-Nordström and Kerr black holes, uniqueness theorems, the ergosphere and the Penrose process, and black hole thermodynamics. It includes worked examples, exercises with complete solutions, LaTeX sources and companion Python notebooks.</p>",
+  "creators": [
+    {
+      "name": "Ramos Buades, Antoni",
+      "affiliation": "Universitat de les Illes Balears",
+      "orcid": "0000-0002-6874-7421"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "black holes",
+    "general relativity",
+    "geodesics",
+    "Penrose diagrams",
+    "Schwarzschild metric",
+    "Reissner-Nordström metric",
+    "Kerr metric",
+    "Penrose process",
+    "black hole thermodynamics",
+    "open educational resource"
+  ],
+  "version": "1.0"
+}

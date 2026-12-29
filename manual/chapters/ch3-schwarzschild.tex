@@ -1,0 +1,453 @@
+\chapter[The Schwarzschild black hole]{The Schwarzschild\\ black hole}\label{ch:schwarzschild}
+
+\begin{objectives}
+  \item derive the Schwarzschild metric from the vacuum Einstein equations, and state Birkhoff's theorem with its hypotheses;
+  \item distinguish a coordinate singularity from a curvature singularity, and use horizon-penetrating coordinates to show that $r=2M$ is a one-way membrane;
+  \item construct the Kruskal extension step by step, and read the Kruskal and Penrose diagrams of the complete spacetime and of a collapsing star;
+  \item compute what a distant observer sees when a source falls into a black hole, and what the falling source itself experiences;
+  \item analyse the orbits of particles and light with an effective potential, and obtain the innermost stable circular orbit, the photon sphere, the periastron precession and the deflection of light.
+\end{objectives}
+
+% =============================================================================
+\section{Static and spherically symmetric spacetimes}\label{sec:sch-static}
+
+What is the gravitational field outside a spherical body? In Newtonian theory the answer is $\Phi=-M/r$, whatever the internal structure of the body. We look for the corresponding solution of Einstein's equations.
+
+Recall from \cref{def:static} that a spacetime is \emph{stationary} if it has a Killing vector that is timelike, at least far from the source. In adapted coordinates the metric then does not depend on the time coordinate, $\partial g_{ab}/\partial x^0=0$. It is \emph{static} if, in addition, this vector is orthogonal to a family of hypersurfaces, and then the metric is invariant under the time reversal $t\to-t$ (\cref{prop:geo-static}). A term $g_{0\alpha}\,\dd t\,\dd x^\alpha$, with $\alpha=1,2,3$, changes sign under that reflection, so in a static spacetime $g_{0\alpha}=0$. A rotating star shows the difference between the two notions: its field can be independent of time, but reversing time reverses the sense of rotation.
+
+Spherical symmetry means that the rotation group acts on the spacetime by isometries and that its orbits are two-dimensional spheres. The metric on each of these spheres is a multiple of the metric of the unit sphere, $\dOm=\dd\theta^2+\sin^2\theta\,\dd\phi^2$, and we call the factor $r^2$. This defines the \emph{areal radius} $r$ geometrically: the sphere has area $4\pi r^2$. It is not, in general, the distance to a centre, which may not even belong to the spacetime. Where $r$ is not constant it can be used as a coordinate, and the most general static and spherically symmetric metric becomes
+\begin{equation}\label{eq:sch-general}
+  \dd s^2 = -f(r)\,\dd t^2+\frac{\dd r^2}{h(r)}+r^2\,\dOm ,
+\end{equation}
+with \emph{two} independent functions. Its Einstein tensor has the components
+\begin{equation}\label{eq:sch-einstein}
+  G^t{}_t = \frac{(rh)'-1}{r^2},\qquad
+  G^r{}_r-G^t{}_t = \frac hr\Big(\frac{f'}{f}-\frac{h'}{h}\Big),
+\end{equation}
+where the prime is the derivative with respect to $r$. The angular components follow from these two and the Bianchi identities.
+
+For matter with energy density $\rho=-T^t{}_t$, the first equation is solved by
+\begin{equation}\label{eq:sch-mass-function}
+  h(r) = 1-\frac{2m(r)}{r},\qquad \dv mr = 4\pi r^2\rho .
+\end{equation}
+The function $m(r)$ is the mass contained in the sphere of radius $r$. The second equation shows that $f$ is proportional to $h$ only if the radial pressure satisfies $T^r{}_r=T^t{}_t$, that is, $p_r=-\rho$. This is not the case inside a star, where the two functions are different. It is the case in vacuum, and also for a radial electric field (\cref{ch:rn}).
+
+In vacuum $m=M$ is constant and $f=C(1-2M/r)$. The constant $C>0$ can be absorbed in the unit of $t$, and we choose $C=1$ so that $t$ is the proper time of observers at rest far away. The result is the \emph{Schwarzschild metric} \cite{Schwarzschild},
+\begin{equation}\label{eq:sch-metric}
+  \dd s^2 = -\Big(1-\frac{2M}{r}\Big)\dd t^2+\Big(1-\frac{2M}{r}\Big)^{-1}\dd r^2+r^2\,\dOm ,
+\end{equation}
+and from now on $f(r)=1-2M/r$. For $r\gg M$ the metric tends to that of Minkowski spacetime, with $g_{tt}\simeq-(1+2\Phi)$ and $\Phi=-M/r$. The integration constant $M$ is therefore the mass measured by distant bodies in Keplerian orbits.
+
+% =============================================================================
+\section{Birkhoff's theorem}\label{sec:birkhoff}
+
+We assumed that the spacetime is static. This assumption turns out to be unnecessary: in vacuum, spherical symmetry is enough.
+
+\begin{theorem}[Birkhoff]\label{thm:birkhoff}
+Every spherically symmetric solution of the vacuum equations $R_{ab}=0$ is locally isometric to a region of the (maximally extended) Schwarzschild spacetime, for some constant $M$ (Minkowski spacetime if $M=0$). In particular, it has a fourth Killing vector $\xi$ in addition to the three rotations, and it is static wherever $\xi$ is timelike.
+\end{theorem}
+\begin{proof}
+Assume first that the gradient of the areal radius is spacelike. Then $r$ can be a coordinate, and we can choose the other one, $t$, so that the curves of constant $t$ are orthogonal to those of constant $r$ (in two dimensions this is always possible locally). The metric is
+\[
+  \dd s^2 = -\e^{2\alpha(t,r)}\dd t^2+\e^{2\beta(t,r)}\dd r^2+r^2\,\dOm ,
+\]
+and three of the vacuum equations are
+\[
+  R_{tr} = \frac2r\,\partial_t\beta = 0,\qquad
+  G_{tt}\propto 2r\,\partial_r\beta+\e^{2\beta}-1 = 0,\qquad
+  G_{rr}\propto 2r\,\partial_r\alpha-\e^{2\beta}+1 = 0 .
+\]
+The first says that $\beta$ does not depend on time. The second is $\partial_r(r\,\e^{-2\beta})=1$, so $\e^{-2\beta}=1-2M/r$ with $M$ constant. The sum of the last two gives $\partial_r(\alpha+\beta)=0$, hence $\alpha=-\beta+c(t)$, and the function $c(t)$ disappears when we define a new time by $\dd t'=\e^{c(t)}\dd t$. The metric is \cref{eq:sch-metric} with $r>2M$, and $\xi=\partial_{t'}$.
+
+If the gradient of $r$ is timelike, the same calculation with the roles of the two coordinates exchanged gives the region $r<2M$ of the same metric. In \cref{sec:rn-derivation} we give a second proof, with null coordinates, that treats all the cases at once, including the points where the gradient of $r$ is null, and that allows for an electric charge.
+\end{proof}
+
+The theorem has several physical consequences.
+\begin{itemize}
+  \item The exterior of a spherical star is Schwarzschild even if the star pulsates, collapses or explodes, as long as it stays spherical. The mass $M$ cannot change, because a spherically symmetric motion emits no gravitational waves. The analogous statement in electromagnetism is that there is no monopole radiation.
+  \item The spacetime inside an empty spherical shell is flat: it is a vacuum region that contains the centre, where $M\neq0$ would give a singular metric. This is the relativistic version of Newton's shell theorem (\cref{exr:sch-shell}).
+  \item The word \emph{static} must be used with care. The norm of $\xi=\partial_t$ is $g_{tt}=-(1-2M/r)$, so $\xi$ is timelike only for $r>2M$. For $r<2M$ it is spacelike, and the spacetime is not static there.
+\end{itemize}
+
+For ordinary bodies the last remark is irrelevant, because their surface lies far outside $r=2M$, and inside the body the metric is a different one. The radius
+\[
+  r_{\mathrm S} = \frac{2GM}{c^2} = 2.95\ \text{km}\times\frac{M}{\Msun}
+\]
+is $3$~km for the Sun, whose radius is $7\times10^5$~km. In the rest of the chapter we take the vacuum metric seriously at all radii.
+
+% =============================================================================
+\section{The horizon}\label{sec:sch-horizon}
+
+\subsection{Two singularities of different nature}
+
+The components of the metric~\labelcref{eq:sch-metric} are singular at $r=2M$ and at $r=0$. A component can misbehave because the geometry is singular, or because the coordinates are badly chosen, as the polar angle at the origin of the plane. To distinguish the two cases we look at a scalar built with the curvature, which has the same value in all coordinate systems. The Ricci scalar is useless here because it vanishes, and the simplest alternative is the \emph{Kretschmann scalar}
+\begin{equation}\label{eq:sch-kretschmann}
+  R_{abcd}R^{abcd} = \frac{48M^2}{r^6} .
+\end{equation}
+It diverges at $r=0$. This is a \emph{curvature singularity}: tidal forces grow without limit, and no change of coordinates can remove it. At $r=2M$ the scalar has the finite value $3/(4M^4)$. One finite scalar does not prove that the spacetime is regular there; the proof is to find coordinates in which the metric is smooth, which we do next. Notice that the curvature at $r=2M$ \emph{decreases} with the mass. Near a supermassive black hole a falling observer notices nothing special when crossing this radius (\cref{exr:sch-tidal}).
+
+\subsection{Tortoise and Eddington--Finkelstein coordinates}
+
+Radial light rays are the best probe of the causal structure. From $\dd s^2=0$ at constant angles, $\dd t/\dd r=\pm1/f$. As $r\to2M$ the light cones, drawn in the $(t,r)$ plane, seem to close, and a ray needs an infinite coordinate time to reach $r=2M$. We straighten the rays with a new radial coordinate $r_*$, defined by $\dd r_*/\dd r=1/f$:
+\begin{equation}\label{eq:sch-tortoise}
+  r_* = r+2M\ln\Big|\frac{r}{2M}-1\Big| .
+\end{equation}
+The integration constant has been chosen so that $r_*(0)=0$. The name \emph{tortoise coordinate} comes from Zeno's paradox: $r_*\to-\infty$ when $r\to2M$, so the horizon is never reached in steps of $r_*$. In terms of $r_*$ the radial part of the metric is conformal to flat space, $f(-\dd t^2+\dd r_*^2)$, and the null coordinates are
+\begin{equation}\label{eq:sch-null}
+  u = t-r_* ,\qquad v = t+r_* .
+\end{equation}
+Outgoing rays have $u$ constant and ingoing rays have $v$ constant.
+
+An ingoing ray crosses $r=2M$ at a finite value of $v$, although $t\to+\infty$ there. This suggests replacing $t$ by $v$. With $\dd t=\dd v-\dd r/f$, the metric takes the \emph{ingoing Eddington--Finkelstein} form \cite{Finkelstein}
+\begin{equation}\label{eq:sch-ef}
+  \dd s^2 = -\Big(1-\frac{2M}{r}\Big)\dd v^2+2\,\dd v\,\dd r+r^2\,\dOm .
+\end{equation}
+Its components are smooth for all $r>0$. The determinant, $-r^4\sin^2\theta$, does not vanish at $r=2M$, so the inverse metric is smooth too. We have extended the spacetime through $r=2M$, which was only a \emph{coordinate singularity} of the coordinate $t$.
+
+\begin{proposition}[The horizon is a one-way membrane]\label{prop:sch-membrane}
+Along any future-directed causal curve that starts at $r\le2M$, the radius $r$ cannot increase. For $r<2M$ it decreases strictly.
+\end{proposition}
+\begin{proof}
+Write \cref{eq:sch-ef} along the curve as
+\[
+  2\,\dd v\,\dd r = \dd s^2+\Big(1-\frac{2M}r\Big)\dd v^2-r^2\,\dOm .
+\]
+For a causal curve $\dd s^2\le0$, and for $r\le2M$ the other two terms on the right are not positive either. The coordinate $v$ does not decrease towards the future, since $-\partial_r$ is a future-directed null vector and its product with a future-directed vector of components $(\dot v,\dot r,\dots)$ is $-\dot v\le0$. Hence, if $\dd v>0$, then $\dd r\le0$. If $\dd v=0$, all the terms must vanish: the curve is an ingoing radial ray, and $r$ decreases along it. When $r<2M$ and $\dd v>0$ the middle term is strictly negative, and therefore $\dd r<0$.
+\end{proof}
+
+Nothing that enters the region $r<2M$ can leave it, not even light. The surface $r=2M$ is the \emph{event horizon}, defined in general as the boundary of the region from which signals can reach future null infinity (\cref{def:pen-horizon}), and the region beyond it is the \emph{black hole}. \Cref{fig:sch-ef} shows how this happens. The light cones tilt gradually inwards. At $r=2M$ the outgoing side of the cone is vertical: a light ray emitted outwards on the horizon stays there. Inside, both sides of the cone point to smaller $r$. The coordinate $r$ has become a time, and moving towards smaller $r$ is moving to the future. This is why the singularity at $r=0$ cannot be avoided.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/sch_ef.pdf}
+  \caption{Radial light rays in ingoing Eddington--Finkelstein coordinates, with the time $\bar t=v-r$. Ingoing rays (dashed) are straight lines and cross the horizon. Outgoing rays (solid) move away from the horizon on both sides of it: outside they escape, inside they fall to $r=0$. The shaded triangles are future light cones, which tip over as $r$ decreases.}
+  \label{fig:sch-ef}
+\end{figure}
+
+% =============================================================================
+\section{The Kruskal extension}\label{sec:sch-kruskal}
+
+The coordinates $(v,r)$ cover the exterior and the interior of the black hole. They are still not the whole story. The metric~\labelcref{eq:sch-metric} is invariant under $t\to-t$, but \cref{fig:sch-ef} is not: outgoing rays do not cross the horizon. Using $u$ instead of $v$ we would obtain an extension in which it is the outgoing rays that cross $r=2M$, coming from a \emph{different} region $r<2M$. To see everything together we need coordinates in which both families of rays are regular. They were found by Kruskal \cite{Kruskal} and Szekeres \cite{Szekeres}, and we construct them in four steps.
+
+\paragraph{Step 1: both null coordinates.} With $u$ and $v$ from \cref{eq:sch-null}, $-\dd t^2+\dd r_*^2=-\dd u\,\dd v$ and
+\begin{equation}\label{eq:sch-uv-metric}
+  \dd s^2 = -\Big(1-\frac{2M}{r}\Big)\dd u\,\dd v+r^2\,\dOm ,\qquad \tfrac12(v-u) = r_*(r) .
+\end{equation}
+The coefficient vanishes at the horizon, which lies at $u=+\infty$ or $v=-\infty$. The metric is degenerate there, but we can identify the factor responsible.
+
+\paragraph{Step 2: isolate the zero.} For $r>2M$ the exponential of \cref{eq:sch-tortoise} is $\e^{r_*/2M}=(r/2M-1)\,\e^{r/2M}$. Therefore
+\begin{equation}\label{eq:sch-isolate}
+  1-\frac{2M}{r} = \frac{2M}{r}\Big(\frac{r}{2M}-1\Big) = \frac{2M}{r}\,\e^{-r/2M}\,\e^{(v-u)/4M} .
+\end{equation}
+The function $\frac{2M}r\e^{-r/2M}$ is regular and positive at $r=2M$. All the trouble is in the exponential, which factorises into a function of $v$ and a function of $u$.
+
+\paragraph{Step 3: absorb it.} A change of the form $\hat u=\hat u(u)$, $\hat v=\hat v(v)$ preserves the light rays. We choose
+\begin{equation}\label{eq:sch-kruskal-null}
+  \hat u = -\e^{-u/4M},\qquad \hat v = \e^{v/4M},
+\end{equation}
+so that $\dd\hat u\,\dd\hat v=\frac{1}{16M^2}\,\e^{(v-u)/4M}\,\dd u\,\dd v$, and the exponential cancels exactly:
+\[
+  \dd s^2 = -\frac{32M^3}{r}\,\e^{-r/2M}\,\dd\hat u\,\dd\hat v+r^2\,\dOm .
+\]
+Any other exponent would leave a power of $r-2M$ and a metric that is still singular at the horizon. The constant $\kappa=1/4M$ in the exponents is the \emph{surface gravity} of the black hole, which reappears in \cref{ch:rn,ch:thermo}.
+
+\paragraph{Step 4: a time and a space coordinate.} With $V=\frac12(\hat v+\hat u)$ and $U=\frac12(\hat v-\hat u)$ we obtain the \emph{Kruskal metric},
+\begin{equation}\label{eq:sch-kruskal-metric}
+  \dd s^2 = \frac{32M^3}{r}\,\e^{-r/2M}\big(-\dd V^2+\dd U^2\big)+r^2\,\dOm ,
+\end{equation}
+where $r$ is the function of $U$ and $V$ defined implicitly by
+\begin{equation}\label{eq:sch-kruskal-r}
+  U^2-V^2 = -\hat u\,\hat v = \Big(\frac{r}{2M}-1\Big)\e^{r/2M} .
+\end{equation}
+
+The right-hand side of \cref{eq:sch-kruskal-r} is an increasing function of $r$ for $r>0$, with the value $-1$ at $r=0$, so the equation has one solution $r>0$ for each pair with $U^2-V^2>-1$. The metric~\labelcref{eq:sch-kruskal-metric} is smooth and non-degenerate in that whole region, which is larger than the original exterior, $U>\abs V$. Written in terms of the old coordinates, the transformation is
+\begin{equation}\label{eq:sch-kruskal-out}
+\begin{aligned}
+  r>2M:\quad& U = \Big(\frac{r}{2M}-1\Big)^{1/2}\e^{r/4M}\cosh\frac{t}{4M},&\quad V &= \Big(\frac{r}{2M}-1\Big)^{1/2}\e^{r/4M}\sinh\frac{t}{4M},\\
+  r<2M:\quad& U = \Big(1-\frac{r}{2M}\Big)^{1/2}\e^{r/4M}\sinh\frac{t}{4M},&\quad V &= \Big(1-\frac{r}{2M}\Big)^{1/2}\e^{r/4M}\cosh\frac{t}{4M}.
+\end{aligned}
+\end{equation}
+The second line gives the interior of the black hole, $V>\abs U$. It follows from the first by continuing $\hat u=-\e^{-u/4M}$ to positive values, with the null coordinates of the interior defined by \cref{eq:sch-tortoise,eq:sch-null} and $\hat u=+\e^{-u/4M}$.
+
+\begin{remark}
+Many books use the letters $U$ and $V$ for the null pair that we call $\hat u$ and $\hat v$. Here $V$ is a time and $U$ a space coordinate. The angles do not change.
+\end{remark}
+
+\subsection{Reading the Kruskal diagram}
+
+\Cref{fig:sch-kruskal} is the diagram of the $(U,V)$ plane. Each point represents a sphere of area $4\pi r^2$.
+\begin{itemize}
+  \item \emph{Radial light rays.} From $\dd V^2=\dd U^2$, $V=\pm U+\text{const}$. As in Minkowski spacetime, they are straight lines at $45^\circ$, and causal relations can be read off at sight.
+  \item \emph{Curves of constant $r$.} By \cref{eq:sch-kruskal-r} they are hyperbolas. For $r>2M$ they are timelike, for $r<2M$ spacelike. The singularity $r=0$ is the hyperbola $V^2-U^2=1$, and it has two branches. The value $r=2M$ corresponds to the degenerate hyperbola $V=\pm U$: the horizon is a pair of null lines.
+  \item \emph{Curves of constant $t$.} In the exterior $V/U=\tanh(t/4M)$, and in the interior $U/V=\tanh(t/4M)$. They are straight lines through the origin, whose slope tends to that of the horizons when $t\to\pm\infty$. The entire line $V=U$ has $t=+\infty$, and this is why $t$ failed to describe the crossing.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/sch_kruskal.pdf}
+  \caption{Kruskal diagram, computed from \cref{eq:sch-kruskal-out}. Solid thin curves: constant $r$, labelled by $r/M$. Dashed lines: constant $t$. Thick lines at $45^\circ$: the horizons $r=2M$. The zigzag curves are the two branches of the singularity $r=0$; the shaded regions beyond them do not belong to the spacetime.}
+  \label{fig:sch-kruskal}
+\end{figure}
+
+The horizons divide the diagram into four regions:
+\begin{description}[leftmargin=2.2em,labelindent=0em,style=sameline]
+  \item[I] ($U>\abs V$) is the exterior, $r>2M$, where we live.
+  \item[II] ($V>\abs U$) is the black hole. Any future light cone with its vertex in II lies completely in II and ends at the singularity.
+  \item[I$'$] ($U<-\abs V$) is a second exterior, with its own asymptotically flat infinity, isometric to region I.
+  \item[II$'$] ($V<-\abs U$) is the time reversal of the black hole: a \emph{white hole}. Everything inside it must leave, and nothing can enter from outside.
+\end{description}
+The metric in all of them is \cref{eq:sch-metric}. In I$'$ and II$'$ the transformation~\labelcref{eq:sch-kruskal-out} has the signs of $U$ and $V$ reversed, so that $t$ runs downwards in region I$'$.
+
+The slice $t=0$, that is $V=0$, joins the two exteriors. Its geometry is $\dd s^2=f^{-1}\dd r^2+r^2\,\dOm$, with $r$ decreasing from infinity to the minimum value $2M$ and growing again to infinity on the other side. It is a \emph{wormhole}, the Einstein--Rosen bridge. The bridge cannot be used to travel: a curve from I to I$'$ would have to be somewhere flatter than $45^\circ$ in the diagram, that is, spacelike. Regions I and I$'$ are causally disconnected, although two observers, one falling from each side, could meet inside the black hole before they reach the singularity.
+
+% =============================================================================
+\section{The Penrose diagram}\label{sec:sch-penrose}
+
+The Kruskal diagram is infinite in the directions of the two exteriors. As we did with Minkowski spacetime in \cref{sec:pen-minkowski}, we bring infinity to a finite distance with
+\begin{equation}\label{eq:sch-compact}
+  \tilde u = \arctan\hat u,\qquad \tilde v = \arctan\hat v,\qquad T = \tilde v+\tilde u,\qquad R = \tilde v-\tilde u .
+\end{equation}
+The coordinates $T$ and $R$ are the vertical and horizontal axes of \cref{fig:sch-penrose}. Radial light rays are still at $45^\circ$, because $\tilde u$ depends only on $u$ and $\tilde v$ only on $v$.
+
+Where are the boundaries? At $r=0$, \cref{eq:sch-kruskal-r} gives $\hat u\hat v=1$, that is, $\tan\tilde u\,\tan\tilde v=1$. In region II both tangents are positive, so $\tilde u+\tilde v=\pi/2$, and in II$'$ the sum is $-\pi/2$. The singularities are therefore the \emph{horizontal} segments $T=\pm\pi/2$. A horizontal boundary is spacelike. The singularity inside a black hole is a moment in the future of everything that falls in, and there is no way around it. In region I, the end of the outgoing rays is $\tilde v=\pi/2$ (future null infinity, $\scri^+$) and the origin of the ingoing ones is $\tilde u=-\pi/2$ (past null infinity, $\scri^-$). They meet at spacelike infinity $i^0$, at $(T,R)=(0,\pi)$. The curves of constant $r>2M$ go from $i^-$, at $(-\pi/2,\pi/2)$, to $i^+$, at $(\pi/2,\pi/2)$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/sch_penrose.pdf}
+  \caption{Penrose diagram of the maximally extended Schwarzschild spacetime, computed from \cref{eq:sch-compact}. Thin solid curves: $r/M=2.2,3,4.5$ in the exteriors, and $1,1.7$ in the interiors. Dashed curves: $t/M=0,\pm4$. Dash-dotted lines: an ingoing ray, from $\scri^-$ to the singularity, and an outgoing ray, from the white hole to $\scri^+$.}
+  \label{fig:sch-penrose}
+\end{figure}
+
+The diagram makes the definition of a black hole precise. An event can send a signal to infinity if a line at $45^\circ$, or a steeper curve, joins it with $\scri^+$. The events that cannot do it for the $\scri^+$ of region I are those with $\hat u\ge0$, and the boundary of this set, $\hat u=0$, is the event horizon. Locating it requires the complete future history of the spacetime. Nothing in the observer's immediate surroundings marks the moment at which she crosses it.
+
+\subsection{Which part describes a collapsing star?}\label{sec:sch-collapse}
+
+A black hole formed by the collapse of a star has no white hole and no second exterior. By Birkhoff's theorem the metric outside the star is Schwarzschild, but only outside: the worldline of the surface cuts the Kruskal diagram, and everything to its left must be replaced by the interior metric of the star, which is regular at the centre. In \cref{fig:sch-collapse} the star is the simplest possible one, a homogeneous ball of dust, without pressure, that falls from rest at infinity. Its interior is a piece of a spatially flat Friedmann universe that contracts \cite[ch.~32]{MTW}, and its surface moves on a radial geodesic of the exterior.
+
+The surface crosses $r=2M$ and reaches $r=0$ with nothing to prevent it. The event horizon exists already \emph{inside} the star: it starts at the centre and grows until it meets the surface, when the latter crosses $r=2M$. Of the four regions of \cref{fig:sch-kruskal}, only parts of I and II remain. Penrose's singularity theorem \cite{Penrose65} shows that the result does not depend on the symmetry of this example. Once a \emph{trapped surface} has formed, that is, a closed surface from which even the outgoing light rays converge, such as any sphere with $r<2M$, the spacetime is geodesically incomplete, provided that the null energy condition holds and that the spacetime has a non-compact Cauchy surface.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.52\textwidth]{figures/sch_collapse.pdf}
+  \caption{Penrose diagram of the collapse of a ball of dust, computed by matching the interior and exterior metrics along the light rays that reach or leave the surface. The left vertical line is the regular centre of the star. The arrows are light signals emitted by the surface; the last one, emitted inside the horizon, ends at the singularity.}
+  \label{fig:sch-collapse}
+\end{figure}
+
+% =============================================================================
+\section{Falling into a black hole}\label{sec:sch-infall}
+
+What does an observer see from afar when an object falls into the hole, and what happens to the object? Consider an emitter that falls radially and sends light signals to a static observer at regular intervals of its own proper time.
+
+\subsection{The fall in proper time}
+
+The Lagrangian of a radial geodesic is $\Lag=\frac12(-f\dot t^2+\dot r^2/f)=-\frac12$, and the Killing vector $\partial_t$ gives the conserved energy per unit mass $E=f\dot t$ (\cref{eq:geo-conserved}). Substituting,
+\begin{equation}\label{eq:sch-radial}
+  \dot r^2 = E^2-\Big(1-\frac{2M}{r}\Big) .
+\end{equation}
+A particle that falls from rest at infinity has $E=1$ and $\dot r=-\sqrt{2M/r}$, formally the same as the Newtonian velocity of free fall. The proper time from $r_0$ to the singularity is
+\begin{equation}\label{eq:sch-fall-time}
+  \tau = \int_0^{r_0}\sqrt{\frac{r}{2M}}\,\dd r = \frac{4M}{3}\Big(\frac{r_0}{2M}\Big)^{3/2} .
+\end{equation}
+It is finite, and nothing happens to the integrand at $r=2M$. From the horizon to the singularity it takes $4M/3$. For a black hole of $10\,\Msun$, with $GM/c^3=49.3\ \mu$s, this is $66\ \mu$s. For Sgr~A*, the black hole at the centre of our Galaxy, with $M\simeq4.3\times10^6\,\Msun$, it is $28$~s. No manoeuvre can stretch the time inside beyond $\pi M$ (\cref{exr:sch-interior}).
+
+The coordinate time tells another story. From $\dot t=1/f$,
+\begin{equation}\label{eq:sch-fall-t}
+  t = \text{const}-4M\Big(\frac{y^3}3+y\Big)+2M\ln\Big|\frac{y+1}{y-1}\Big| ,\qquad y = \sqrt{\frac{r}{2M}} ,
+\end{equation}
+which diverges logarithmically when $r\to2M$. The emitter crosses the horizon at $t=+\infty$, as we already saw in the Kruskal diagram.
+
+\subsection{What the observer sees}
+
+A signal emitted at the event $(t_{\mathrm e},r_{\mathrm e})$ travels along $u=\text{const}$ and reaches the observer, at rest at $r=r_{\mathrm o}$, at
+\begin{equation}\label{eq:sch-arrival}
+  t_{\mathrm a} = t_{\mathrm e}-r_*(r_{\mathrm e})+r_*(r_{\mathrm o}) .
+\end{equation}
+Along the fall with $E=1$, $\dot u=\dot t-\dot r/f=(1+x)/(1-x^2)=1/(1-x)$, with $x=\sqrt{2M/r_{\mathrm e}}$. Since the clock of the observer advances by $\dd T=\sqrt{f(r_{\mathrm o})}\,\dd t_{\mathrm a}$ (here $T$ is a proper time, not the coordinate of \cref{eq:sch-compact}), the ratio between the received and the emitted intervals, which is also the ratio of wavelengths, is
+\begin{equation}\label{eq:sch-redshift}
+  1+z = \dv{T}{\tau} = \frac{\sqrt{1-2M/r_{\mathrm o}}}{1-\sqrt{2M/r_{\mathrm e}}} .
+\end{equation}
+It diverges as the emitter approaches $r=2M$. To see how fast, we differentiate its logarithm using $\dot x=x^4/4M$:
+\begin{equation}\label{eq:sch-redshift-rate}
+  \dv{}{t_{\mathrm a}}\ln(1+z) = \frac{\dot x}{(1-x)\,\dot u} = \frac{1}{4M}\Big(\frac{2M}{r_{\mathrm e}}\Big)^{2}\;\longrightarrow\;\frac1{4M}
+  \qquad\Rightarrow\qquad 1+z\propto\e^{t_{\mathrm a}/4M} .
+\end{equation}
+The redshift grows exponentially with time, at a rate given by the surface gravity $\kappa=1/4M$.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Signals sent every $\Delta\tau=0.5M$ by an emitter that falls with $E=1$ and passes a static observer at $r_{\mathrm o}=6M$ when $\tau=0$. $T$ is the proper time of the observer at the arrival, and $\Delta T$ the interval since the previous signal. All times in units of $M$. The emitter crosses the horizon at $\tau=5.595M$ and reaches the singularity at $\tau=6.928M$.}
+  \label{tab:sch-signals}
+  \begin{tabular}{@{}rrrrrr@{\hspace{2.5em}}rrrrrr@{}}
+    \toprule
+    $\tau$ & $r_{\mathrm e}/M$ & $t_{\mathrm a}$ & $T$ & $\Delta T$ & $1+z$ & $\tau$ & $r_{\mathrm e}/M$ & $t_{\mathrm a}$ & $T$ & $\Delta T$ & $1+z$\\
+    \midrule
+    $0.0$ & $6.000$ & $0.00$ & $0.00$ & --     & $1.93$ & $3.0$ & $4.110$ & $8.18$  & $6.68$  & $1.29$ & $2.70$\\
+    $0.5$ & $5.708$ & $1.20$ & $0.98$ & $0.98$ & $2.00$ & $3.5$ & $3.754$ & $9.92$  & $8.10$  & $1.43$ & $3.02$\\
+    $1.0$ & $5.408$ & $2.45$ & $2.00$ & $1.02$ & $2.08$ & $4.0$ & $3.379$ & $11.92$ & $9.73$  & $1.63$ & $3.54$\\
+    $1.5$ & $5.099$ & $3.76$ & $3.07$ & $1.07$ & $2.18$ & $4.5$ & $2.983$ & $14.35$ & $11.72$ & $1.98$ & $4.51$\\
+    $2.0$ & $4.781$ & $5.13$ & $4.19$ & $1.12$ & $2.31$ & $5.0$ & $2.558$ & $17.73$ & $14.48$ & $2.76$ & $7.06$\\
+    $2.5$ & $4.452$ & $6.60$ & $5.39$ & $1.19$ & $2.48$ & $5.5$ & $2.094$ & $26.05$ & $21.27$ & $6.79$ & $36.05$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}[An emitter passing at $6M$]\label{ex:sch-signals}
+\Cref{tab:sch-signals,fig:sch-infall} show the signals of an emitter that passes the observer at $r_{\mathrm o}=6M$ and then sends one signal every $0.5M$. The intervals between arrivals grow, slowly at first and then without limit. The signal with $\tau=5.5M$, emitted at $r=2.09M$, is the last one that arrives. The next one, with $\tau=6M$, is emitted inside the horizon, at $r=1.57M$. Although it is sent ``outwards'' it reaches the singularity, and the observer never receives it.
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/sch_infall.pdf}
+  \caption{(a) Kruskal diagram of the falling emitter of \cref{tab:sch-signals}. The dots on its worldline are the emissions, at equal intervals of proper time, and the lines at $45^\circ$ the signals. Those sent before the crossing reach the observer, the later ones end at $r=0$. (b) Redshift of the signals against the time of arrival (dots: the signals of the table). The dashed line is the exponential law~\labelcref{eq:sch-redshift-rate}.}
+  \label{fig:sch-infall}
+\end{figure}
+
+The external observer therefore \emph{never sees the crossing}. The signal emitted exactly at the horizon stays on the horizon. The image of the emitter seems to slow down and freeze at $r=2M$, but it does not remain visible for long. The wavelengths grow as $\e^{t/4M}$ and the photons arrive more and more spaced, so the source fades on a time scale of order $4M$, which is $0.20$~ms for $10\,\Msun$ and $85$~s for Sgr~A*. After ten of these units the wavelength has been stretched by a further factor $2\times10^4$. A collapsing star goes dark in the same way, and this is why the object is called a \emph{black} hole. For the emitter, on the other hand, the crossing is an ordinary moment in a finite life. To come back to region I it would have to leave its own light cone, that is, to travel faster than light.
+
+% =============================================================================
+\section{Orbits of particles and light}\label{sec:sch-orbits}
+
+\subsection{Conserved quantities and effective potential}
+
+We collect here the results of \cref{ex:geo-schwarzschild}. The Lagrangian of a free particle in the Schwarzschild metric is
+\begin{equation}\label{eq:sch-lagrangian}
+  \Lag = \frac12\Big[-f\,\dot t^2+\frac{\dot r^2}{f}+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\Big] ,
+\end{equation}
+with the momenta $p_a=\partial\Lag/\partial\dot x^a$: $p_t=-f\dot t$, $p_r=\dot r/f$, $p_\theta=r^2\dot\theta$ and $p_\phi=r^2\sin^2\theta\,\dot\phi$. The Lagrangian itself is conserved (\cref{sec:geo-hamiltonian}). Its value is $-\frac12$ for a massive particle with $\lambda=\tau$, and $0$ for light. The coordinates $t$ and $\phi$ do not appear in $\Lag$, and the equations $\dot p_a=\partial\Lag/\partial x^a$ give two more constants, $E=-p_t$ and $L=p_\phi$. Finally, by spherical symmetry the motion takes place in a plane: we can rotate the axes so that initially $\theta=\pi/2$ and $\dot\theta=0$, and the equation of $\theta$ preserves these values. Then
+\begin{equation}\label{eq:sch-constants}
+  E = \Big(1-\frac{2M}{r}\Big)\dot t ,\qquad L = r^2\dot\phi ,
+\end{equation}
+and the normalisation of the velocity becomes an equation for $r$ alone,
+\begin{equation}\label{eq:sch-radial-eq}
+  \dot r^2 = E^2-W(r),\qquad W(r) = \Big(1-\frac{2M}{r}\Big)\Big(\epsilon+\frac{L^2}{r^2}\Big),
+\end{equation}
+with $\epsilon=1$ for massive particles and $\epsilon=0$ for light. Motion is possible where $W\le E^2$. For massive particles we can also write
+\[
+  \frac12\dot r^2-\frac Mr+\frac{L^2}{2r^2}-\frac{ML^2}{r^3} = \frac{E^2-1}2 .
+\]
+The first three terms are those of the Newtonian problem. The last one is new, and it dominates at small $r$: the centrifugal barrier, which in Newtonian theory protects the centre from any particle with $L\ne0$, now has a finite height.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/sch_potential.pdf}
+  \caption{Effective potential of massive particles for several values of $L$. Filled dots: stable circular orbits (minima). Open dots: unstable ones (maxima). They merge at $r=6M$ for $L=\sqrt{12}\,M$; for smaller $L$ there are no circular orbits. For $L=4M$ the maximum has $E=1$: a particle that falls from rest at infinity with $L<4M$ is captured.}
+  \label{fig:sch-potential}
+\end{figure}
+
+\subsection{Circular orbits and the ISCO}
+
+A circular orbit needs $E^2=W$ and $W'=0$. The second condition is $Mr^2-L^2r+3ML^2=0$, with the solutions
+\begin{equation}\label{eq:sch-circular-radii}
+  r = \frac{L^2}{2M}\left[1\pm\sqrt{1-\frac{12M^2}{L^2}}\,\right] .
+\end{equation}
+The upper sign is a minimum of $W$ and the lower sign a maximum (\cref{fig:sch-potential}). Solving for the constants as functions of the radius,
+\begin{equation}\label{eq:sch-circular}
+  L^2 = \frac{Mr^2}{r-3M},\qquad E^2 = \frac{(r-2M)^2}{r\,(r-3M)},\qquad \Omega\equiv\frac{\dd\phi}{\dd t} = \sqrt{\frac{M}{r^3}} .
+\end{equation}
+Kepler's third law holds exactly, in terms of the areal radius and the time $t$. Circular orbits exist only for $r>3M$, where $E$ and $L$ diverge. For stability we compute the second derivative on the orbit,
+\begin{equation}\label{eq:sch-stability}
+  W''(r) = \frac{2M\,(r-6M)}{r^3\,(r-3M)} ,
+\end{equation}
+which is positive only for $r>6M$. The orbit at $r=6M$, with $L=\sqrt{12}\,M$, is the \emph{innermost stable circular orbit}, or ISCO. Its energy is $E=\sqrt{8/9}$, and hence the binding energy per unit mass is
+\begin{equation}\label{eq:sch-isco}
+  1-E_{\mathrm{ISCO}} = 1-\frac{2\sqrt2}{3} = 0.0572 .
+\end{equation}
+Matter in an accretion disc loses energy slowly and descends through circular orbits until it reaches the ISCO, from where it plunges. In the process it can radiate up to $5.7\%$ of its rest energy, about eight times the $0.7\%$ of the fusion of hydrogen into helium. Rotating black holes do even better (\cref{sec:kerr-geodesics}). The circular orbits between $3M$ and $6M$ are unstable. Those with $r<4M$ have $E>1$, so a small outward push sends the particle to infinity.
+
+\subsection{Periastron precession}
+
+A bound orbit oscillates between two radii while $\phi$ increases (\cref{fig:sch-orbits}a). To compute its shape we use $w=1/r$ as a function of $\phi$. From \cref{eq:sch-radial-eq}, $(\dd w/\dd\phi)^2=[E^2-W]/L^2$, and differentiating with respect to $\phi$,
+\begin{equation}\label{eq:sch-binet}
+  \frac{\dd^2w}{\dd\phi^2}+w = \epsilon\,\frac{M}{L^2}+3Mw^2 .
+\end{equation}
+Without the last term this is the equation of the Newtonian orbits, $w_0=(M/L^2)(1+e\cos\phi)$, which are closed ellipses of eccentricity $e$. For $L\gg M$ the relativistic term is a small perturbation. Inserting $w_0$ in it produces a constant, a term in $\cos2\phi$ and the resonant term $6M^3L^{-4}e\cos\phi$. Only the last one has an effect that accumulates: its particular solution is $3M^3L^{-4}e\,\phi\sin\phi$, so that
+\[
+  w \simeq \frac{M}{L^2}\Big[1+e\cos\phi+\frac{3M^2}{L^2}\,e\,\phi\sin\phi\Big]
+    \simeq \frac{M}{L^2}\Big[1+e\cos\Big(\phi-\frac{3M^2}{L^2}\phi\Big)\Big] .
+\]
+The radius returns to its minimum after an angle a little larger than $2\pi$. With $L^2\simeq Ma(1-e^2)$, where $a$ is the semi-major axis, the advance per orbit is
+\begin{equation}\label{eq:sch-precession}
+  \Delta\phi = \frac{6\pi M^2}{L^2} = \frac{6\pi GM}{c^2\,a\,(1-e^2)} .
+\end{equation}
+
+For Mercury the formula gives $43''$ per century, the residual that Newtonian theory could not explain. A much stronger field is found at the centre of the Galaxy. The star S2 follows an orbit of $16$ years around Sgr~A*, with $a\simeq1030$~au and $e=0.885$, and at periastron it passes at some $1400$ Schwarzschild radii. \Cref{eq:sch-precession} predicts an advance of $12'$ per orbit. The GRAVITY collaboration measured it in 2020 and found $1.10\pm0.19$ times this value \cite{GravityS2}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/sch_orbits.pdf}
+  \caption{Orbits computed by integrating \cref{eq:sch-binet}. The disc is $r\le2M$. (a) Bound orbit with $E=0.9845$ and $L=4.903M$, between $r=12.5M$ and $50M$. The periastron (dots) advances $70.9^\circ$ per orbit, more than the $54^\circ$ that \cref{eq:sch-precession} gives with $a(1-e^2)=20M$, because the field is strong. (b) Light rays that arrive from the right with $b/M=2.5,4,5,5.19$ (dashed, captured) and $5.205,5.5,6.5,8,10$ (solid, scattered). The critical value is $b_{\mathrm c}=5.196M$. The dotted circle is the photon sphere.}
+  \label{fig:sch-orbits}
+\end{figure}
+
+\subsection{Light: photon sphere and deflection}
+
+For light $\epsilon=0$, and the potential is $W=L^2f/r^2$. Only the ratio $b=L/E$ matters, because $E$ can be changed at will by rescaling the affine parameter. For a ray that comes from infinity, $b$ is the \emph{impact parameter}, the distance between its initial line and the parallel line through the centre. The radial equation reads
+\begin{equation}\label{eq:sch-light}
+  \frac{\dot r^2}{L^2} = \frac{1}{b^2}-\frac{1}{r^2}\Big(1-\frac{2M}{r}\Big) .
+\end{equation}
+The function $f/r^2$ has a single extremum, a maximum of value $1/(27M^2)$ at $r=3M$. There light can move in a circle, the \emph{photon sphere}, but the orbit is unstable. A ray with
+\begin{equation}\label{eq:sch-bcrit}
+  b < b_{\mathrm c} = 3\sqrt3\,M \simeq 5.196\,M
+\end{equation}
+passes over the maximum and is captured. With $b>b_{\mathrm c}$ it turns back at some $r>3M$. Near the critical value the ray can go round the hole several times (\cref{fig:sch-orbits}b).
+
+The black hole captures light with a disc of radius $b_{\mathrm c}$, larger than the horizon. Seen against a bright background, a black hole at distance $D$ shows a dark \emph{shadow} of angular diameter $2b_{\mathrm c}/D$, surrounded by the light that has turned near the photon sphere. For the black hole of the galaxy M87, with $6.5\times10^9\,\Msun$ at $16.8$~Mpc, this gives $40\ \mu$as. The Event Horizon Telescope observed a bright ring with a diameter of $42\pm3\ \mu$as and a dark interior \cite{EHT}. The ring and the edge of the shadow are not exactly the same thing: relating them needs a model of the emitting plasma, and the mass quoted was derived from the ring itself. The mass obtained independently from the motion of the stars of the galaxy, $6.2\times10^9\,\Msun$, is compatible with it; that obtained from the motion of the gas, $3.5\times10^9\,\Msun$, is not.
+
+Far from the hole the deflection is small. We solve \cref{eq:sch-binet} with $\epsilon=0$ around the straight line $w_0=\sin\phi/b$. To first order in $M$,
+\begin{equation}\label{eq:sch-light-perturbed}
+  w = \frac{\sin\phi}{b}+\frac{3M}{2b^2}\Big(1+\frac13\cos2\phi\Big) .
+\end{equation}
+The ray is at infinity, $w=0$, for $\phi\simeq-2M/b$ and $\phi\simeq\pi+2M/b$. The total deflection is
+\begin{equation}\label{eq:sch-deflection}
+  \delta = \frac{4M}{b} = \frac{4GM}{c^2b} ,
+\end{equation}
+twice the value of a Newtonian calculation with particles moving at the speed of light. For a ray that grazes the Sun it is $1.75''$. The relative correction to \cref{eq:sch-deflection} is of order $M/b$. Already at $b=10M$ the exact deflection is $0.59$ instead of $0.40$ radians, and it diverges at $b_{\mathrm c}$. The companion notebook \nb{03\_schwarzschild\_orbits} integrates these orbits and compares them with the formulas of this section.
+
+\begin{summary}
+  \item The general static and spherically symmetric metric has two functions, $f$ and $h$. In vacuum both are $1-2M/r$, and by Birkhoff's theorem the same metric follows from spherical symmetry alone.
+  \item $r=0$ is a curvature singularity, with $R_{abcd}R^{abcd}=48M^2/r^6$. $r=2M$ is a singularity of the coordinates $(t,r)$ only, and a one-way membrane for matter and light.
+  \item The coordinates $\hat u=-\e^{-u/4M}$, $\hat v=\e^{v/4M}$ remove the coordinate singularity and lead to the maximal extension: two exteriors, a black hole and a white hole. Curves of constant $r$ are hyperbolas and those of constant $t$ straight lines.
+  \item In the Penrose diagram the singularities are the horizontal lines $T=\pm\pi/2$. For a collapsing star only parts of regions I and II exist.
+  \item A falling emitter reaches the singularity in a proper time $\frac{4M}3(r_0/2M)^{3/2}$, but a distant observer never sees it cross the horizon: the redshift grows as $\e^{t/4M}$.
+  \item Circular orbits are stable for $r>6M$, and the binding energy at $6M$ is $5.7\%$ of the rest mass. The photon sphere is at $3M$, and light with $b<3\sqrt3M$ is captured.
+  \item At leading order the periastron advances $6\pi M/[a(1-e^2)]$ per orbit, and light is deflected by $4M/b$.
+\end{summary}
+
+% =============================================================================
+\section*{Exercises}\addcontentsline{toc}{section}{Exercises}\markright{\MakeUppercase{Exercises}}
+
+\begin{exercise}[A hollow shell]\label{exr:sch-shell}
+A static, thin spherical shell of mass $M$ and radius $R_0>2M$ is empty inside. (a)~Show from \cref{eq:sch-einstein} that the metric inside is $-C\,\dd t^2+\dd r^2+r^2\dOm$ with $C$ constant. (b)~Use the continuity of $g_{tt}$ at the shell to find $C$. (c)~By how much does a clock at the centre run slow with respect to a distant clock if $R_0=4M$? And for a shell with the mass and radius of the Earth ($M=4.43$~mm, $R_0=6371$~km)?
+\end{exercise}
+
+\begin{exercise}[Checking the coordinates]\label{exr:sch-coordinates}
+(a)~Derive \cref{eq:sch-ef} from \cref{eq:sch-metric} and compute the inverse metric in the coordinates $(v,r)$. Which of its components distinguishes $r=2M$? (b)~Repeat the change of coordinates with $u$ instead of $v$, and show that along future-directed causal curves with $r<2M$ the radius now \emph{increases}. To which region of \cref{fig:sch-kruskal} does this extension belong? (c)~Obtain $V/U=\tanh(t/4M)$ from \cref{eq:sch-kruskal-null}.
+\end{exercise}
+
+\begin{exercise}[Drawing the Kruskal diagram]\label{exr:sch-lambert}
+(a)~The Lambert function $W_0(z)$ is the solution $w\ge-1$ of $w\,\e^w=z$. Show that \cref{eq:sch-kruskal-r} is solved by $r=2M\,[1+W_0((U^2-V^2)/\e)]$. (b)~Write a short program that uses \nb{scipy.special.lambertw} to compute $r$ on a grid of the $(U,V)$ plane and draws the contours $r/M=0,1,2,3,4$. Compare it with \cref{fig:sch-kruskal}.
+\end{exercise}
+
+\begin{exercise}[The longest life inside]\label{exr:sch-interior}
+(a)~Show that along any timelike curve in the region $r<2M$, $\dd\tau\le(2M/r-1)^{-1/2}\abs{\dd r}$. (b)~Deduce that the proper time between the horizon and the singularity is at most $\pi M$, and find the curve that attains it. (c)~Compute it for $10\,\Msun$ and for Sgr~A*, and compare it with the fall with $E=1$. Does it help to turn on the engines to escape?
+\end{exercise}
+
+\begin{exercise}[The fading image]\label{exr:sch-fading}
+An emitter falls with $E=1$ into a black hole of mass $M$ and is observed from very far away ($r_{\mathrm o}\to\infty$). (a)~Compute $1+z$ when it passes $r=6M$, $3M$ and $2.1M$. (b)~Show that near the horizon $r_{\mathrm e}-2M\propto\e^{-t_{\mathrm a}/4M}$. (c)~The hole has $10\,\Msun$ and the emitter shines with green light, $\lambda=500$~nm. How long after the redshift has reached $1+z=10$ does the light arrive as radio waves of $\lambda=1$~cm?
+\end{exercise}
+
+\begin{exercise}[Tides at the horizon]\label{exr:sch-tidal}
+For a radially falling body the relative acceleration of its ends, separated by a radial distance $d$, is $2GMd/r^3$, as in Newtonian theory. (a)~Evaluate it at the horizon and show that it is proportional to $M^{-2}$. (b)~Compute it for $d=2$~m and black holes of $10\,\Msun$, $4.3\times10^6\,\Msun$ and $6.5\times10^9\,\Msun$. (c)~At which radius does a human body suffer a difference of $10g$ in each case? Is it outside the horizon?
+\end{exercise}
+
+\begin{exercise}[Circular orbits]\label{exr:sch-circular}
+(a)~Derive \cref{eq:sch-circular} and \cref{eq:sch-stability}. (b)~Show that a static observer at the same radius measures for the orbiting particle the speed $v=\sqrt{M/(r-2M)}$, and evaluate it at $r=6M$, $4M$ and $3M$. (c)~Compute the orbital frequency $\Omega/2\pi$ at the ISCO, as seen from infinity, for $10\,\Msun$, and the orbital period for Sgr~A*.
+\end{exercise}
+
+\begin{exercise}[Exact deflection of light]\label{exr:sch-deflection}
+(a)~Show that the total deflection is
+\[
+  \delta(b) = 2\int_0^{w_0}\frac{\dd w}{\sqrt{b^{-2}-w^2+2Mw^3}}-\pi ,
+\]
+with $w_0$ the smallest positive root of the denominator. (b)~The substitution $w=w_0(1-s^2)$ removes the singularity at $w_0$. Use it to write a program that computes $\delta$ for $b/M=5.2,6,10,20,100$. (c)~Compare your results with $4M/b$ and with the second-order formula $\delta\simeq4M/b+\frac{15\pi}4(M/b)^2$.
+\end{exercise}

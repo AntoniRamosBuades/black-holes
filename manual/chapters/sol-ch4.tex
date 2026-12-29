@@ -1,0 +1,115 @@
+\section*{Chapter 4}
+
+\begin{solution}{exr:rn-energy}
+(a) The only independent component is $F_{rt}=\partial_rA_t=Q/r^2$. With $g^{tt}g^{rr}=-1$, $F_{ab}F^{ab}=2F_{rt}^2\,g^{rr}g^{tt}=-2Q^2/r^4$. In \cref{eq:rn-tab}, for $a=b=t$ (one index raised), $F_{tr}F^{tr}=-Q^2/r^4$, and therefore $T^t{}_t=\frac1{4\pi}(-\frac{Q^2}{r^4}+\frac{Q^2}{2r^4})=-\frac{Q^2}{8\pi r^4}$. The same holds for $T^r{}_r$. In the angular components only the second term contributes, $+\frac{Q^2}{8\pi r^4}$.
+
+(b) $-1-1+1+1=0$. The first two entries are equal, so the second equation in \cref{eq:sch-einstein} gives $f'/f=h'/h$.
+
+(c) With $\rho=Q^2/8\pi r^4$ and $m(\infty)=M$, $m(r)=M-\int_r^\infty4\pi r'^2\rho\,\dd r'=M-Q^2/2r$. If all the mass came from the field down to a radius $r_0$ we would have $M=Q^2/2r_0$, which diverges when $r_0\to0$. This is the infinite self-energy of the classical point charge. A finite $M$ requires a mass function that tends to $-\infty$ at the centre, and this is why the field is repulsive there.
+\end{solution}
+
+\begin{solution}{exr:rn-tortoise}
+(a) $r^2/\Delta=1+(2Mr-Q^2)/\Delta$. For $Q^2<M^2$, with $2M=r_++r_-$ and $Q^2=r_+r_-$,
+\[
+  \frac{r^2}{(r-r_+)(r-r_-)} = 1+\frac{1}{r_+-r_-}\Big(\frac{r_+^2}{r-r_+}-\frac{r_-^2}{r-r_-}\Big) .
+\]
+For $Q^2=M^2$, $r^2=(r-M)^2+2M(r-M)+M^2$, and the quotient is $1+\frac{2M}{r-M}+\frac{M^2}{(r-M)^2}$. For $Q^2>M^2$, $\Delta=(r-M)^2+a^2$ with $a^2=Q^2-M^2$, and
+\[
+  2Mr-Q^2 = 2M(r-M)+(2M^2-Q^2),
+\]
+so the quotient is $1+M\,\Delta'/\Delta+(2M^2-Q^2)/[(r-M)^2+a^2]$. Each term is integrated directly.
+
+(b) When $Q\to0$, $r_+\to2M$ and $r_-\simeq Q^2/2M\to0$. The coefficient of the second logarithm, $r_-^2/(r_+-r_-)$, tends to zero as $Q^4$, faster than the logarithm $\ln(r/r_-)$ grows. What remains is $r+2M\ln\abs{r/2M-1}$.
+
+(c) $r_*\to-\infty$ logarithmically at $r_+$, and $r_*\to+\infty$ logarithmically at $r_-$. In the extremal case the pole dominates: $r_*\to-\infty$ from outside and $r_*\to+\infty$ from inside.
+\end{solution}
+
+\begin{solution}{exr:rn-kappa}
+(a) $\dd\hat u\,\dd\hat v=-\alpha^2\hat u\hat v\,\dd u\,\dd v$, so the coefficient is $f/(\alpha^2\hat u\hat v)$ with $\hat u\hat v=-\e^{2\alpha r_*}$. Near $r_+$, $r_*\simeq\frac1{2\kappa_+}\ln(r-r_+)$ and $\e^{2\alpha r_*}\propto(r-r_+)^{\alpha/\kappa_+}$, while $f\propto r-r_+$.
+
+(b) The coefficient vanishes as $(r-r_+)^{1/2}$. The metric is still degenerate at the horizon and cannot be continued through it.
+
+(c) Near $r_0$, $f\simeq f'(r_0)(r-r_0)$ and $r_*\simeq\ln\abs{r-r_0}/f'(r_0)$. The product $\e^{2\alpha r_*}$ has a simple zero if $2\alpha=f'(r_0)$. If $f'(r_0)<0$, as at $r_-$, the signs of the exponents are exchanged, and in both cases $\alpha=\frac12\abs{f'(r_0)}$. For Schwarzschild $f'(2M)=1/2M$ and $\alpha=1/4M$.
+
+(d) The zero is double, $f'(M)=0$, and $r_*\simeq-M^2/(r-M)$. The exponential $\e^{2\alpha r_*}$ vanishes faster than any power, so it cannot cancel $(r-M)^2$ for any $\alpha$. Other functions of $u$ and $v$ must be used.
+\end{solution}
+
+\begin{solution}{exr:rn-fall}
+(a) With $q=L=0$ and $E=1$, \cref{eq:rn-radial} is $\dot r^2=1-f=(2Mr-Q^2)/r^2$. It vanishes at $r_{\min}=Q^2/2M$. Since $Q^2=r_+r_-$ and $2M=r_++r_-$, $r_{\min}=r_-\cdot\frac{r_+}{r_++r_-}<r_-$.
+
+(b) $\dd\tau=r\,\dd r/\sqrt{2Mr-Q^2}$ in absolute value, and
+\[
+  \dv{}{r}\left[\frac{(Mr+Q^2)\sqrt{2Mr-Q^2}}{3M^2}\right] = \frac{(2Mr-Q^2)+(Mr+Q^2)}{3M\sqrt{2Mr-Q^2}} = \frac{r}{\sqrt{2Mr-Q^2}} .
+\]
+(c) $r_+=1.6M$ and $r_-=0.4M$. $\tau(r_+)=\frac{2.24\times1.6}{3}M=1.195M$ and $\tau(r_-)=\frac{1.04\times0.4}3M=0.139M$, so the difference is $1.056M=52\ \mu$s.
+\end{solution}
+
+\begin{solution}{exr:rn-light}
+(a) For light, $\dot r^2=E^2-L^2f/r^2$. The circular orbits are at the extrema of $f/r^2=r^{-2}-2Mr^{-3}+Q^2r^{-4}$, whose derivative is $-2r^{-5}(r^2-3Mr+2Q^2)$.
+
+(b) For $Q=M$, $r^2-3Mr+2M^2=(r-M)(r-2M)$. The photon sphere is at $r=2M$ (the other root is the horizon). There $f=\frac14$, and $b_{\mathrm c}=r/\sqrt f=4M$.
+
+(c) $4/(3\sqrt3)=0.770$: the shadow is $23\%$ smaller. An observation with an error of $10\%$ in the size, and with the mass known independently, can therefore exclude a charge close to the maximum. It says nothing about charges $Q\ll M$, because the effect is proportional to $Q^2$.
+\end{solution}
+
+\begin{solution}{exr:rn-extremal}
+(a) At rest $f\dot t^2=1$, so $f\dot t=\sqrt f=1-M/r$ and $E=1-M/r+qM/r$. This is the potential energy per unit mass. For $q=1$ it is constant, $E=1$, and there is no force.
+
+(b) $V(r)=\sqrt f+qQ/r$, and $V'=0$ gives
+\[
+  q = \frac{Mr-Q^2}{Q\sqrt{r^2-2Mr+Q^2}} .
+\]
+It tends to $M/Q$ far away and to infinity at $r_+$. For each $q>M/Q$ there is an equilibrium radius. It is a maximum of $V$, since $V$ decreases towards infinity as $1+(qQ-M)/r$, and hence an unstable equilibrium.
+
+(c) For $Q=M$, $\int\dd r/(1-M/r)=r+M\ln(r-M)$, which diverges at $r=M$. For $Q<M$, $1/\sqrt f$ behaves as $(r-r_+)^{-1/2}$, which is integrable.
+\end{solution}
+
+\begin{solution}{exr:rn-overcharge}
+(a) Here $r_+=1+\sqrt{1-Q^2}=1.0200$ and $Q/r_+=0.98020$. The particle enters if $\mathcal E\ge0.98020\,e$, and the final object has $Q_{\mathrm f}=Q+e>M_{\mathrm f}=1+\mathcal E$ if $\mathcal E<e-0.0002$. Both are possible if $0.98020\,e<e-0.0002$, that is, $e>0.0101$.
+
+(b) For $e=0.02$ the window is $0.01960\le\mathcal E<0.01980$, and $0.0197$ is inside.
+
+(c) $Q_{\mathrm f}-M_{\mathrm f}=1.0198-1.0197=1.0\times10^{-4}$. The self-energy is of order $e^2/2r_+=2.0\times10^{-4}$, larger than the excess. The test-particle calculation neglects precisely the terms on which the answer depends, so it proves nothing. The calculation of Sorce and Wald, complete to second order, shows that the hole is not overcharged.
+\end{solution}
+
+\begin{solution}{exr:rn-charge}
+(a) $\sqrt{4\pi\varepsilon_0G}=\sqrt{4\pi\times8.854\times10^{-12}\times6.674\times10^{-11}}=8.617\times10^{-11}$~C/kg. For the electron $e/\mu=1.602\times10^{-19}/9.109\times10^{-31}=1.759\times10^{11}$~C/kg, and the quotient is $2.04\times10^{21}$. For the proton, $1836$ times less. With $\Msun=1.988\times10^{30}$~kg, $Q=M$ is $1.71\times10^{20}$~C, and multiplying by $9.0\times10^{-19}$ we obtain $154$~C.
+
+(b) The limit is $Q/M=4.90\times10^{-22}$, or $0.84$~C for $10\,\Msun$. They are $5.2\times10^{18}$ electrons, with a total mass of $4.8\times10^{-12}$~kg.
+
+(c) $Q=0.1M$ is $1.7\times10^{20}$~C, the charge of $1.07\times10^{39}$ protons, with a mass of $1.8\times10^{12}$~kg. It is $10^{-19}$ of the mass of the hole. A cloud of gas with a mass comparable to that of a small mountain is sufficient.
+\end{solution}
+
+\begin{solution}{exr:rn-program}
+(a) Differentiating $\dot r^2=\mathcal R(r)$ and dividing by $2\dot r$,
+\[
+  \ddot r = \frac12\mathcal R'(r) = \Big(E-\frac{qQ}r\Big)\frac{qQ}{r^2}-\frac{f'}{2}\Big(1+\frac{L^2}{r^2}\Big)+\frac{f\,L^2}{r^3} .
+\]
+With the first-order equation one would have to change the sign of $\dot r=\pm\sqrt{\mathcal R}$ by hand at each turning point, where, in addition, the numerical error can make $\mathcal R$ negative. The second-order one passes through them smoothly. Neither of them contains $1/f$, so the horizons cause no difficulty.
+
+(b) For example,
+\begin{verbatim}
+import numpy as np
+from scipy.integrate import solve_ivp
+Q, r0, L = 0.95, 10.0, 3.0                       # units of M
+f  = lambda r: 1 - 2/r + Q**2/r**2
+df = lambda r: 2/r**2 - 2*Q**2/r**3
+def orbit(q):
+    E = 1.2*np.sqrt(f(r0)) + q*Q/r0              # same velocity for all q
+    R = lambda r: (E - q*Q/r)**2 - f(r)*(1 + L**2/r**2)
+    def rhs(tau, y):
+        r, v, phi = y
+        a = (E - q*Q/r)*q*Q/r**2 - df(r)/2*(1 + L**2/r**2) + f(r)*L**2/r**3
+        return [v, a, L/r**2]
+    s = solve_ivp(rhs, [0, 40], [r0, -np.sqrt(R(r0)), 0],
+                  rtol=1e-11, atol=1e-12, max_step=0.05)
+    error = np.max(np.abs(s.y[1]**2 - R(s.y[0])))
+    return s.y[0], s.y[2], error
+for q in (-Q, 0, Q):
+    r, phi, error = orbit(q)
+    print(q, r.min(), error)
+\end{verbatim}
+The minimum radii are $0.580M$, $0.654M$ and $3.813M$, and the error of the constraint stays below $10^{-9}$.
+
+(c) The particle is captured if $\mathcal R(r)>0$ for all $r$ between $r_+$ and $r_0$. The minimum of $\mathcal R$ in this interval changes sign at $q\simeq0.558$, for which the orbit approaches asymptotically the circle $r\simeq2.28M$.
+\end{solution}

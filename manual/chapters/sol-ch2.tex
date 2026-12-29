@@ -1,0 +1,96 @@
+\section*{Chapter 2}
+
+\begin{solution}{exr:pen-coordinates}
+(a) With $\tilde v=\frac12(T+R)$ and $\tilde u=\frac12(T-R)$, the product formula gives $2\cos\tilde u\cos\tilde v=\cos(\tilde v+\tilde u)+\cos(\tilde v-\tilde u)=\cos T+\cos R$. Then
+\[
+  2t=\tan\tilde v+\tan\tilde u=\frac{\sin(\tilde v+\tilde u)}{\cos\tilde u\cos\tilde v}=\frac{2\sin T}{\cos T+\cos R} ,\qquad
+  2r=\tan\tilde v-\tan\tilde u=\frac{2\sin R}{\cos T+\cos R} .
+\]
+(b) For $R=0$, $t=\sin T/(1+\cos T)=\tan(T/2)$. For $T=0$, $r=\sin R/(1+\cos R)=\tan(R/2)$.
+
+(c) From $r_0(\cos T+\cos R)=\sin R$, $\cos T=\sin R/r_0-\cos R$. The largest $R$ is on $T=0$, $R_{\max}=2\arctan r_0$. The curve $r_0=1$ is the solid line of \cref{fig:pen-minkowski} that passes through $R=\pi/2$.
+\end{solution}
+
+\begin{solution}{exr:pen-slopes}
+For large positive $z$, $\arctan z\simeq\frac\pi2-\frac1z$, and for large negative $z$, $\arctan z\simeq-\frac\pi2-\frac1z$.
+
+(a) $u=(1-w)t$ and $v=(1+w)t$ both tend to $+\infty$, so
+\[
+  \pi-T\simeq\frac1t\Big(\frac1{1-w}+\frac1{1+w}\Big)=\frac{2}{(1-w^2)\,t} ,\qquad
+  R\simeq\frac1t\Big(\frac1{1-w}-\frac1{1+w}\Big)=\frac{2w}{(1-w^2)\,t} ,
+\]
+and the ratio is $w$. A particle at rest arrives vertically, and one with $w\to1$ arrives tangentially to $\scri^+$.
+
+(b) Now $v=(1+w)r\to+\infty$ and $u=-(1-w)r\to-\infty$. In the same way $\pi-R\simeq2/[(1-w^2)r]$ and $T\simeq2w/[(1-w^2)r]$. In particular, all the slices $t=$ const arrive horizontally.
+
+(c) $u=\ln t\to\infty$ and $v\to\infty$, so the curve ends at $i^+$, not at $\scri^+$. Its speed $1-1/t$ is smaller than one for $t>1/2$, so it is a possible world line, but not a free one. Since $\pi/2-\tilde u\simeq1/\ln t$ is much larger than $\pi/2-\tilde v\simeq1/(2t)$, $R/(\pi-T)\to1$: the curve arrives tangentially to $\scri^+$. A particle must approach the speed of light faster than this, with $t-r$ bounded, to end on $\scri^+$.
+\end{solution}
+
+\begin{solution}{exr:pen-ckv}
+(a) As in the proof of \cref{thm:geo-noether}, $\dv{}{\lambda}(K_a\dot x^a)=\frac12(\Lie_Kg)_{ab}\dot x^a\dot x^b=\varphi\,g_{ab}\dot x^a\dot x^b$. It vanishes for null geodesics. For massive particles it is equal to $-\varphi$.
+
+(b) By the Leibniz rule, $\Lie_K(\Omega^2g)=K^c\partial_c(\Omega^2)\,g+\Omega^2\Lie_Kg=2\,(K^c\partial_c\ln\Omega)\,\Omega^2g$. For null geodesics the constant is also the same, because $\tilde p_a=p_a$.
+
+(c) From \cref{eq:killing} with $\partial_aK^c=\delta^c_a$ and constant $g_{ab}=\eta_{ab}$, $\Lie_K\eta_{ab}=2\eta_{ab}$, so $\varphi=1$. For the ray, $x_a\dot x^a=(b_a+k_a\lambda)k^a=b_ak^a$, which is constant.
+\end{solution}
+
+\begin{solution}{exr:pen-scri}
+(a) $\ell=62\times1.477=91.6$~km and $r=410$~Mpc $=1.27\times10^{22}$~km. With $u=0$, $v=2r$, so $\frac\pi2-\tilde v\simeq\ell/(2r)=3.6\times10^{-21}$. On a diagram of the size of this page the distance between the detector and $\scri^+$ would be smaller than the radius of a proton by many orders of magnitude. For the source, the detector is at $\scri^+$.
+
+(b) $0.2$~s corresponds to $6.0\times10^4$~km $=655\,\ell$. The signal starts at $u=-655$, so $\tilde u$ goes from $-\arctan655=-1.5693$ to $0$. The interval is $1.5693$, one half of the total length $\pi$ of $\scri^+$ in $\tilde u$ to three figures. All that happened before is squeezed into the last $0.0015$ near $i^0$.
+\end{solution}
+
+\begin{solution}{exr:pen-rindler}
+(a) $K^t=\alpha x$, $K^x=\alpha t$. Then $K^b\partial_bK^t=K^x\,\partial_x(\alpha x)=\alpha^2t$ and $K^b\partial_bK^x=K^t\,\partial_t(\alpha t)=\alpha^2x$. On $t=x$ these are $\alpha^2x=\alpha K^t$ and $\alpha^2t=\alpha K^x$.
+
+(b) With $g_{\eta\eta}=-\e^{2\alpha\zeta}$, $\nu_2/\nu_1=\e^{\alpha(\zeta_1-\zeta_2)}$: the signals received higher up (larger $\zeta$) are redshifted. An observer at fixed $\zeta$ has $uv=-\alpha^{-2}\e^{2\alpha\zeta}$, that is, $x^2-t^2=(\e^{\alpha\zeta}/\alpha)^2$. By comparison with \cref{eq:pen-hyperbola} the acceleration is $\alpha\,\e^{-\alpha\zeta}$, which diverges at the horizon.
+
+(c) $c/g=2.998\times10^8/9.81=3.06\times10^7$~s $=354$~days. The probe can send useful signals during $354$~days of its own time. The factor $\e^{-\alpha\tau}=10^{-6}$ is reached at $\tau=13.8\,c/g=13.4$~years. By \cref{eq:pen-freeze} the signal that arrives then was emitted when $1-\alpha t_{\rm e}=10^{-6}$, that is, $30.6$~s before the crossing. The last day of the probe before the crossing, except for these $30.6$~s, takes from $\tau=5.7$ to $13.4$ years to arrive: almost eight years on board.
+\end{solution}
+
+\begin{solution}{exr:pen-shell}
+(a) The ray and the shell meet at $v=v_0$, where $r=\frac12(v_0-u)$. From there the ray is in the exterior metric, and it escapes if and only if $r>2M$, that is, $u<v_0-4M$. The events of the flat region with $u<v_0-4M$ are in the past of $\scri^+$ and those with $u>v_0-4M$ are not. The boundary is $u=v_0-4M$.
+
+(b) The horizon appears at the centre at $t=v_0-4M$ and expands at the speed of light, $r_{\mathcal H}(t)=t-(v_0-4M)$, until it meets the shell at $t=v_0-2M$ with radius $2M$. From then on it is at $r=2M$ in the exterior. The shell arrives at the centre at $t=v_0$, so the horizon is there a time $4M$ earlier.
+
+(c) With $GM_\odot/c^3=4.925\,\mu$s, $4GM/c^3=197\,\mu$s for $10\,\Msun$ and $84.7$~s for $4.3\times10^6\,\Msun$. The observer at the centre cannot know it. The shell comes in at the speed of light and no signal can announce it. The space around the observer is flat until the shell arrives, although it already belongs to the black hole. The horizon is there because of what will happen later.
+\end{solution}
+
+\begin{solution}{exr:pen-frw}
+(a) The metric is conformal to Minkowski spacetime with $t\to\eta$ and $r\to\chi$, restricted to $\eta>0$. By \cref{eq:pen-tr-inverse}, $\eta>0$ is the same as $T>0$, so the diagram is the upper half of the triangle of \cref{fig:pen-minkowski}: $0\le R<\pi$, $0<T<\pi-R$. The Big Bang is the horizontal side $T=0$. It is a spacelike singularity: it is not a place but an instant, in the past of all observers. The boundary contains $i^+$ and $\scri^+$, and $i^0$ as a corner. There is no $\scri^-$ and no $i^-$.
+
+(b) Radial light satisfies $\dd\chi=\pm\dd\eta$, and it can have travelled at most since $\eta=0$, so $\chi\le\eta$. The proper distance at constant time is $a\chi=a_1\eta^2$, while $t=\int_0^\eta a_1\eta'\,\dd\eta'=\frac12a_1\eta^2$. The horizon is at $2t$.
+
+(c) No. This universe is not asymptotically flat, as \cref{def:pen-horizon} assumes, but its diagram has a $\scri^+$ and the same question can be asked. Every event has an outgoing ray that ends at $\scri^+$, so the past of $\scri^+$ is the whole spacetime. The particle horizon is a different notion. It separates what a given observer has already been able to see from what has not been seen yet, and it grows with time.
+\end{solution}
+
+\begin{solution}{exr:pen-code}
+(a) A possible program is
+\begin{verbatim}
+import numpy as np
+import matplotlib.pyplot as plt
+
+def h(x):
+    return np.arctan(x)          # or np.pi/2*np.tanh(x)
+
+s = np.tan(np.linspace(-1.5707, 1.5707, 2001))
+fig, ax = plt.subplots()
+for r in [0.25, 0.5, 1, 2, 4]:
+    ut, vt = h(s - r), h(s + r)
+    ax.plot(vt - ut, vt + ut, "b")
+for t in [-2, -1, 0, 1, 2]:
+    ut, vt = h(t - abs(s)), h(t + abs(s))
+    ax.plot(vt - ut, vt + ut, "r--")
+ax.set_aspect("equal")
+plt.show()
+\end{verbatim}
+The triangle, the light rays at $45^\circ$, the position of $i^\pm$, $i^0$ and $\scri^\pm$ and all the causal relations are the same for any increasing $h$ with the same limits. The shape of the curves of constant $r$ and $t$ depends on $h$ and has no invariant meaning.
+
+(b) For large $z$, $\tanh z\simeq1-2\e^{-2z}$. On $r=r_0$, $\frac\pi2-\tilde u\simeq\pi\,\e^{-2(t-r_0)}$ and $\frac\pi2-\tilde v\simeq\pi\,\e^{-2(t+r_0)}$, so
+\[
+  \frac R{\pi-T}\to\frac{\e^{2r_0}-\e^{-2r_0}}{\e^{2r_0}+\e^{-2r_0}}=\tanh2r_0 .
+\]
+With $\arctan$ the same limit is $0$ for all $r_0$, by \cref{exr:pen-slopes}.
+
+(c) $\dd u\,\dd v=\dd\tilde u\,\dd\tilde v/[(1-\tilde u^2)(1-\tilde v^2)]$, and the necessary factor is $\Omega=(1-\tilde u^2)^{1/2}(1-\tilde v^2)^{1/2}=1/(\cosh u\cosh v)$. The radius of the spheres in the rescaled metric is $\Omega r=(v-u)/(2\cosh u\cosh v)$, which tends to zero as $v\to\infty$ at fixed $u$. All the directions of $\scri^+$ collapse to one point and the rescaled metric is degenerate there. With $\arctan$ the radius on $\scri^+$ is $\sin R=\cos\tilde u\neq0$. The factor $\Omega$ must go to zero as $1/r$, no faster, for $\scri^+$ to be a regular surface.
+\end{solution}

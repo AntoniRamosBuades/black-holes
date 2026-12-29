@@ -1,0 +1,53 @@
+\chapter*{Preface}\addcontentsline{toc}{chapter}{Preface}\markboth{PREFACE}{PREFACE}
+
+\section*{Purpose and scope}
+This manual accompanies my lectures in \emph{Black Holes}, a course of the Master's degree in Advanced Physics and Applied Mathematics at the Universitat de les Illes Balears. It grew out of my handwritten lecture notes, which have been rewritten, completed and checked for this edition. The aim is a self-contained text that takes students from the geometry of a given spacetime to the physics of black holes: their causal structure, the motion of particles and light around them, the energy that can be extracted from them, and their thermodynamics.
+
+The manual has seven chapters:
+\begin{enumerate}
+  \item \textbf{Spacetime, geodesics and symmetries} (\cref{ch:geodesics}): the metric and causal structure, the geodesic equation, Killing vectors and conserved quantities.
+  \item \textbf{Penrose diagrams} (\cref{ch:penrose}): null coordinates, compactification, Minkowski spacetime and its infinities.
+  \item \textbf{The Schwarzschild black hole} (\cref{ch:schwarzschild}): Birkhoff's theorem, the event horizon, Kruskal coordinates, orbits and light rays.
+  \item \textbf{The Reissner--Nordstr\"om black hole} (\cref{ch:rn}): derivation of the solution, Cauchy horizons, charged particles, cosmic censorship.
+  \item \textbf{The Kerr black hole} (\cref{ch:kerr}): Boyer--Lindquist and Kerr--Schild coordinates, the ring singularity, equatorial orbits, uniqueness theorems.
+  \item \textbf{Ergosphere and energy extraction} (\cref{ch:energy}): frame dragging, the Penrose process, the irreducible mass.
+  \item \textbf{Black hole thermodynamics} (\cref{ch:thermo}): the area theorem, surface gravity, the four laws, Hawking radiation.
+\end{enumerate}
+
+\section*{How to use this manual}
+Each chapter opens with a list of learning objectives and closes with a summary and a set of exercises: derivations, estimates for real black holes, and a few short programs. Complete solutions are given in Appendix~\ref{app:solutions}; try each exercise before reading its solution. The chapters are meant to be read in order. \cref{ch:geodesics} reviews tools that some readers will know from a first course in general relativity. Useful complements are the textbooks of Carroll~\cite{Carroll} and Poisson~\cite{Poisson} and the lecture notes of Townsend~\cite{Townsend}.
+
+Five companion Jupyter notebooks (folder \texttt{notebooks/} of the repository) use the free Python libraries NumPy, SciPy, SymPy and Matplotlib:
+\begin{center}
+\small
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{66mm}@{}}
+  \toprule
+  Notebook & Chapters & Content\\
+  \midrule
+  \texttt{01\_metrics\_and\_geodesics} & \ref{ch:geodesics}, \ref{ch:schwarzschild}, \ref{ch:rn} & Christoffel symbols, geodesic and Einstein equations with SymPy\\
+  \texttt{02\_penrose\_diagrams} & \ref{ch:penrose}, \ref{ch:schwarzschild} & Drawing Penrose diagrams of Minkowski and Schwarzschild\\
+  \texttt{03\_schwarzschild\_orbits} & \ref{ch:schwarzschild} & Effective potential, orbits, light deflection and infall\\
+  \texttt{04\_kerr\_black\_holes} & \ref{ch:kerr}, \ref{ch:energy} & Horizons, ergosphere, frame dragging and circular orbits\\
+  \texttt{05\_energy\_and\_thermodynamics} & \ref{ch:energy}, \ref{ch:thermo} & Irreducible mass, mergers and the area theorem, Hawking temperature\\
+  \bottomrule
+\end{tabular}
+\end{center}
+They are short and need little experience of Python. They are meant to be modified: change the mass, the charge, the spin or the initial conditions and see what happens.
+
+\section*{Prerequisites}
+A first course in general relativity (metric, covariant derivative, curvature, Einstein's equations), special relativity, electromagnetism in covariant form, and analytical mechanics. The first two chapters recall the main definitions.
+
+\section*{Notation and conventions}\addcontentsline{toc}{section}{Notation and conventions}\label{sec:conventions}
+\begin{itemize}
+  \item The \textbf{metric signature} is $(-,+,+,+)$. Indices $a,b,c,\dots$ run from $0$ to $3$, and repeated indices are summed. The Einstein equations are $G_{ab}=8\pi T_{ab}$, with the curvature conventions of \cite{MTW,Wald}.
+  \item \textbf{Units:} $G=c=1$, so mass, length and time have the same dimension. We keep $\hbar$ and $\kB$ explicit and restore all constants for numerical values. One solar mass corresponds to $1.477$~km or $4.925\,\mu$s.
+  \item \textbf{Geodesics.} A dot is the derivative with respect to the affine parameter, which for massive particles is the proper time $\tau$. The Lagrangian is $\Lag=\frac12g_{ab}\dot x^a\dot x^b$, equal to $-\frac12$ for massive particles and $0$ for light.
+  \item \textbf{Constants of motion.} $E$ and $L$ are the energy and the axial angular momentum per unit rest mass, $E=-\xi_a\dot x^a$ and $L=\psi_a\dot x^a$, with the Killing vectors $\xi=\partial_t$ and $\psi=\partial_\phi$. In \cref{sec:kerr-carter} and in \cref{ch:energy,ch:thermo}, where particles of different masses and light appear together, the same letters denote the total energy and angular momentum, $E=-p_t$ and $L=p_\phi$ with $p^a$ the four-momentum.
+  \item \textbf{Null coordinates.} $u=t-r_*$ is constant along outgoing and $v=t+r_*$ along ingoing radial light rays, where $r_*$ is the tortoise coordinate ($r_*=r$ in flat spacetime). A hat denotes the exponential (Kruskal) null coordinates $\hat u$, $\hat v$, and a tilde the compactified ones $\tilde u$, $\tilde v$ of the Penrose diagrams.
+  \item \textbf{Black hole parameters:} mass $M$, charge $Q$, angular momentum $J=aM$. The horizons are at $r_\pm$, where the function $\Delta(r)$ of the Reissner--Nordstr\"om or Kerr metric vanishes.
+  \item \textbf{Horizon quantities:} area $A$, angular velocity $\OmH$, surface gravity $\kappa$, Hawking temperature $\TH$, irreducible mass $\Mirr$.
+  \item \textbf{Letters with more than one meaning.} $A$ is the area of a horizon, but $A_a$ is the electromagnetic potential, and $A(u)$, $B(v)$ are functions in \cref{sec:rn-derivation}. $\omega$ is the angular velocity of frame dragging or the frequency of a wave. $T$ is the vertical coordinate of the Penrose diagrams, the time of the Kerr--Schild coordinates or a temperature. $\Omega$ is an angular velocity, but in \cref{ch:penrose} a conformal factor. The meaning is stated where each one is introduced.
+\end{itemize}
+
+\section*{Acknowledgements}
+I thank the students of \emph{Black Holes} for their questions and feedback.

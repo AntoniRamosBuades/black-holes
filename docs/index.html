@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Holes · open course manual · A. Ramos Buades (UIB)</title>
+<meta name="description" content="Open course manual (CC BY 4.0) for Black Holes, Master's degree in Advanced Physics and Applied Mathematics, Universitat de les Illes Balears: geodesics, Penrose diagrams, Schwarzschild, Reissner-Nordström and Kerr black holes, and black hole thermodynamics, with exercises, solutions and Python notebooks.">
+<meta name="author" content="Antoni Ramos Buades">
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#e3e6ea; --brand:#003d79; --accent:#b8322a; --bg:#fbfbfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  header { background:var(--brand); color:#fff; padding:56px 20px 44px; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  header .kicker { font:600 13px/1.2 system-ui, sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+  header h1 { font-size:42px; line-height:1.15; margin:10px 0 6px; font-weight:normal; }
+  header p { margin:4px 0; opacity:.92; }
+  .buttons { margin-top:24px; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { font:600 15px system-ui, sans-serif; text-decoration:none; padding:10px 16px; border-radius:6px; border:1px solid rgba(255,255,255,.6); color:#fff; }
+  .btn.primary { background:#fff; color:var(--brand); border-color:#fff; }
+  main section { padding:34px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:24px; font-weight:normal; color:var(--brand); margin:0 0 14px; }
+  .chapters { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:18px; font-weight:normal; }
+  .card h3 span { color:var(--accent); font-family:system-ui, sans-serif; font-size:14px; margin-right:6px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-family:system-ui, sans-serif; font-size:13px; color:var(--muted); font-weight:600; }
+  a { color:var(--brand); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:14px; }
+  pre { background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; white-space:pre-wrap; }
+  ul.features { padding-left:20px; margin:0; }
+  footer { color:var(--muted); font-size:14px; padding:28px 0 48px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Open educational resource · CC BY 4.0</div>
+    <h1>Black Holes</h1>
+    <p>An open course manual: from geodesics and Penrose diagrams to Kerr black holes and Hawking radiation</p>
+    <p><strong>Antoni Ramos Buades</strong> (<a style="color:#fff" href="https://orcid.org/0000-0002-6874-7421">ORCID 0000-0002-6874-7421</a>) · Departament de Física, Universitat de les Illes Balears</p>
+    <div class="buttons">
+      <a class="btn primary" href="bh-manual.pdf">Download the manual (PDF)</a>
+      <a class="btn" href="https://github.com/antoniramosbuades/black-holes">LaTeX sources &amp; notebooks</a>
+      <a class="btn" href="#cite">How to cite</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>About</h2>
+    <p>This manual accompanies my lectures in <em>Black Holes</em> (Master's degree in Advanced Physics and Applied Mathematics, UIB). It takes students from the geometry of spacetime to the physics of black holes, and it includes:</p>
+    <ul class="features">
+      <li>seven chapters with learning objectives, worked examples and summaries;</li>
+      <li>exercises with <strong>complete solutions</strong>;</li>
+      <li>five short <strong>Jupyter notebooks</strong> (NumPy, SciPy, SymPy and Matplotlib) to explore the results of the text;</li>
+      <li>free licence (CC BY 4.0): reuse and adapt it in your own courses.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contents</h2>
+    <div class="chapters">
+      <div class="card"><h3><span>1</span>Spacetime, geodesics and symmetries</h3><p>The metric and causal structure, the geodesic equation, Killing vectors and conserved quantities.</p></div>
+      <div class="card"><h3><span>2</span>Penrose diagrams</h3><p>Null coordinates, conformal compactification, Minkowski spacetime and its infinities.</p></div>
+      <div class="card"><h3><span>3</span>The Schwarzschild black hole</h3><p>Birkhoff's theorem, the event horizon, Kruskal coordinates, orbits and light rays.</p></div>
+      <div class="card"><h3><span>4</span>The Reissner–Nordström black hole</h3><p>Derivation of the solution, Cauchy horizons, charged particles, cosmic censorship.</p></div>
+      <div class="card"><h3><span>5</span>The Kerr black hole</h3><p>Boyer–Lindquist and Kerr–Schild coordinates, the ring singularity, equatorial orbits, uniqueness theorems.</p></div>
+      <div class="card"><h3><span>6</span>Ergosphere and energy extraction</h3><p>Frame dragging, the Penrose process, the irreducible mass.</p></div>
+      <div class="card"><h3><span>7</span>Black hole thermodynamics</h3><p>The area theorem, surface gravity, the four laws, Hawking radiation.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Companion notebooks</h2>
+    <table>
+      <tr><th>Notebook</th><th>Chapter</th><th>Open</th></tr>
+      <tr><td>Christoffel symbols, geodesic equations and the Einstein equations with SymPy</td><td>1, 3, 4</td>
+          <td><a href="https://colab.research.google.com/github/antoniramosbuades/black-holes/blob/main/notebooks/01_metrics_and_geodesics.ipynb">Colab</a> · <a href="https://github.com/antoniramosbuades/black-holes/blob/main/notebooks/01_metrics_and_geodesics.ipynb">GitHub</a></td></tr>
+      <tr><td>Drawing Penrose diagrams of Minkowski and Schwarzschild</td><td>2, 3</td>
+          <td><a href="https://colab.research.google.com/github/antoniramosbuades/black-holes/blob/main/notebooks/02_penrose_diagrams.ipynb">Colab</a> · <a href="https://github.com/antoniramosbuades/black-holes/blob/main/notebooks/02_penrose_diagrams.ipynb">GitHub</a></td></tr>
+      <tr><td>Effective potential, orbits, light deflection and infall</td><td>3</td>
+          <td><a href="https://colab.research.google.com/github/antoniramosbuades/black-holes/blob/main/notebooks/03_schwarzschild_orbits.ipynb">Colab</a> · <a href="https://github.com/antoniramosbuades/black-holes/blob/main/notebooks/03_schwarzschild_orbits.ipynb">GitHub</a></td></tr>
+      <tr><td>Horizons, ergosphere, frame dragging and circular orbits</td><td>5, 6</td>
+          <td><a href="https://colab.research.google.com/github/antoniramosbuades/black-holes/blob/main/notebooks/04_kerr_black_holes.ipynb">Colab</a> · <a href="https://github.com/antoniramosbuades/black-holes/blob/main/notebooks/04_kerr_black_holes.ipynb">GitHub</a></td></tr>
+      <tr><td>Irreducible mass, mergers and the area theorem, Hawking temperature</td><td>6, 7</td>
+          <td><a href="https://colab.research.google.com/github/antoniramosbuades/black-holes/blob/main/notebooks/05_energy_and_thermodynamics.ipynb">Colab</a> · <a href="https://github.com/antoniramosbuades/black-holes/blob/main/notebooks/05_energy_and_thermodynamics.ipynb">GitHub</a></td></tr>
+    </table>
+  </section>
+
+  <section id="cite">
+    <h2>How to cite</h2>
+    <pre>A. Ramos Buades, Black Holes: an open course manual,
+version 1.0, Universitat de les Illes Balears (2026). DOI: 10.5281/zenodo.XXXXXXX</pre>
+    <p>Errata and suggestions: <a href="https://github.com/antoniramosbuades/black-holes/issues">issue tracker</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  © 2026 Antoni Ramos Buades. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  · <a href="https://antoniramosbuades.github.io/">Back to homepage</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+\section*{Chapter 6}
+
+\begin{solution}{exr:energy-light}
+(a) For $r\gg M$, $\Delta\simeq r^2$, $g_{\phi\phi}\simeq r^2\sin^2\theta$ and $\omega\simeq2J/r^3$, which is negligible. Hence $\Omega_\pm\simeq\pm1/(r\sin\theta)$. The circle has radius $r\sin\theta$, so these are the angular velocities of something that moves along it at the speed of light in flat space, in the two directions.
+
+(b) At $r=2M$, $\theta=\pi/2$: $g_{tt}=0$, $g_{t\phi}=-a$ and $g_{\phi\phi}=4M^2+2a^2$. Light along $\phi$ satisfies $\Omega\,(2g_{t\phi}+\Omega\,g_{\phi\phi})=0$, with the solutions $\Omega=0$ and $\Omega=2a/(4M^2+2a^2)$. For $a=0.96\,M$ the second is $0.329/M$. The ray emitted backwards stays where it is for a moment.
+
+(c) From \cref{sec:energy-example}, $\Omega_+=0.385/M$ and $\Omega_-=0.197/M$. Both rays start in the direction of the rotation of the hole.
+\end{solution}
+
+\begin{solution}{exr:energy-surface}
+The inverse metric has $g^{rr}=\Delta/\Sigma$ and $g^{\theta\theta}=1/\Sigma$, and $F=r-r_e(\theta)$ has $\partial_rF=1$, $\partial_\theta F=-r_e'$. This gives \cref{eq:energy-sl-normal}. On the surface $\Delta=a^2\sin^2\theta$, and from \cref{eq:energy-re}
+\[
+  r_e' = \frac{a^2\sin\theta\cos\theta}{\sqrt{M^2-a^2\cos^2\theta}} .
+\]
+Substituting,
+\[
+  \Delta+(r_e')^2 = a^2\sin^2\theta\Bigl[1+\frac{a^2\cos^2\theta}{M^2-a^2\cos^2\theta}\Bigr] = \frac{a^2M^2\sin^2\theta}{M^2-a^2\cos^2\theta} .
+\]
+This is positive for $\theta\ne0,\pi$. A surface with a spacelike normal is timelike, so it can be crossed in both directions. For $r=r_+$ the norm of the normal is $g^{rr}=\Delta/\Sigma=0$: the horizon is a null surface.
+\end{solution}
+
+\begin{solution}{exr:energy-remnant}
+$GM/c^2=62\times1.4766=91.55$~km and $GM/c^3=3.054\times10^{-4}$~s. (a) $r_+/M=1+\sqrt{1-0.67^2}=1.7424$, so $r_+=159.5$~km, and the equatorial static limit is at $2M=183.1$~km. (b) $\OmH M=0.67/(2\times1.7424)=0.1923$, which gives $\OmH=630$~rad/s, or $100$ turns per second. (c) $\Mirr/M=\sqrt{r_+/2M}=0.9334$, so $\Mirr=57.9\,\Msun$ and the rotational energy is $4.1\,\Msun c^2$. It is larger than the energy that left in gravitational waves: more energy remains stored in the rotation of the final hole than was radiated.
+\end{solution}
+
+\begin{solution}{exr:energy-fragments}
+(a) In the rest frame of the parent, $p_1=\mu_1\gamma\,(u_0+v\,\hat n)$ with $\gamma=(1-v^2)^{-1/2}$ and $\hat n$ a unit vector orthogonal to $u_0$. Hence $E_1=-\xi\cdot p_1=\mu_1\gamma\,(E_0/\mu_0-v\,\xi\cdot\hat n)$. The part of $\xi$ orthogonal to $u_0$ has squared length $\xi\cdot\xi+(\xi\cdot u_0)^2=g_{tt}+E_0^2/\mu_0^2$, so $\xi\cdot\hat n$ is at most the square root of this. The minimum is the expression given. This argument does not require a turning point.
+
+(b) The bracket is negative when $v\sqrt{E_0^2/\mu_0^2+g_{tt}}>E_0/\mu_0$, that is, $v>(1+\mu_0^2\,g_{tt}/E_0^2)^{-1/2}$. The condition $v<1$ again demands $g_{tt}>0$.
+
+(c) With $E_0=\mu_0$ the speed must exceed $(1+g_{tt})^{-1/2}$. In the ergosphere $1+g_{tt}=2Mr/\Sigma\le2M/r<2$, so $v>1/\sqrt2=0.71$ in every case.
+
+(d) With $E_0^2/\mu_0^2=\frac13$ and $g_{tt}\to1$, $v>(1+3)^{-1/2}=\frac12$. The more tightly bound the parent is, the easier the process becomes, but even the last stable orbit of an extremal hole requires fragments with half the speed of light.
+\end{solution}
+
+\begin{solution}{exr:energy-turning}
+(a) Differentiate the quadratic equation with respect to $r$:
+\[
+  2\,\Omega_-'\,(g_{t\phi}+\Omega_-g_{\phi\phi})+g_{tt}'+2\Omega_-g_{t\phi}'+\Omega_-^2g_{\phi\phi}' = 0 .
+\]
+By \cref{eq:energy-omega-pm} the bracket is $-\sqrt\Delta$. In the equatorial plane $g_{tt}'=-2M/r^2$, $g_{t\phi}'=2Ma/r^2$ and $g_{\phi\phi}'=2r-2Ma^2/r^2$, so the other terms add up to $-\frac{2M}{r^2}(1-a\Omega_-)^2+2r\,\Omega_-^2$. Dividing by $2\sqrt\Delta$ gives the formula. The bracket in it is positive if $\sqrt{M/r^3}\,(1-a\Omega_-)>\Omega_-$, which is the condition stated.
+
+(b) A scan of $0<a<M$ and $r_+<r<2M$ confirms both statements, for example with
+\begin{verbatim}
+import numpy as np                               # units M = 1
+for a in np.linspace(0.01, 0.9999, 100):
+    r = np.linspace(1 + np.sqrt(1 - a*a) + 1e-10, 2, 3000)
+    D, gpp = r*r - 2*r + a*a, r*r + a*a + 2*a*a/r
+    W = (2*a/r - np.sqrt(D)) / gpp
+    assert np.all(W < 1/(r**1.5 + a)) and np.all(np.diff(D/gpp) > 0)
+\end{verbatim}
+
+(c) With $\ell=\abs L$ and $h=\Delta/g_{\phi\phi}^2$ we have $V_L=-\ell\omega+W$, where $W=\sqrt{\alpha^2\mu^2+\ell^2h}$, and $\Omega_-=\omega-\sqrt h$. Then
+\[
+  V_L' = -\ell\omega'+\frac{(\alpha^2)'\mu^2+\ell^2h'}{2W} .
+\]
+The term with $(\alpha^2)'$ is not negative. If $h'\ge0$, then $V_L'\ge-\ell\omega'>0$, because $\omega$ decreases with $r$. If $h'<0$, we use $W\ge\ell\sqrt h$ to obtain $\ell^2h'/2W\ge\ell h'/2\sqrt h=\ell\,(\sqrt h)'$, and $V_L'\ge-\ell\,\Omega_-'>0$. So $V_L$ increases throughout the equatorial ergosphere. A particle with $E<0$ moves where $V_L\le E$, an interval $r_+<r\le r_{\max}$ with no inner turning point. It falls into the hole.
+\end{solution}
+
+\begin{solution}{exr:energy-charged}
+(a) For radial motion $-f\,\dot t^2+\dot r^2/f=-1$, so $f\,\dot t=\sqrt{\dot r^2+f}$ and $E=\mu\sqrt{\dot r^2+f}+eQ/r$. At the horizon $f=0$ and $E=\mu\abs{\dot r}+eQ/r_+\ge eQ/r_+$. If $eQ<0$ the energy can be negative.
+
+(b) The hole changes by $\delta M=E$ and $\delta Q=e$, so $\delta M\ge(Q/r_+)\,\delta Q$. Differentiating $r_+^2-2Mr_++Q^2=0$ gives $(r_+-M)\,\dd r_+=r_+\,\dd M-Q\,\dd Q$. The right-hand side vanishes in the limiting case. Hence $r_+$ is constant if $r_+\ne M$, and in general it does not decrease.
+
+(c) Solving for the mass, $M=(r_+^2+Q^2)/2r_+=\Mirr+Q^2/4\Mirr$, which is \cref{eq:energy-cr} with $J=0$. The largest charge compatible with a horizon is $Q=M=r_+$, and then $\Mirr=M/2$. A sequence of reversible steps down to $Q=0$ extracts $50\%$ of the mass.
+\end{solution}
+
+\begin{solution}{exr:energy-sr}
+(a) The threshold is $\omega=2\,\OmH$, and from the formula of \cref{ex:energy-rates} $\OmH=0.3134/(10\times4.925\,\mu\mathrm s)=6363$~rad/s. The frequency is $\omega/2\pi=2025$~Hz. Waves of this frequency are inside the band of ground-based detectors.
+
+(b) $c/\omega=\bigl(2\times0.3134\bigr)^{-1}GM/c^2=1.60\,GM/c^2$. The waves have a wavelength comparable with the size of the hole.
+
+(c) No. For $m=1$ the threshold is $\OmH/2\pi=1013$~Hz, below the plasma frequency. Such waves do not propagate through the interstellar gas. The gas close to the hole is much denser and reflects them there.
+
+(d) The condition is $\mu_{\mathrm b}c^2<\hbar\OmH=1.0546\times10^{-34}\times6363$~J $=4.2\times10^{-12}$~eV. If the boson is much lighter than this, the instability exists but is too slow to matter.
+\end{solution}
+
+\begin{solution}{exr:energy-steps}
+\begin{verbatim}
+import numpy as np
+
+def mirr(M, J):
+    return np.sqrt((M**2 + np.sqrt(M**4 - J**2)) / 2)
+
+def extract(x, eps=1e-4, M=1.0, J=0.96):
+    path = [(M, J, mirr(M, J))]
+    while J > 0.05:
+        a = J / M
+        rp = M + np.sqrt(M**2 - a**2)
+        r = rp + x * (2*M - rp)
+        D, gtp = r**2 - 2*M*r + a**2, -2*M*a/r
+        gpp = r**2 + a**2 + 2*M*a**2/r
+        W = (-gtp - np.sqrt(D)) / gpp            # Omega_minus
+        if J - eps/W <= 0:
+            break
+        M, J = M - eps, J - eps/W
+        path.append((M, J, mirr(M, J)))
+    return np.array(path)
+
+for x in (0.01, 0.1, 0.5):
+    p = extract(x)
+    print(x, 1 - p[-1, 0], p[-1, 2], np.all(np.diff(p[:, 2]) > 0))
+\end{verbatim}
+(b) The extracted energy is $17.8\%$, $12.8\%$ and $4.6\%$ of the initial mass for $x=0.01$, $0.1$ and $0.5$. The maximum is $1-\Mirr/M=20\%$, reached for $x\to0$ and $\epsilon\to0$. The irreducible mass grows from $0.8$ to $0.822$, $0.872$ and $0.953$.
+
+(c) With $\epsilon=10^{-4}$ it grows at every step. With $\epsilon=10^{-3}$ and $x=0.01$ it decreases in three of the last steps, when $J\lesssim0.08$. There $\Omega_-$ is small and each photon takes away an angular momentum $\epsilon/\Omega_-$ that is no longer small compared with $J$. \Cref{eq:energy-deltamirr} is a statement of first order. When $\delta M-\OmH\,\delta J$ is itself very small, the terms of second order, which we have neglected both in $\Mirr$ and in the motion of the photon (its own effect on the metric), are not negligible. The test-particle approximation has failed, not the law.
+\end{solution}

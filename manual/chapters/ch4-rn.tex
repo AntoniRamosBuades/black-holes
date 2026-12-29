@@ -1,0 +1,450 @@
+\chapter[The Reissner--Nordstr\"om black hole]{The Reissner--Nordstr\"om\\ black hole}\label{ch:rn}
+
+\begin{objectives}
+  \item write the Einstein--Maxwell equations and derive their general spherically symmetric solution in null coordinates;
+  \item describe the horizons of the solution for $Q^2<M^2$, $Q^2=M^2$ and $Q^2>M^2$, and the roles of $t$ and $r$ in each region;
+  \item construct coordinates that are regular at each horizon, and read the Penrose diagrams of the three cases;
+  \item explain why the interior beyond the Cauchy horizon should not be taken literally;
+  \item obtain and integrate the equations of motion of charged test particles;
+  \item state the cosmic censorship conjecture, and estimate why astrophysical black holes are nearly neutral.
+\end{objectives}
+
+% =============================================================================
+\section{The Einstein--Maxwell equations}\label{sec:rn-equations}
+
+A black hole can carry electric charge. The solution that describes it was found by Reissner in 1916 \cite{Reissner}, a few months after that of Schwarzschild, and independently by Nordstr\"om in 1918. We shall see at the end of the chapter that real black holes have very little charge. The solution is worth studying for another reason: it has an inner horizon, a timelike singularity and an extremal limit, as rotating black holes do, but it is spherically symmetric and hence much simpler.
+
+The electromagnetic field is described by a potential $A_a$ and the field tensor $F_{ab}=\partial_aA_b-\partial_bA_a$. In our signature $A_a=(-\Phi,\bm A)$, with $\Phi$ the electrostatic potential, and the electric field is $E_i=F_{i0}$. Outside the charges the Maxwell equations are
+\begin{equation}\label{eq:rn-maxwell}
+  \nabla_bF^{ab} = 0,\qquad \partial_aF_{bc}+\partial_bF_{ca}+\partial_cF_{ab} = 0 .
+\end{equation}
+The field has energy and momentum, and therefore it curves the spacetime. In Gaussian units its energy--momentum tensor is
+\begin{equation}\label{eq:rn-tab}
+  T_{ab} = \frac1{4\pi}\Big(F_{ac}F_b{}^c-\frac14\,g_{ab}\,F_{cd}F^{cd}\Big) .
+\end{equation}
+Its trace vanishes, because $g^{ab}g_{ab}=4$. The Ricci scalar is then zero, and the Einstein equations $G_{ab}=8\pi T_{ab}$ reduce to
+\begin{equation}\label{eq:rn-einstein}
+  R_{ab} = 2\Big(F_{ac}F_b{}^c-\frac14\,g_{ab}\,F_{cd}F^{cd}\Big) .
+\end{equation}
+\Cref{eq:rn-maxwell,eq:rn-einstein} are the \emph{Einstein--Maxwell equations}. They are coupled: the field determines the metric, and the metric appears in the covariant derivative of the field.
+
+% =============================================================================
+\section{Derivation of the solution}\label{sec:rn-derivation}
+
+We look for all the spherically symmetric solutions, without assuming that they are static. The derivation also completes the proof of Birkhoff's theorem (\cref{thm:birkhoff}), which is the case without charge.
+
+\subsection{Metric and field}
+
+The metric of the two-dimensional space orthogonal to the spheres is, like any Lorentzian metric in two dimensions, conformally flat. In null coordinates $(u,v)$ we can therefore write
+\begin{equation}\label{eq:rn-null-ansatz}
+  \dd s^2 = -4h(u,v)\,\dd u\,\dd v+Z(u,v)^2\,\dOm .
+\end{equation}
+The function $Z$ is the areal radius, but for now it is an unknown function of the two coordinates. The function $h$ does not vanish, since the metric would be degenerate. The form~\labelcref{eq:rn-null-ansatz} is preserved by the changes $u\to u'(u)$, $v\to v'(v)$, a freedom that we shall recognise at the end.
+
+\paragraph{Maxwell equations.} A spherically symmetric field has no preferred direction tangent to the spheres, so $F_{u\theta}=F_{u\phi}=F_{v\theta}=F_{v\phi}=0$. Two components can remain:
+\begin{itemize}
+  \item $F_{uv}(u,v)$, a radial electric field;
+  \item $F_{\theta\phi}=P\sin\theta$, a radial magnetic field, which is a multiple of the area element of the sphere. The second equation in \cref{eq:rn-maxwell} makes $P$ constant. It is the charge of a magnetic monopole. None has ever been observed, and we set $P=0$; \cref{rem:rn-magnetic} explains what changes otherwise.
+\end{itemize}
+With $\sqrt{-g}=2hZ^2\sin\theta$ and $F^{uv}=-F_{uv}/(4h^2)$, the equations $\partial_b(\sqrt{-g}\,F^{ab})=0$ for $a=u,v$ say that $Z^2F_{uv}/h$ depends neither on $u$ nor on $v$. We write the constant as $-2Q$:
+\begin{equation}\label{eq:rn-fuv}
+  F_{uv} = -\frac{2Q\,h}{Z^2} ,\qquad F_{ab}F^{ab} = -\frac{2Q^2}{Z^4} .
+\end{equation}
+The sphere of radius $Z$ is crossed by a field $Q/Z^2$. By Gauss's law, $Q$ is the electric charge.
+
+\paragraph{Einstein equations.} Computing the Ricci tensor of \cref{eq:rn-null-ansatz} and the right-hand side of \cref{eq:rn-einstein}, the components $uu$, $vv$, $\theta\theta$ and $uv$ give, with commas for partial derivatives,
+\begin{align}
+  h\,Z_{,uu}-Z_{,u}\,h_{,u} &= 0 , \label{eq:rn-uu}\\
+  h\,Z_{,vv}-Z_{,v}\,h_{,v} &= 0 , \label{eq:rn-vv}\\
+  h\Big(1-\frac{Q^2}{Z^2}\Big)+Z\,Z_{,uv}+Z_{,u}Z_{,v} &= 0 , \label{eq:rn-thth}\\
+  \frac12\Big(\frac{h_{,u}}{h}\Big)_{,v}+\frac{Z_{,uv}}{Z} &= -\frac{Q^2}{Z^4}\,h . \label{eq:rn-uv}
+\end{align}
+The $\phi\phi$ equation is equivalent to the $\theta\theta$ one, and the rest are identities.
+
+\subsection{Integration}
+
+\paragraph{First integrals.} The first two equations are separable. \Cref{eq:rn-uu} says that $Z_{,uu}/Z_{,u}=h_{,u}/h$, so $Z_{,u}$ and $h$ are proportional, with a factor that can depend only on $v$. The second one works in the same way:
+\begin{equation}\label{eq:rn-first}
+  h = B(v)\,Z_{,u} ,\qquad h = A(u)\,Z_{,v} ,
+\end{equation}
+with two arbitrary functions $A(u)$ and $B(v)$.
+
+\paragraph{Second integrals.} We insert $h=A\,Z_{,v}$ in the first term of \cref{eq:rn-thth}. Since $A$ does not depend on $v$,
+\[
+  A\,Z_{,v}\Big(1-\frac{Q^2}{Z^2}\Big) = \Big[A\Big(Z+\frac{Q^2}{Z}\Big)\Big]_{,v},\qquad
+  Z\,Z_{,uv}+Z_{,u}Z_{,v} = (Z\,Z_{,u})_{,v} ,
+\]
+and the equation becomes a total derivative with respect to $v$. With $h=B\,Z_{,u}$ we obtain another one with respect to $u$:
+\begin{equation}\label{eq:rn-total}
+  \Big[A(u)\Big(Z+\frac{Q^2}{Z}\Big)+Z\,Z_{,u}\Big]_{,v} = 0 ,\qquad
+  \Big[B(v)\Big(Z+\frac{Q^2}{Z}\Big)+Z\,Z_{,v}\Big]_{,u} = 0 .
+\end{equation}
+Each bracket is a function of one variable, $F(u)$ and $G(v)$ respectively, and therefore
+\begin{equation}\label{eq:rn-second}
+  Z_{,u} = -A(u)\Big(1+\frac{Q^2}{Z^2}\Big)+\frac{F(u)}{Z} ,\qquad
+  Z_{,v} = -B(v)\Big(1+\frac{Q^2}{Z^2}\Big)+\frac{G(v)}{Z} .
+\end{equation}
+
+\paragraph{Combination.} We now have four functions of one variable, but they are not independent. Multiply the first equation in \cref{eq:rn-second} by $Z_{,v}$ and the second by $Z_{,u}$, and use \cref{eq:rn-first}:
+\[
+  Z_{,u}Z_{,v} = -h\Big(1+\frac{Q^2}{Z^2}\Big)+\frac{F(u)\,Z_{,v}}{Z}
+              = -h\Big(1+\frac{Q^2}{Z^2}\Big)+\frac{G(v)\,Z_{,u}}{Z} .
+\]
+Hence $Z_{,u}/Z_{,v}=F(u)/G(v)$. But \cref{eq:rn-first} says that the same ratio is $A(u)/B(v)$. Consequently
+\begin{equation}\label{eq:rn-constant}
+  \frac{F(u)}{A(u)} = \frac{G(v)}{B(v)} = 2M .
+\end{equation}
+The left-hand side depends only on $u$ and the right-hand side only on $v$, so both are a constant, which we call $2M$. The solution is
+\begin{equation}\label{eq:rn-solution}
+  Z_{,u} = -A(u)\,\mathcal F(Z),\qquad Z_{,v} = -B(v)\,\mathcal F(Z),\qquad h = -A(u)\,B(v)\,\mathcal F(Z),
+\end{equation}
+with
+\[
+  \mathcal F(Z) = 1-\frac{2M}{Z}+\frac{Q^2}{Z^2} .
+\]
+One equation remains, \cref{eq:rn-uv}. Substituting \cref{eq:rn-solution} one finds that it is satisfied identically.
+
+\paragraph{Meaning of the solution.} From \cref{eq:rn-solution}, $\dd Z=-\mathcal F(Z)\,[A\,\dd u+B\,\dd v]$. We define a new coordinate $t$ by $\dd t=A\,\dd u-B\,\dd v$, which is integrable because $A$ depends only on $u$ and $B$ only on $v$. Then
+\[
+  -4h\,\dd u\,\dd v = \mathcal F\cdot4AB\,\dd u\,\dd v = \mathcal F\big[(A\,\dd u+B\,\dd v)^2-(A\,\dd u-B\,\dd v)^2\big] = \frac{\dd Z^2}{\mathcal F}-\mathcal F\,\dd t^2 .
+\]
+The arbitrary functions have disappeared. They represented the freedom to relabel the null rays, $u\to u'(u)$ and $v\to v'(v)$. Writing $r$ for $Z$, we have proved the following result.
+
+\begin{theorem}[Generalised Birkhoff theorem]\label{thm:rn-birkhoff}
+Every spherically symmetric solution of the source-free Einstein--Maxwell equations (with $P=0$) in which the areal radius is not constant is locally isometric to a region of the extended Reissner--Nordstr\"om spacetime,
+\begin{equation}\label{eq:rn-metric}
+  \dd s^2 = -\frac{\Delta}{r^2}\,\dd t^2+\frac{r^2}{\Delta}\,\dd r^2+r^2\,\dOm ,\qquad \Delta = r^2-2Mr+Q^2 ,\qquad A = -\frac Qr\,\dd t ,
+\end{equation}
+with constant $M$ and $Q$. In particular it has the Killing vector $\partial_t$, and it is static where $\Delta>0$.
+\end{theorem}
+
+For $Q=0$ this is \cref{thm:birkhoff}. As before, $M$ is identified with the mass by comparison with the Newtonian field at large $r$. A charged star that pulsates radially emits neither gravitational nor electromagnetic waves. The choice $A(u)=\frac12$, $B(v)=-\frac12$ for the two functions of \cref{eq:rn-solution} (not to be confused with the potential $A$ of \cref{eq:rn-metric}) gives $t=\frac12(u+v)$ and the null coordinates of the exterior region, $u=t-r_*$ and $v=t+r_*$, that we use below.
+
+\begin{remark}[The constant $Z$]\label{rem:rn-constant}
+We divided by $Z_{,u}$ and $Z_{,v}$. \Cref{eq:rn-uu,eq:rn-vv} say that $Z_{,u}/h$ is a function of $v$ only and $Z_{,v}/h$ of $u$ only, even where they vanish. At isolated values this is harmless: it is what happens at a horizon. If one of them vanishes in an open set, \cref{eq:rn-thth} gives $Z^2=Q^2$, so $Z$ is constant. This is a separate solution, that of Bertotti and Robinson, a product of a sphere of radius $\abs Q$ and a two-dimensional spacetime of constant negative curvature. It does not exist without charge. We shall meet it again near the horizon of the extremal black hole.
+\end{remark}
+
+\begin{remark}[Magnetic charge]\label{rem:rn-magnetic}
+If $P\neq0$ the energy--momentum tensor depends only on $Q^2+P^2$. The whole derivation is valid with this replacement in the metric, and the field acquires the term $F_{\theta\phi}=P\sin\theta$. A neutral particle cannot distinguish the two kinds of charge.
+\end{remark}
+
+% =============================================================================
+\section{Horizons and singularity}\label{sec:rn-horizons}
+
+From now on $f(r)=\Delta/r^2=1-2M/r+Q^2/r^2$. In Gaussian units with $G=c=1$ the charge has the dimensions of a length, like the mass. In SI units the dimensionless ratio is
+\begin{equation}\label{eq:rn-si}
+  \frac QM \;\to\; \frac{Q}{\sqrt{4\pi\varepsilon_0G}\;M} ,\qquad \sqrt{4\pi\varepsilon_0G} = 8.62\times10^{-11}\ \text{C/kg} .
+\end{equation}
+A black hole of one solar mass has $Q=M$ if its charge is $1.7\times10^{20}$~C.
+
+The metric is singular at $r=0$ and at the zeros of $\Delta=(r-r_+)(r-r_-)$,
+\begin{equation}\label{eq:rn-horizons}
+  r_\pm = M\pm\sqrt{M^2-Q^2} .
+\end{equation}
+The Kretschmann scalar,
+\begin{equation}\label{eq:rn-kretschmann}
+  R_{abcd}R^{abcd} = \frac{48M^2}{r^6}-\frac{96MQ^2}{r^7}+\frac{56Q^4}{r^8} ,
+\end{equation}
+diverges at $r=0$, which is a curvature singularity, and is finite at $r_\pm$. There are three cases (\cref{fig:rn-f}):
+\begin{itemize}
+  \item $Q^2<M^2$: two horizons. The outer one, $r=r_+$, is the event horizon. The inner one, $r=r_-$, is a \emph{Cauchy horizon}, for a reason that we shall see in the Penrose diagram.
+  \item $Q^2=M^2$: the two horizons coincide at $r=M$. The black hole is \emph{extremal}.
+  \item $Q^2>M^2$: $\Delta$ has no real zeros. There is no horizon, and the singularity $r=0$ is \emph{naked}, that is, visible from infinity.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/rn_f.pdf}
+  \caption{The function $f=-g_{tt}=\Delta/r^2$. With charge, $f\to+\infty$ at $r=0$, and the region where $f<0$ is a finite shell between the two horizons.}
+  \label{fig:rn-f}
+\end{figure}
+
+\paragraph{The roles of $t$ and $r$.} In the case $Q^2<M^2$ the horizons separate three regions:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+  \toprule
+  Region & Radius & $\Delta$ & $\partial_t$ & $\partial_r$\\
+  \midrule
+  I & $r>r_+$ & $>0$ & timelike & spacelike\\
+  II & $r_-<r<r_+$ & $<0$ & spacelike & timelike\\
+  III & $0<r<r_-$ & $>0$ & timelike & spacelike\\
+  \bottomrule
+\end{tabular}
+\end{center}
+Between the horizons $r$ is a time coordinate, as inside a Schwarzschild black hole, and everything that crosses $r_+$ must continue to $r_-$. In region III, however, $r$ is again a space coordinate, and it is possible to stay at constant $r$, or to turn back. The singularity $r=0$ is a \emph{timelike} line, like the worldline of a point particle, and it can be avoided.
+
+\paragraph{Gravity becomes repulsive.} In the notation of \cref{eq:sch-mass-function}, $f=1-2m(r)/r$ with
+\begin{equation}\label{eq:rn-mass-function}
+  m(r) = M-\frac{Q^2}{2r} .
+\end{equation}
+The term $Q^2/2r$ is the energy of the electric field outside the sphere of radius $r$, which does not act on what is inside. For $r<Q^2/2M$ the mass function is negative. A neutral particle that falls from rest at infinity satisfies $\dot r^2=1-f=2m(r)/r$, so it turns back at $r=Q^2/2M$, which is always smaller than $r_-$. No neutral particle on a timelike geodesic reaches the singularity.
+
+% =============================================================================
+\section{Tortoise and Kruskal-type coordinates}\label{sec:rn-kruskal}
+
+\subsection{The tortoise coordinate}
+
+As in \cref{sec:sch-horizon}, we define $r_*$ by $\dd r_*/\dd r=1/f=r^2/\Delta$. The integral depends on the case:
+\begin{equation}\label{eq:rn-tortoise}
+  r_* = \begin{cases}
+    \displaystyle r+\frac{r_+^2}{r_+-r_-}\ln\Big|\frac r{r_+}-1\Big|-\frac{r_-^2}{r_+-r_-}\ln\Big|\frac r{r_-}-1\Big| , & Q^2<M^2,\\[3mm]
+    \displaystyle r+2M\ln\Big|\frac rM-1\Big|-\frac{M^2}{r-M} , & Q^2=M^2,\\[3mm]
+    \displaystyle r+M\ln\frac{\Delta}{M^2}+\frac{2M^2-Q^2}{\sqrt{Q^2-M^2}}\,\arctan\frac{r-M}{\sqrt{Q^2-M^2}} , & Q^2>M^2,
+  \end{cases}
+\end{equation}
+up to a constant. They are verified by differentiation (\cref{exr:rn-tortoise}). In the first case it is convenient to define the two positive constants
+\begin{equation}\label{eq:rn-kappa}
+  \kappa_\pm = \frac{r_+-r_-}{2r_\pm^2} = \frac12\abs{f'(r_\pm)} ,
+\end{equation}
+the surface gravities of the two horizons, so that
+\[
+  r_* = r+\frac1{2\kappa_+}\ln\Big|\frac{r}{r_+}-1\Big|-\frac1{2\kappa_-}\ln\Big|\frac{r}{r_-}-1\Big| .
+\]
+Note the signs: $r_*\to-\infty$ at $r_+$ and $r_*\to+\infty$ at $r_-$. For $Q\to0$, $r_-\to0$ and $\kappa_+\to1/4M$. In the extremal case $\kappa=0$, and instead of a logarithm the dominant term at the horizon is a simple pole.
+
+With $u=t-r_*$ and $v=t+r_*$ the metric becomes
+\begin{equation}\label{eq:rn-uv-metric}
+  \dd s^2 = -\frac{\Delta}{r^2}\,\dd u\,\dd v+r^2\,\dOm .
+\end{equation}
+These are the analogues of the null coordinates of \cref{eq:sch-uv-metric}, still singular at both horizons.
+
+\subsection{Crossing the event horizon}
+
+Let $Q^2<M^2$. In the exterior we define, as in the Schwarzschild case but with the surface gravity $\kappa_+$,
+\begin{equation}\label{eq:rn-kruskal}
+  \hat u = -\e^{-\kappa_+u},\qquad \hat v = \e^{\kappa_+v},\qquad
+  \hat u\,\hat v = -\e^{2\kappa_+r_*} = -\e^{2\kappa_+r}\Big(\frac r{r_+}-1\Big)\Big(\frac r{r_-}-1\Big)^{-\kappa_+/\kappa_-} ,
+\end{equation}
+with $\kappa_+/\kappa_-=r_-^2/r_+^2$. Since $\dd\hat u\,\dd\hat v=-\kappa_+^2\,\hat u\hat v\,\dd u\,\dd v$, the zero of $\Delta$ at $r_+$ cancels against that of $\hat u\hat v$:
+\begin{equation}\label{eq:rn-kruskal-metric}
+  \dd s^2 = -\frac{r_+r_-}{\kappa_+^2\,r^2}\;\e^{-2\kappa_+r}\Big(\frac r{r_-}-1\Big)^{1+\kappa_+/\kappa_-}\dd\hat u\,\dd\hat v+r^2\,\dOm .
+\end{equation}
+The coefficient is smooth and different from zero for all $r>r_-$. The coordinates $(\hat u,\hat v)$ cover, as in \cref{fig:sch-kruskal}, two exteriors I and I$'$, a black hole region II and a white hole region II$'$. The exponent is essential. With $\e^{\alpha v}$ and $\e^{-\alpha u}$ the coefficient behaves as $(r-r_+)^{1-\alpha/\kappa_+}$, which is regular only if $\alpha=\kappa_+$ (\cref{exr:rn-kappa}).
+
+Compactifying with $\tilde u=\arctan\hat u$ and $\tilde v=\arctan\hat v$, $\dd u=-2\csc(2\tilde u)\,\dd\tilde u/\kappa_+$ and $\dd v=2\csc(2\tilde v)\,\dd\tilde v/\kappa_+$. The metric is
+\begin{equation}\label{eq:rn-compact-metric}
+  \dd s^2 = \frac{\Delta}{r^2}\,\frac{16\,r_+^4}{(r_+-r_-)^2}\,\csc(2\tilde u)\csc(2\tilde v)\,\dd\tilde u\,\dd\tilde v+r^2\,\dOm ,
+\end{equation}
+with $r$ given implicitly by $\tan\tilde u\tan\tilde v=\hat u\hat v$ in \cref{eq:rn-kruskal}.
+
+\subsection{Crossing the inner horizon}
+
+At $r=r_-$ the coefficient of \cref{eq:rn-kruskal-metric} vanishes, and $\hat u\hat v\to+\infty$: these coordinates end there. There is no choice of exponent that regularises the two horizons at once, because $\kappa_+\neq\kappa_-$. A second patch is needed. In region II, close to $r_-$, we define
+\begin{equation}\label{eq:rn-kruskal-minus}
+\begin{aligned}
+  \hat u_- &= -\e^{\kappa_-u},\qquad \hat v_- = -\e^{-\kappa_-v},\\
+  \hat u_-\hat v_- &= \e^{-2\kappa_-r_*} = \e^{-2\kappa_-r}\Big(1-\frac r{r_+}\Big)^{-\kappa_-/\kappa_+}\Big(\frac r{r_-}-1\Big) .
+\end{aligned}
+\end{equation}
+The product has a simple zero at $r_-$, and the same cancellation gives a metric that is regular for $0<r<r_+$. This patch covers region II, two regions of type III (when one of the two coordinates changes sign) and, when both are positive, a \emph{new} region between $r_-$ and $r_+$, which we call II$'$: the time reversal of II, where $r$ increases towards the future. At its end there is a horizon $r=r_+$, and beyond it two new exteriors. The construction can be repeated without end, to the future and to the past.
+
+% =============================================================================
+\section{Penrose diagrams}\label{sec:rn-penrose}
+
+\subsection{\texorpdfstring{$Q^2<M^2$}{Q2<M2}: an infinite tower}
+
+\Cref{fig:rn-tower} shows the result. The spacetime contains infinitely many asymptotically flat regions I and I$'$, connected through regions II and III. Let us follow the figure from below.
+\begin{itemize}
+  \item Region I has the same boundaries as in the Schwarzschild case: $i^-$, $\scri^-$, $i^0$, $\scri^+$ and $i^+$.
+  \item Region II lies above the event horizons $r=r_+$. Its upper boundary is not a singularity but the pair of null lines $r=r_-$.
+  \item Beyond $r_-$ there are the regions III and III$'$, one on each side. The singularity $r=0$ is \emph{vertical}: a timelike line, as announced. A timelike curve can avoid it and leave region III upwards.
+  \item It then enters a region II$'$, where $r$ grows necessarily, and emerges in a new exterior.
+\end{itemize}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.67\textwidth]{figures/rn_tower.pdf}
+  \caption{Penrose diagram of the Reissner--Nordstr\"om spacetime with $Q=0.95M$ ($r_+=1.312M$, $r_-=0.688M$). The pattern repeats without end. Solid thin curves: constant $r$ ($r/M=1.36,2,5$ in I; $0.72,0.95,1.22$ in II; $0.65,0.684$ in III). Dashed curves: constant $t$. The horizontal line $t=0$ through I and I$'$ is a complete spatial section. Thick curve: a neutral particle that falls with $E=1$ from rest at infinity, turns back at $r=Q^2/2M=0.451M$ in region III$'$ and comes out in another exterior. In this drawing the radii below $0.5M$ lie within the width of the zigzag line, so the curve seems to touch the singularity, but it does not. The curves have been computed block by block with \cref{eq:rn-tortoise} and the functions $\arctan\e^{\pm\kappa_+u}$, $\arctan\e^{\pm\kappa_+v}$. This compactification is continuous, though not smooth, across $r_-$.}
+  \label{fig:rn-tower}
+\end{figure}
+
+The curves of constant $t$ in \cref{fig:rn-tower} are spacelike in I and III, and timelike in II. The horizontal line that joins the two points $i^0$ of the same level is a \emph{spatial section}. What happens at any event of region II is determined by the data on this section, because every causal curve that arrives there, prolonged far enough into the past, has crossed it. This is no longer true beyond $r_-$, because a signal can come from the singularity, about which the initial data say nothing. The surface $r=r_-$ is the boundary of the region where the initial data determine the solution, and this is the definition of a \emph{Cauchy horizon}.
+
+\subsection{Extremal and overcharged cases}
+
+For $Q^2=M^2$, $f=(1-M/r)^2$ does not change sign and there is no region II (\cref{fig:rn-extremal}a). The compactification $\tilde u=\arctan(u/\ell)$, $\tilde v=\arctan(v/\ell)$, with $\ell$ any length, is sufficient to draw the diagram, since $u$ and $v$ take all the real values in region I. The only type of horizon is $r=M$. Beyond it there is a region III, $0<r<M$, bounded by the timelike singularity, and from it one can go to a new region I. The tower has only one column.
+
+For $Q^2>M^2$, $f>0$ for all $r$ and the coordinate $r_*$ goes from a finite value at $r=0$ to infinity. The diagram, \cref{fig:rn-extremal}b, is the triangle of Minkowski spacetime, with one essential difference: the vertical side is a singularity instead of the regular centre $r=0$. There are light rays from the singularity to $\scri^+$. An observer at any distance can see it, and cannot predict what will come out of it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/rn_extremal.pdf}
+  \caption{(a) Extremal case: constant $r/M=1.35,2.2,4.5$ in region I and $0.72,0.87$ in region III (solid), and constant $t$ (dashed). The points where the horizons of consecutive regions I meet are $i^+$ of one exterior and $i^-$ of the next. (b) Naked singularity with $Q=1.1M$: constant $r/M=1,1.5,3,7$ (solid), and constant $t$ (dashed).}
+  \label{fig:rn-extremal}
+\end{figure}
+
+\subsection{Can one travel to another universe?}\label{sec:rn-cauchy}
+
+According to \cref{fig:rn-tower} a traveller can cross $r_+$, avoid the singularity and come out through another horizon $r=r_+$. The exterior where she emerges is not the one that she left: returning to it would require going back to the past. Is this a prediction of general relativity for real black holes? There are strong reasons to think that it is not.
+
+The first is the origin of the black hole. As in \cref{sec:sch-collapse}, a hole formed by collapse contains only a part of the diagram. The second is more fundamental, and it concerns the \emph{stability} of the Cauchy horizon. The figure describes an exactly spherical and empty spacetime. Suppose that some radiation, however weak, falls into the hole at late times. An observer who reaches the part of $r=r_-$ with $v=\infty$ receives, in a finite proper time, all the signals that enter from region I during its infinite future. For a radial geodesic with energy $E$ in region II,
+\begin{equation}\label{eq:rn-blueshift}
+  \dot v = \frac{E+\dot r}{f}\;\longrightarrow\;\frac{2\abs E}{\abs f}\propto\e^{\kappa_-v}\qquad (r\to r_-,\ v\to\infty),
+\end{equation}
+because $\dot r=-\sqrt{E^2-f}$, the geodesics that reach $v=\infty$ are those with $E<0$, and near $r_-$ \cref{eq:rn-kruskal-minus} gives $\abs f\propto\e^{-\kappa_-(v-u)}$ with $u$ finite. (A particle that falls freely from region I has $E>0$ and leaves region II through the other part of $r=r_-$, at finite $v$. To reach $v=\infty$ the observer must accelerate inside the hole until $E<0$, which is possible because $\partial_t$ is spacelike there.) The frequency of the incoming radiation is multiplied by a factor that grows without limit: an infinite blueshift, the opposite of the redshift of \cref{sec:sch-infall}. The energy density that the observer measures diverges.
+
+Penrose pointed out this mechanism, and Simpson and Penrose \cite{SimpsonPenrose} supported it in 1973 with computer calculations of a test electromagnetic field on the Reissner--Nordstr\"om background: the field is unstable at the inner horizon, though not at the event horizon. They inferred that in the full theory the inner horizon becomes a curvature singularity. The next question is what the energy of the perturbation does to the metric. Poisson and Israel \cite{PoissonIsrael} analysed a model with two fluxes of radiation, one ingoing and one outgoing, that cross each other near $r_-$. They found that the mass function $m(r)$ inside the hole grows exponentially, a phenomenon that they called \emph{mass inflation}. In models of this kind the Cauchy horizon becomes a curvature singularity, null and \emph{weak}: the tidal forces diverge, but the deformation that they accumulate remains finite.
+
+The rigorous picture is recent, and not complete. Dafermos and Luk \cite{DafermosLuk} studied rotating black holes in vacuum, without any symmetry. They start from data on a surface just inside the event horizon, which approach those of a Kerr black hole with $0<\abs a<M$ at the rate expected after a collapse, and prove that the solution still has at least a piece of Cauchy horizon and that the metric extends continuously through it. It is expected, but not proved in general, that this continuous metric is generically too irregular at the horizon to be a solution of Einstein's equations there, even in a generalised sense. In summary, the regions of \cref{fig:rn-tower} beyond $r_-$ are a property of an idealised exact solution. We have no reason to believe that they exist inside real black holes.
+
+% =============================================================================
+\section{Motion of charged particles}\label{sec:rn-particles}
+
+\subsection{Equations of motion}
+
+A test particle with charge $q$ per unit mass does not follow a geodesic. It is subject to the Lorentz force, and its motion follows from the Lagrangian
+\begin{equation}\label{eq:rn-lagrangian}
+  \Lag = \frac12\,g_{ab}\dot x^a\dot x^b+q\,A_a\dot x^a
+  = \frac12\Big[-f\dot t^2+\frac{\dot r^2}{f}+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\Big]-\frac{qQ}{r}\,\dot t .
+\end{equation}
+The Euler--Lagrange equations are $u^b\nabla_bu^a=q\,F^a{}_b\,u^b$. Neither $t$ nor $\phi$ appears in $\Lag$, and the corresponding momenta are conserved:
+\begin{equation}\label{eq:rn-constants}
+  E = -p_t = f\,\dot t+\frac{qQ}r ,\qquad L_z = p_\phi = r^2\sin^2\theta\,\dot\phi .
+\end{equation}
+The energy has now an electrostatic term, which is positive when the charges have the same sign.
+
+\paragraph{Separation of the angular part.} The equation of motion of $\theta$ is $\frac{\dd}{\dd\tau}(r^2\dot\theta)=r^2\sin\theta\cos\theta\,\dot\phi^2$. We multiply it by $2r^2\dot\theta$ and use $L_z$:
+\[
+  \dv{}{\tau}\big(r^4\dot\theta^2\big) = \frac{2L_z^2\cos\theta}{\sin^3\theta}\,\dot\theta = -\dv{}{\tau}\Big(\frac{L_z^2}{\sin^2\theta}\Big) .
+\]
+There is another constant, the square of the total angular momentum per unit mass. In this section $L$ is the total angular momentum per unit mass, and $L_z$ is the axial component that the other chapters call $L$:
+\begin{equation}\label{eq:rn-theta}
+  L^2 = r^4\dot\theta^2+\frac{L_z^2}{\sin^2\theta} .
+\end{equation}
+Substituting everything in $g_{ab}\dot x^a\dot x^b=-1$ we obtain the radial equation
+\begin{equation}\label{eq:rn-radial}
+  \dot r^2 = \Big(E-\frac{qQ}{r}\Big)^2-\frac{\Delta}{r^2}\Big(1+\frac{L^2}{r^2}\Big) .
+\end{equation}
+The force is central and the motion is in a plane. Without loss of generality we choose it as $\theta=\pi/2$, where $L=L_z$ and
+\begin{equation}\label{eq:rn-equatorial}
+  \dot\theta = 0,\qquad \dot\phi = \frac L{r^2} .
+\end{equation}
+
+\subsection{Attraction, repulsion and return}
+
+For radial motion ($L=0$), \cref{eq:rn-radial} can be written as
+\begin{equation}\label{eq:rn-radial-L0}
+  \dot r^2 = E^2-1+\frac{2(M-E\,qQ)}{r}-\frac{(1-q^2)\,Q^2}{r^2} .
+\end{equation}
+At large distances the particle feels the force $-(M-E\,qQ)/r^2$. With $E\simeq1$ the net force is repulsive if $qQ>M$. For $0<qQ<M$ the charges repel, but gravity is stronger and the particle is attracted, only less than a neutral one. The last term dominates at small $r$. If $\abs q<1$ the particle always turns back before $r=0$. If $\abs q>1$ and $qQ<0$, it hits the singularity. With $L\neq0$ the dominant term of \cref{eq:rn-radial} is $-Q^2L^2/r^4$, and the particle always turns back, whatever its charge.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/rn_trajectories.pdf}
+  \caption{(a) Three particles that start at $r=10M$ with the same velocity ($f\dot t=1.079$, $L=3M$) in the field of a black hole with $Q=0.95M$, integrated in the equatorial plane. The charges per unit mass are $q=0$ and $q=\pm Q/M$, with energies $E=1.079$, $1.170$ ($+$) and $0.989$ ($-$). (b) Detail of the central region with the event horizon $r_+$ (solid circle) and the Cauchy horizon $r_-$ (dotted). The dashed parts of the curves are after the exit through a second horizon $r_+$, and belong to another exterior region.}
+  \label{fig:rn-trajectories}
+\end{figure}
+
+\Cref{fig:rn-trajectories} shows three particles that start from the same point with the same velocity. The one with $q=+Q/M$ is attracted less than the neutral one. It turns back at $r=3.81M$ and does not touch the horizon. The other two fall into the hole and cross $r_+$ and $r_-$. Once in region III they reach a minimum radius, $0.654M$ for the neutral particle and $0.580M$ for the one with $q=-Q/M$, and move outwards again through $r_-$ and $r_+$. In the drawing the orbits cross the circles in both directions, but the drawing is misleading, because it superposes different regions of \cref{fig:rn-tower}. The horizon through which the particle leaves is not the one through which it entered, and the exterior where it emerges is another universe. With the caveats of \cref{sec:rn-cauchy}, this second half of the trajectory is a mathematical curiosity.
+
+Outside the horizon $\dot t>0$, and \cref{eq:rn-constants} implies $E>qQ/r$. A particle can therefore enter the hole only if
+\begin{equation}\label{eq:rn-entry}
+  E\ge\frac{qQ}{r_+} .
+\end{equation}
+If $qQ<0$, this allows \emph{negative} energies. A hole that absorbs such a particle loses mass: part of its energy can be extracted by electric means. The analogous process with rotation is the subject of \cref{sec:penrose-process}.
+
+% =============================================================================
+\section{Extremal holes and cosmic censorship}\label{sec:rn-censorship}
+
+\subsection{The extremal black hole}
+
+With $\abs Q=M$ the metric is $\dd s^2=-(1-M/r)^2\dd t^2+(1-M/r)^{-2}\dd r^2+r^2\,\dOm$. It has several peculiarities.
+\begin{itemize}
+  \item The surface gravity vanishes, so it will have zero temperature (\cref{ch:thermo}).
+  \item The proper distance from any exterior point to the horizon along $t=\text{const}$, $\int\dd r/(1-M/r)$, diverges logarithmically. The proper time of a free fall to the horizon is nevertheless finite.
+  \item Near the horizon, with $r=M+\rho$ and $\rho\ll M$,
+  \begin{equation}\label{eq:rn-near-horizon}
+    \dd s^2 \simeq -\frac{\rho^2}{M^2}\,\dd t^2+\frac{M^2}{\rho^2}\,\dd\rho^2+M^2\,\dOm ,
+  \end{equation}
+  which is the Bertotti--Robinson solution of \cref{rem:rn-constant}.
+  \item A particle with $q=+1$ and $Q=M$ can stay at rest at any $r$, since gravitational attraction and electric repulsion cancel exactly (\cref{exr:rn-extremal}). For the same reason there are static solutions with several extremal black holes in equilibrium \cite{Chandrasekhar}.
+\end{itemize}
+
+\subsection{Naked singularities and the censorship conjecture}
+
+If $Q^2>M^2$ the singularity is visible, and with it the predictive power of the theory is lost everywhere in its future. Can nature produce such an object? In 1969 Penrose \cite{Penrose69} proposed that it cannot. The idea is known as the \emph{(weak) cosmic censorship conjecture}: in the gravitational collapse of realistic matter from generic regular initial data, in an asymptotically flat spacetime, the singularities that form are hidden behind an event horizon. It is a \emph{conjecture}. There is no general proof, and even its precise formulation is a matter of research. The words ``realistic'' and ``generic'' are necessary, because there are examples of naked singularities in special situations. A different statement, \emph{strong} cosmic censorship, says that generic initial data determine the whole spacetime. It concerns the Cauchy horizons of \cref{sec:rn-cauchy}, and it depends on how singular one requires them to be.
+
+If the conjecture holds, the charge of a black hole has the upper limit
+\begin{equation}\label{eq:rn-bound}
+  Q^2\le M^2 .
+\end{equation}
+
+\paragraph{Trying to overcharge a black hole.} A natural way to test the conjecture is to take a hole at the limit and throw charge at it. Let $\abs Q=M$, $Q>0$, and consider a test particle of mass $\mu$ and charge $e=q\mu>0$. After absorbing it, the hole has charge $Q+e$ and mass $M+\mu E$. It would be destroyed if $\mu E<e$. But the particle must overcome the electrostatic repulsion, and with $r_+=M=Q$ the condition~\labelcref{eq:rn-entry} is
+\begin{equation}\label{eq:rn-wald}
+  \mu E\ge\frac{eQ}{r_+} = e .
+\end{equation}
+The particles that would destroy the hole are exactly those that do not manage to enter. This result, and its generalisation to rotating holes, is due to Wald \cite{Wald74}. If the hole is initially \emph{close} to the limit but not at it, the same test-particle calculation seems to leave a small window (\cref{exr:rn-overcharge}). The window is of second order in the charge of the particle, and at that order one cannot neglect the self-energy of the particle and the other corrections to the approximation. Sorce and Wald \cite{SorceWald} computed all the effects of second order, for matter whose non-electromagnetic energy--momentum tensor satisfies the null energy condition, and showed that, to this order, the hole is never overcharged. These results support the conjecture for this type of process. They do not prove it.
+
+Reaching the limit is a different question from exceeding it. Kehle and Unger \cite{KehleUnger} constructed solutions of charged matter that collapses to an exactly extremal Reissner--Nordstr\"om black hole after a finite advanced time $v$. We return to this in \cref{ch:thermo}, in connection with the third law.
+
+% =============================================================================
+\section{Why astrophysical black holes are nearly neutral}\label{sec:rn-neutral}
+
+Among the asymptotically flat solutions of the source-free Einstein--Maxwell equations, the one of this chapter is the only static black hole with a single, non-extremal horizon. Israel proved it \cite{Israel68} under further technical hypotheses (see also \cref{sec:kerr-uniqueness}). The restriction to one horizon is necessary, as the equilibrium configurations of extremal holes show.
+
+Suppose that a black hole had a charge $Q\sim M$, positive. It would attract the electrons of the surrounding plasma and repel the protons. For a particle of charge $e$ and mass $\mu$, the ratio of the electric and gravitational forces is
+\begin{equation}\label{eq:rn-ratio}
+  \frac{\text{electric force}}{\text{gravitational force}} = \frac{eQ}{\mu M}\sim\frac e\mu .
+\end{equation}
+In geometrised units, that is, with the factor of \cref{eq:rn-si},
+\begin{equation}\label{eq:rn-emu}
+  \frac{e}{\sqrt{4\pi\varepsilon_0G}\;\mu} = \begin{cases} 2.04\times10^{21} & \text{electron},\\ 1.11\times10^{18} & \text{proton}. \end{cases}
+\end{equation}
+The electric force is enormously larger. The hole selects from its environment the charges of opposite sign, and is neutralised very quickly.
+
+What charge can survive? A positively charged hole continues to accrete protons as long as gravity dominates for them, $eQ<\mu_{\mathrm p}M$. This gives
+\begin{equation}\label{eq:rn-limit}
+  \frac QM\lesssim\frac{\mu_{\mathrm p}}{e} = 9.0\times10^{-19} ,
+\end{equation}
+or some $150$~C for one solar mass, against the $1.7\times10^{20}$~C of the extremal case. For a negative charge the limit, set by the electrons, is $1800$ times smaller. The contribution to the metric, of order $Q^2/M^2\sim10^{-36}$, is completely negligible. The estimate is crude, because it ignores magnetic fields, rotation and the pressure of the plasma, but the margin is so large that $Q\ll M$ is a safe assumption. It is an argument based on the environment of the hole. No observation has measured the charge directly with anything like this precision.
+
+Real black holes are nearly neutral, but they rotate. The Kerr solution of the next chapter also has two horizons and an extremal limit, and what we have learned here will be useful there.
+
+\begin{summary}
+  \item In double-null coordinates the Einstein--Maxwell equations with spherical symmetry are integrated by quadratures. The solution depends on two constants, $M$ and $Q$, and the arbitrary functions are a freedom of coordinates. This is the generalised Birkhoff theorem.
+  \item $f=\Delta/r^2$ with $\Delta=r^2-2Mr+Q^2$ and $r_\pm=M\pm\sqrt{M^2-Q^2}$. There are two horizons, one or none, according to whether $Q^2$ is smaller than, equal to or larger than $M^2$.
+  \item Between the horizons $r$ is a time. In region III it is a space coordinate again, and the singularity is timelike and avoidable.
+  \item Each horizon needs its own Kruskal coordinates, with exponents $\kappa_\pm=(r_+-r_-)/2r_\pm^2$. The maximal extension is an infinite tower of exteriors.
+  \item The Cauchy horizon $r_-$ suffers an infinite blueshift and is unstable. The exterior regions beyond it should not be taken as physical.
+  \item Charged particles obey $\dot r^2=(E-qQ/r)^2-f(1+L^2/r^2)$ with $E=f\dot t+qQ/r$.
+  \item Cosmic censorship, and with it the bound $Q^2\le M^2$, is a conjecture supported by thought experiments. Astrophysical black holes have $Q/M\lesssim10^{-18}$ by a simple estimate.
+\end{summary}
+
+% =============================================================================
+\section*{Exercises}\addcontentsline{toc}{section}{Exercises}\markright{\MakeUppercase{Exercises}}
+
+\begin{exercise}[Energy of the electric field]\label{exr:rn-energy}
+(a)~For the field $A=-(Q/r)\,\dd t$ in the metric~\labelcref{eq:rn-metric}, compute $F_{ab}F^{ab}$ and show that $T^a{}_b=\frac{Q^2}{8\pi r^4}\diag(-1,-1,1,1)$. (b)~Verify the trace, and the relation $T^r{}_r=T^t{}_t$ that allows $f=h$ in \cref{eq:sch-general}. (c)~Integrate \cref{eq:sch-mass-function} from infinity to obtain \cref{eq:rn-mass-function}. What does the integral give if one tries to attribute all the mass to the field of a point charge?
+\end{exercise}
+
+\begin{exercise}[Tortoise coordinates]\label{exr:rn-tortoise}
+(a)~Decompose $r^2/\Delta$ in partial fractions and derive the three cases of \cref{eq:rn-tortoise}. (b)~Show that the first case tends to \cref{eq:sch-tortoise} when $Q\to0$ with $r$ fixed. (c)~Describe the behaviour of $r_*$ at $r\to r_\pm$ and at $r\to M$ in the extremal case.
+\end{exercise}
+
+\begin{exercise}[The right exponent]\label{exr:rn-kappa}
+In the exterior define $\hat u=-\e^{-\alpha u}$, $\hat v=\e^{\alpha v}$ with a constant $\alpha>0$. (a)~Show that near $r_+$ the coefficient of $\dd\hat u\,\dd\hat v$ behaves as $(r-r_+)^{1-\alpha/\kappa_+}$. (b)~What happens for $\alpha=\kappa_+/2$? (c)~Consider any metric $-f\,\dd t^2+\dd r^2/f+r^2\dOm$ with a simple zero of $f$ at $r_0$. Show that the right exponent is $\alpha=\frac12\abs{f'(r_0)}$, and check it with Schwarzschild. (d)~Why does the method fail for the extremal case?
+\end{exercise}
+
+\begin{exercise}[Neutral radial fall]\label{exr:rn-fall}
+A neutral particle falls from rest at infinity. (a)~Show that $\dot r^2=(2Mr-Q^2)/r^2$, and that the turning point lies inside $r_-$. (b)~Show that the proper time between two radii is given by the function $\tau(r)=\frac{(Mr+Q^2)\sqrt{2Mr-Q^2}}{3M^2}$. (c)~For $M=10\,\Msun$ and $Q=0.8M$ compute the time between $r_+$ and $r_-$.
+\end{exercise}
+
+\begin{exercise}[Light around a charged black hole]\label{exr:rn-light}
+(a)~Show that the circular orbits of light satisfy $r^2-3Mr+2Q^2=0$. (b)~Find the radius of the photon sphere and the critical impact parameter for $Q=M$. (c)~By which percentage does the shadow shrink with respect to a Schwarzschild black hole of the same mass?
+\end{exercise}
+
+\begin{exercise}[Equilibrium in the extremal field]\label{exr:rn-extremal}
+Let $Q=M$. (a)~Show that the energy of a particle at rest at $r>M$ is $E=1+(q-1)M/r$, and deduce that with $q=1$ it is in equilibrium at any $r$. (b)~Is the equilibrium possible for $Q<M$? Find the condition on $q$ and $r$. (c)~Show that $\int\dd r/\sqrt f$ diverges at the horizon of the extremal hole, but not for $Q<M$.
+\end{exercise}
+
+\begin{exercise}[Overcharging a nearly extremal hole]\label{exr:rn-overcharge}
+A hole has $M=1$ and $Q=0.9998$. A test particle of charge $e$ and energy $\mathcal E=\mu E$ falls radially into it. (a)~Write the conditions for the particle to enter and for the final object to have $Q_{\mathrm f}>M_{\mathrm f}$. Show that they are compatible only if $e$ exceeds a minimum value, and compute it. (b)~Check that $e=0.02$ and $\mathcal E=0.0197$ satisfy both. (c)~Compare the excess $Q_{\mathrm f}-M_{\mathrm f}$ with the electrostatic self-energy of the particle at the horizon, of order $e^2/2r_+$. What do you conclude about the validity of the calculation?
+\end{exercise}
+
+\begin{exercise}[How much charge?]\label{exr:rn-charge}
+(a)~Verify the numbers in \cref{eq:rn-si,eq:rn-emu,eq:rn-limit} from the SI values of the constants. (b)~How many electrons in excess has a hole of $10\,\Msun$ with the maximum negative charge allowed by accretion? What is their total mass? (c)~A hole of $10\,\Msun$ had $Q=0.1M$. Which mass of protons would neutralise it?
+\end{exercise}
+
+\begin{exercise}[A program for charged orbits]\label{exr:rn-program}
+(a)~Differentiate \cref{eq:rn-radial} to obtain an equation for $\ddot r$ without square roots. Why is it better for a numerical integration than \cref{eq:rn-radial}? (b)~Integrate it with $\dot\phi=L/r^2$ and reproduce the three trajectories of \cref{fig:rn-trajectories}. Use \cref{eq:rn-radial} to monitor the error. (c)~Find numerically the value of $q>0$ that separates capture from escape for these initial conditions.
+\end{exercise}

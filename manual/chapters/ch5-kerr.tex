@@ -1,0 +1,716 @@
+\chapter{The Kerr black hole}\label{ch:kerr}
+
+\begin{objectives}
+  \item write the general metric of a stationary, axisymmetric spacetime, give the meaning of each of its functions, and separate what follows from the symmetries from what is a choice of coordinates;
+  \item state the uniqueness theorems for stationary black holes with their hypotheses, and say what ``no hair'' means;
+  \item work with the Kerr metric in Boyer--Lindquist coordinates, in its squared form and in the coordinates that cross the horizons;
+  \item derive the Kerr--Schild form of the metric and use it to describe the ring singularity and the region $r<0$;
+  \item obtain the equations of equatorial geodesics and compute photon orbits, the innermost stable circular orbit and its binding energy as functions of the spin;
+  \item separate the Hamilton--Jacobi equation and identify Carter's fourth constant of motion.
+\end{objectives}
+
+Stars rotate, and collapse conserves angular momentum. The black holes that nature produces should therefore rotate too, and neither the Schwarzschild nor the Reissner--Nordstr\"om solution describes them. The rotating solution was found by Kerr in 1963~\cite{Kerr}, almost half a century after Schwarzschild's. This chapter begins with the restrictions that symmetry puts on the metric of a rotating object, continues with the theorems that single out the Kerr solution, and then studies the solution itself: its coordinates, its horizons, its singularity and its geodesics. The region where nothing can stay at rest, and the energy that can be extracted from it, are the subject of \cref{ch:energy}.
+
+% =============================================================================
+\section{Stationary and axisymmetric spacetimes}\label{sec:kerr-axisymmetric}
+
+A rotating body in equilibrium has a field that does not change in time and looks the same from every direction around the rotation axis. In the language of \cref{sec:killing} there are two commuting Killing vectors: $\xi=\partial_t$, timelike far away, and $\psi=\partial_\phi$, spacelike, with closed orbits and equal to zero on the axis. We use coordinates $(t,\phi,x^2,x^3)$ adapted to them, where the superscripts are labels and $x^2,x^3$ are coordinates in the \emph{meridional} surfaces, such as a radius and a polar angle. The metric components are then functions of $x^2$ and $x^3$ only.
+
+A spinning body has a further symmetry. Reversing time reverses the rotation, and reversing the direction of $\phi$ reverses it again. The field should thus be unchanged under the simultaneous reflection
+\begin{equation}\label{eq:kerr-reflection}
+  (t,\phi)\to(-t,-\phi) .
+\end{equation}
+This eliminates the components $g_{t2},g_{t3},g_{\phi2},g_{\phi3}$, which change sign, and leaves $g_{t\phi}$. What remains of the meridional part is a positive-definite metric in two dimensions, and any such metric can be made diagonal, at least locally, by a choice of the coordinates $x^2,x^3$. The result can be written as
+\begin{equation}\label{eq:kerr-stationary-axisymmetric}
+  \dd s^2 = -\e^{2\nu}\dd t^2+\e^{2\psi}(\dd\phi-\omega\,\dd t)^2+\e^{2\mu_2}(\dd x^2)^2+\e^{2\mu_3}(\dd x^3)^2 ,
+\end{equation}
+with $\nu,\psi,\omega,\mu_2,\mu_3$ functions of $x^2$ and $x^3$. (In this line element and in the exponentials $\e^\psi$ below, $\psi$ is a function and not the Killing vector; the notation is that of \cite{Chandrasekhar}.)
+
+It is worth separating the three ingredients.
+\begin{itemize}
+  \item \emph{Symmetry}: independence of $t$ and $\phi$. This is a property of the spacetime, the existence of two Killing vectors, and no change of coordinates can create it.
+  \item \emph{Reflection}: absence of the cross terms. It is an additional condition. For vacuum spacetimes that contain an axis it is a consequence of the field equations (Papapetrou's theorem, see \cite{Wald}); a fluid with convective motions in the meridional planes, for example, would violate it.
+  \item \emph{Gauge}: the diagonal form of the $(x^2,x^3)$ part. Coordinates that achieve it are not unique, and one further relation between $\mu_2$ and $\mu_3$ can still be imposed.
+\end{itemize}
+
+The functions have direct geometrical meanings. The three components in the $(t,\phi)$ block are the scalar products of the Killing vectors,
+\begin{equation}\label{eq:kerr-killing-products}
+  \xi_a\xi^a = g_{tt} = -\e^{2\nu}+\omega^2\e^{2\psi},\qquad
+  \xi_a\psi^a = g_{t\phi} = -\omega\,\e^{2\psi},\qquad
+  \psi_a\psi^a = g_{\phi\phi} = \e^{2\psi},
+\end{equation}
+so $\nu$, $\e^\psi$ and $\omega$ do not depend on how the meridional surfaces are labelled.
+\begin{itemize}
+  \item $\e^{\psi}$ is the \emph{circumferential radius}: the circle with constant $t,x^2,x^3$ has length $2\pi\e^\psi$.
+  \item $\omega=-g_{t\phi}/g_{\phi\phi}$ is an \emph{angular velocity}. A particle with zero angular momentum has $0=\psi_a\dot x^a=g_{\phi t}\dot t+g_{\phi\phi}\dot\phi$, and therefore $\dd\phi/\dd t=\omega$ as seen from infinity: it is carried round by the rotation of the source. This is the dragging of inertial frames, to which we return in \cref{sec:ergosphere}.
+  \item $\e^{\nu}$ is the \emph{lapse}. For an observer at constant $x^2,x^3$ who rotates with angular velocity $\omega$, \cref{eq:kerr-stationary-axisymmetric} gives $\dd\tau=\e^\nu\dd t$.
+  \item $\e^{\mu_2}$ and $\e^{\mu_3}$ convert $\dd x^2$ and $\dd x^3$ into proper distances. They change when the meridional coordinates are changed.
+\end{itemize}
+
+A spacetime with a Killing vector $\xi$ that is timelike far from the source is \emph{stationary}. It is \emph{static} if, in addition, $\xi$ is orthogonal to a family of hypersurfaces (\cref{def:static}), which happens when $t\to-t$ alone is a symmetry. In \cref{eq:kerr-stationary-axisymmetric} this requires that $\omega$ be a constant, and the constant is zero if $\phi$ does not rotate with respect to infinity. The function $\omega$ is what distinguishes a rotating object from a static one.
+
+% =============================================================================
+\section{Uniqueness: how many black holes are there?}\label{sec:kerr-uniqueness}
+
+The metric~\labelcref{eq:kerr-stationary-axisymmetric} contains five unknown functions, and one could expect as many rotating black holes as there are rotating stars: the field of a star depends on its multipole moments, and these depend on its composition and its history. Black holes are different.
+
+\subsection{The theorems}
+
+Between 1967 and 1982 several results, each with its own hypotheses, were combined into a complete classification. All of them assume a spacetime of dimension four that is asymptotically flat, contains a black hole with a regular event horizon, and solves the Einstein equations either in vacuum or with a source-free electromagnetic field (``electrovacuum'').
+
+\begin{theorem}[Israel 1967, 1968]\label{thm:kerr-israel}
+A static black hole whose event horizon has the topology of a sphere is a Schwarzschild black hole in vacuum~\cite{Israel67} and a Reissner--Nordstr\"om black hole in electrovacuum~\cite{Israel68}. Its exterior field is fixed by $M$, or by $M$ and $Q$.
+\end{theorem}
+
+This is much stronger than Birkhoff's theorem (\cref{thm:birkhoff}), which \emph{assumes} spherical symmetry. Here only time independence and the absence of rotation are assumed, together with technical regularity conditions (Israel assumed that all the surfaces of constant $g_{tt}$ outside the horizon are closed and simply connected), and spherical symmetry is a conclusion.
+
+\begin{theorem}[Hawking 1972]\label{thm:kerr-hawking}
+Let a stationary black hole satisfy the hypotheses above~\cite{Hawking72,HawkingEllis}.
+\begin{itemize}
+  \item[(a)] Each connected component of the horizon has spatial sections with the topology of a two-sphere.
+  \item[(b)] If the spacetime is analytic, the black hole is static or axisymmetric.
+\end{itemize}
+\end{theorem}
+
+Part (b) is the \emph{rigidity theorem}: the horizon of a stationary hole rotates like a rigid body, and the second Killing vector $\psi$ of the previous section does not have to be postulated. Physically, a rotating hole that is not axisymmetric would radiate gravitational waves, and would not be stationary.
+
+\begin{theorem}[Carter 1971, Robinson 1975]\label{thm:kerr-robinson}
+Consider stationary, axisymmetric vacuum black holes with a connected, non-degenerate horizon of spherical topology, regular on and outside the horizon.
+\begin{itemize}
+  \item[(a)] They form disjoint families that cannot be deformed continuously into each other, and within a family the exterior field is determined by at most two parameters~\cite{Carter71}.
+  \item[(b)] There is only one family, the Kerr solution, and the two parameters are the mass $M$ and the angular momentum $J$~\cite{Robinson}.
+\end{itemize}
+\end{theorem}
+
+Carter's theorem left open whether families other than Kerr existed, and for some years the uniqueness of Kerr was a well-motivated belief. Robinson closed the gap. Mazur~\cite{Mazur}, and independently Bunting, extended the result to charged holes: the only family is that of Kerr and Newman.
+
+Putting the pieces together: every stationary black hole is static or axisymmetric; every static one is characterised by $M$ and $Q$ and belongs to the Reissner--Nordstr\"om family, with Schwarzschild as the case $Q=0$; every uncharged rotating one is characterised by $M$ and $J$ and is a Kerr black hole; and the general case with $M$, $J$ and $Q$ is the Kerr--Newman solution, which contains all the others.
+
+\begin{remark}[On the hypotheses]\label{rem:kerr-caveats}
+The statements above leave out technical conditions on the global structure of the spacetime. The review~\cite{Chrusciel} formulates the theorem precisely and discusses its open points. The most important are these. The rigidity theorem uses that the metric is analytic, which is a strong assumption without a clear physical reason. The horizon is assumed to be connected: the possibility that several rotating holes balance each other, their attraction compensated by the interaction of their spins, has been excluded for two holes in vacuum (Neugebauer and Hennig), but the case of more than two is open. (Among \emph{charged} static holes there are equilibrium configurations, with $Q_i=M_i$ for each hole.) Degenerate horizons, those of extremal holes, need separate arguments. The result also depends on the matter and on the dimension: with other fields, for example non-abelian gauge fields, there are other static black holes, and in five dimensions there are black rings.
+\end{remark}
+
+\begin{remark}[Convex horizons]\label{rem:kerr-convex}
+\Cref{thm:kerr-robinson} is often quoted for ``smooth convex event horizons''. A set $\mathcal K\subset\R^3$ is \emph{convex} if it contains the segment that joins any two of its points. Convexity can be read from the boundary: a closed set with interior points, different from $\R^3$, is convex if and only if through each of its boundary points passes a \emph{supporting plane}, that is, a plane that leaves the whole of $\mathcal K$ on one side. A cube and a ball are convex; a torus is not. The boundary of a bounded convex set with interior points is topologically a sphere, and this is the property that the theorem needs. In the literal sense the word would be too strong: for $a>\frac{\sqrt3}2M$ the Gaussian curvature of the Kerr horizon is negative near the poles (\cite{SmarrSurface} and \cref{exr:kerr-horizon}), so the horizon does not have the geometry of a convex surface of Euclidean space.
+\end{remark}
+
+\subsection{What ``no hair'' means}
+
+The theorems are the basis of a well-known slogan: a black hole has no hair. When matter collapses and the resulting hole settles down to a stationary state, its exterior gravitational and electromagnetic fields are determined by three numbers, $M$, $J$ and $Q$, which can all be measured from far away. No other independent characteristic of the matter survives outside. All the higher multipole moments are still there, but they are functions of $M$, $J$ and $Q$: the mass quadrupole of a Kerr hole, for instance, is $-Ma^2$. The information about the star is not present in the exterior field; the irregularities have been radiated away or have fallen through the horizon.
+
+The word ``theorem'' covers the end state in electrovacuum. That a realistic collapse does approach such a state is supported by perturbation theory and by numerical simulations, and it is a separate mathematical question.
+
+The hypothesis can be tested. A direct test uses the ringdown of a black hole formed in a merger, whose frequencies and damping times must all be functions of the same $M$ and $J$. In the signal GW250114 the fundamental quadrupolar mode and its first overtone were both identified in the data after the peak, and the frequency of the overtone agrees with the Kerr prediction for the same $M$ and $J$ within about $30\,\%$~\cite{GW250114}. Its damping time is not yet constrained. On a very different mass scale, the size and shape of the bright ring in the images of M87* are consistent with the shadow of a Kerr black hole with $M=(6.5\pm0.7)\times10^9\Msun$~\cite{EHT}. These observations agree with the Kerr metric; they do not yet exclude every alternative.
+
+\subsection{Why the charge can be neglected}
+
+The full family has a compact expression. With $\Sigma=r^2+a^2\cos^2\theta$ and $\Delta=r^2-2Mr+a^2+Q^2$, the \emph{Kerr--Newman} solution~\cite{Newman} is
+\begin{equation}\label{eq:kerr-newman}
+\begin{gathered}
+  \dd s^2 = -\frac\Delta\Sigma\left(\dd t-a\sin^2\theta\,\dd\phi\right)^2+\frac{\sin^2\theta}\Sigma\left[(r^2+a^2)\dd\phi-a\,\dd t\right]^2+\frac\Sigma\Delta\dd r^2+\Sigma\,\dd\theta^2,\\
+  A = -\frac{Qr}\Sigma\left(\dd t-a\sin^2\theta\,\dd\phi\right),
+\end{gathered}
+\end{equation}
+and it describes a black hole when $a^2+Q^2\le M^2$. For $a=0$ it reduces to \cref{eq:rn-metric}.
+
+Astrophysical holes are expected to have $\abs Q\ll M$. The argument of \cref{sec:rn-neutral} does not depend on the rotation: far from the hole the ratio of the electric to the gravitational force on a particle is still \cref{eq:rn-ratio}, and in any plasma the hole collects opposite charges until $\abs Q/M\lesssim10^{-18}$. From here on $Q=0$.
+
+% =============================================================================
+\section{The Kerr metric}\label{sec:kerr-metric}
+
+\subsection{Boyer--Lindquist coordinates}
+
+In the coordinates introduced by Boyer and Lindquist~\cite{BoyerLindquist} the Kerr metric is
+\begin{equation}\label{eq:kerr-metric}
+\begin{aligned}
+  \dd s^2 ={}& -\left(1-\frac{2Mr}\Sigma\right)\dd t^2-\frac{4Mar\sin^2\theta}\Sigma\,\dd t\,\dd\phi+\frac\Sigma\Delta\,\dd r^2+\Sigma\,\dd\theta^2\\
+  &+\left(r^2+a^2+\frac{2Mra^2\sin^2\theta}\Sigma\right)\sin^2\theta\,\dd\phi^2 ,
+\end{aligned}
+\end{equation}
+with
+\begin{equation}\label{eq:kerr-sigma-delta}
+  \Sigma = r^2+a^2\cos^2\theta,\qquad \Delta = r^2-2Mr+a^2 .
+\end{equation}
+It depends on two constants, $M$ and $a$, both with dimensions of length. The new feature with respect to the static solutions is the cross term $\dd t\,\dd\phi$, which couples time with the motion around the axis. The coefficient of $\sin^2\theta\,\dd\phi^2$ can also be written as $\Delta+2Mr(r^2+a^2)/\Sigma$. We take $a\ge0$; a negative $a$ is the same as reversing $\phi$.
+
+The metric has the form~\labelcref{eq:kerr-stationary-axisymmetric} with $x^2=r$, $x^3=\theta$. If we define $\mathcal A=(r^2+a^2)^2-a^2\Delta\sin^2\theta$, its five functions are
+\begin{equation}\label{eq:kerr-five-functions}
+  \e^{2\nu}=\frac{\Sigma\Delta}{\mathcal A},\qquad
+  \e^{2\psi}=\frac{\mathcal A\sin^2\theta}\Sigma,\qquad
+  \omega=\frac{2Mar}{\mathcal A},\qquad
+  \e^{2\mu_2}=\frac\Sigma\Delta,\qquad \e^{2\mu_3}=\Sigma .
+\end{equation}
+
+\emph{Is it a solution?} There is no short derivation of \cref{eq:kerr-metric} from the field equations. Kerr did not start from \cref{eq:kerr-stationary-axisymmetric}: he looked for vacuum metrics whose Weyl tensor is algebraically special, a condition explained in \cref{sec:kerr-null}, and found this one among them. Checking a given metric is another matter. One computes the Christoffel symbols and the components of $R_{ab}$, and finds that all of them vanish. By hand this takes many pages; with a computer algebra system it takes seconds, and \cref{exr:kerr-code} asks for it.
+
+\subsection{Limits and the meaning of the parameters}
+
+\emph{No rotation.} For $a=0$ we have $\Sigma=r^2$ and $\Delta=r^2-2Mr$, and \cref{eq:kerr-metric} is the Schwarzschild metric~\labelcref{eq:sch-metric}.
+
+\emph{No mass.} For $M=0$ the cross term disappears and
+\begin{equation}\label{eq:kerr-flat}
+  \dd s^2 = -\dd t^2+\frac\Sigma{r^2+a^2}\,\dd r^2+\Sigma\,\dd\theta^2+(r^2+a^2)\sin^2\theta\,\dd\phi^2 .
+\end{equation}
+Nothing gravitates here, so this must be flat spacetime in unusual coordinates. They are the \emph{oblate spheroidal} coordinates
+\begin{equation}\label{eq:kerr-spheroidal}
+  x=\sqrt{r^2+a^2}\,\sin\theta\cos\phi,\qquad y=\sqrt{r^2+a^2}\,\sin\theta\sin\phi,\qquad z=r\cos\theta
+\end{equation}
+(\cref{exr:kerr-flat}). Even without mass, $r$ is not the distance to a centre: the surfaces of constant $r$ are ellipsoids of revolution flattened along the axis. This will be the key to the singularity.
+
+\emph{Far away.} For $r\gg M,a$, \cref{eq:kerr-metric} becomes
+\begin{equation}\label{eq:kerr-asymptotics}
+  \dd s^2 \simeq -\left(1-\frac{2M}r\right)\dd t^2-\frac{4Ma}r\sin^2\theta\,\dd t\,\dd\phi+\left(1+\frac{2M}r\right)\dd r^2+r^2\dOm .
+\end{equation}
+The metric outside any slowly rotating body in the weak-field approximation has the same form, with $g_{t\phi}=-2J\sin^2\theta/r$, where $J$ is the angular momentum along the axis~\cite{MTW}. Comparison gives the interpretation of the two constants: $M$ is the mass and
+\begin{equation}\label{eq:kerr-J}
+  J = aM ,
+\end{equation}
+so $a$ is the angular momentum per unit mass. The sign $g_{t\phi}<0$ goes with rotation in the direction of increasing $\phi$: from \cref{eq:kerr-five-functions}, $\omega\simeq2J/r^3>0$ at large distance.
+
+\subsection{Symmetries}
+
+The components do not depend on $t$ or $\phi$, so $\xi=\partial_t$ and $\psi=\partial_\phi$ are Killing vectors and the spacetime is stationary and axisymmetric. Under $t\to-t$ alone the term $\dd t\,\dd\phi$ changes sign, and the metric is \emph{not static} when $aM\neq0$. It is invariant under the simultaneous inversion~\labelcref{eq:kerr-reflection}. A film of the field shown backwards is the field of a hole that rotates in the opposite direction, as we expect from a rotating source. Together with the asymptotic form~\labelcref{eq:kerr-asymptotics}, this is what justifies the reading of the Kerr solution as the field of a rotating body. There is also the reflection $\theta\to\pi-\theta$, which makes the equatorial plane $\theta=\pi/2$ special.
+
+\subsection{How fast can a black hole rotate?}
+
+We shall see in \cref{sec:kerr-horizons} that there is a horizon only if $\Delta$ has real zeros, that is, if
+\begin{equation}\label{eq:kerr-bound}
+  a\le M\qquad\Longleftrightarrow\qquad J\le\frac{GM^2}c .
+\end{equation}
+The dimensionless spin $a/M=cJ/(GM^2)$ lies between $0$ and $1$. For $M=\Msun$ the maximum is $8.8\times10^{41}\,\mathrm{kg\,m^2\,s^{-1}}$. The Sun has $J\simeq1.9\times10^{41}$ in the same units, or $a/M\simeq0.2$. The bound applies to black holes and not to other bodies: the Earth, with $J=5.9\times10^{33}\,\mathrm{kg\,m^2\,s^{-1}}$, has $a/M\simeq740$. A star of low compactness can exceed the limit, and must lose angular momentum before it can collapse to a black hole. The final hole of GW150914 has $a/M\simeq0.67$~\cite{GW150914}. A hole that is spun up by accretion from a thin disc captures some of the light that the disc emits, which acts as a brake and stops the process at $a/M\simeq0.998$~\cite{Thorne74}.
+
+\subsection{The squared form}
+
+The components in \cref{eq:kerr-metric} hide the structure of the metric. It is much clearer in the form used by Carter,
+\begin{equation}\label{eq:kerr-squares}
+  \dd s^2 = -\frac\Delta\Sigma\left(\dd t-a\sin^2\theta\,\dd\phi\right)^2+\frac{\sin^2\theta}\Sigma\left[(r^2+a^2)\dd\phi-a\,\dd t\right]^2+\frac\Sigma\Delta\dd r^2+\Sigma\,\dd\theta^2 .
+\end{equation}
+To check it, collect the terms. The coefficient of $\dd t^2$ is $(-\Delta+a^2\sin^2\theta)/\Sigma=-(\Sigma-2Mr)/\Sigma$, because $\Delta-a^2\sin^2\theta=r^2+a^2\cos^2\theta-2Mr$. The coefficient of $\dd t\,\dd\phi$ is $2a\sin^2\theta\,[\Delta-(r^2+a^2)]/\Sigma=-4Mar\sin^2\theta/\Sigma$. That of $\dd\phi^2$ is $\sin^2\theta\,[(r^2+a^2)^2-a^2\Delta\sin^2\theta]/\Sigma=\mathcal A\sin^2\theta/\Sigma$, in agreement with \cref{eq:kerr-five-functions}.
+
+\Cref{eq:kerr-squares} is a sum of squares of four one-forms, so it gives an orthonormal frame directly wherever $\Delta>0$. Three consequences will be used below:
+\begin{itemize}
+  \item the $(t,\phi)$ block has determinant $g_{tt}g_{\phi\phi}-g_{t\phi}^2=-\Delta\sin^2\theta$, and the whole metric has $\sqrt{-g}=\Sigma\sin\theta$;
+  \item the inverse metric is
+  \begin{equation}\label{eq:kerr-inverse}
+    \Sigma\,g^{ab}p_ap_b = \Delta\,p_r^2+p_\theta^2+\left(a\sin\theta\,p_t+\frac{p_\phi}{\sin\theta}\right)^2-\frac{\left[(r^2+a^2)p_t+a\,p_\phi\right]^2}\Delta ;
+  \end{equation}
+  \item the mass enters only through $\Delta$. Replacing $\Delta$ by $r^2-2Mr+a^2+Q^2$ gives the Kerr--Newman metric~\labelcref{eq:kerr-newman}.
+\end{itemize}
+
+% =============================================================================
+\section{Principal null rays and coordinates that cross the horizon}\label{sec:kerr-null}
+
+In \cref{eq:kerr-metric} the coefficient $g_{rr}$ diverges where $\Delta=0$. In Schwarzschild the cure was to use coordinates carried by radial light rays (\cref{sec:sch-horizon,sec:sch-kruskal}). In a rotating spacetime the light rays outside the axis cannot keep $\phi$ constant, because everything is dragged, and we must first find the rays that replace the radial ones.
+
+\subsection{The principal null congruences}
+
+\Cref{eq:kerr-squares} suggests an answer. If a direction makes the second square vanish and keeps $\theta$ constant, only the first and third terms remain, and they can cancel. The second square vanishes if $\dot\phi/\dot t=a/(r^2+a^2)$. We take
+\begin{equation}\label{eq:kerr-principal}
+  k_\pm^a = \left(\dot t,\dot r,\dot\theta,\dot\phi\right) = \left(\frac{r^2+a^2}\Delta,\ \pm1,\ 0,\ \frac a\Delta\right),
+\end{equation}
+for which $\dot t-a\sin^2\theta\,\dot\phi=\Sigma/\Delta$, so that $g_{ab}k^ak^b=-\frac\Delta\Sigma\frac{\Sigma^2}{\Delta^2}+\frac\Sigma\Delta=0$.
+
+\begin{proposition}\label{prop:kerr-principal}
+The integral curves of $k_+$ and of $k_-$ are affinely parametrised null geodesics. Along each of them $\theta$ is constant, $E=1$ and $L=a\sin^2\theta$.
+\end{proposition}
+\begin{proof}
+Lowering the index with \cref{eq:kerr-squares},
+\begin{equation}\label{eq:kerr-principal-form}
+  k_a\,\dd x^a = -\left(\dd t-a\sin^2\theta\,\dd\phi\right)\pm\frac\Sigma\Delta\,\dd r .
+\end{equation}
+The components along $\dd t$ and $\dd\phi$ are $-E$ and $L$. Since $k_bk^b=0$ everywhere, $k^b\nabla_ak_b=0$, and therefore $k^b\nabla_bk_a=k^b(\nabla_bk_a-\nabla_ak_b)=k^b(\partial_bk_a-\partial_ak_b)$. The components $k_a$ depend only on $r$ and $\theta$, and $k_r$ is the only one that depends on $r$, so derivatives with respect to $r$ cancel in this antisymmetric combination. As $k^\theta=0$, the components $a=t,r,\phi$ vanish, and
+\[
+  k^b\nabla_bk_\theta = -k^\phi\,\partial_\theta k_\phi-k^r\,\partial_\theta k_r
+  = -\frac a\Delta\,2a\sin\theta\cos\theta+\frac{2a^2\sin\theta\cos\theta}\Delta = 0 .
+\]
+Hence $k^b\nabla_bk_a=0$, which is the geodesic equation with an affine parameter.
+\end{proof}
+
+For a different normalisation of the parameter, $\dot t=(r^2+a^2)E/\Delta$, $\dot r=\pm E$, $\dot\theta=0$, $\dot\phi=aE/\Delta$. These are the \emph{principal null geodesics}. They form two congruences, one outgoing ($k_+$) and one ingoing ($k_-$), and through every point passes one ray of each. They are only a special class of the light rays of Kerr. For $a=0$ they are the radial rays of Schwarzschild. For $a\ne0$ they turn around the axis with the hole, and near the horizon, where $\Delta\to0$, the coordinate $\phi$ winds an infinite number of times. Since $\dd\phi/\dd t=a/(r^2+a^2)$ remains finite, this is the same defect as $t\to\infty$ at the horizon of Schwarzschild.
+
+\subsection{Algebraically special metrics}
+
+The name ``principal'' comes from the classification of Petrov. At each point of a vacuum spacetime the Weyl tensor singles out null directions, called principal, and there are four of them if they are counted with multiplicity. In general they are all different (type I). The metric is \emph{algebraically special} if at least two coincide: type II has one double direction and two simple ones, and type D has two double directions. The Newman--Penrose formalism makes this explicit. One uses a frame of null vectors $(l,n,m,\bar m)$, with $l,n$ real and $m$ complex, where all the products vanish except
+\begin{equation}\label{eq:kerr-np-normalisation}
+  l_an^a = -1,\qquad m_a\bar m^a = 1 ,
+\end{equation}
+and codifies the Weyl tensor in five complex scalars $\Psi_0,\dots,\Psi_4$. If $l$ is a double principal direction, $\Psi_0=\Psi_1=0$; if in addition $n$ is a simple one, $\Psi_4=0$, which leaves $\Psi_2$ and $\Psi_3$ in type II. By the Goldberg--Sachs theorem, in vacuum a null direction is a repeated principal direction exactly when its integral curves are geodesics without shear.
+
+Kerr searched among the algebraically special metrics. His solution is more special than required: it is of \emph{type D}. The two double directions are $k_+$ and $k_-$, and in the frame
+\begin{equation}\label{eq:kerr-kinnersley}
+\begin{gathered}
+  l^a=\frac1\Delta\left(r^2+a^2,\,\Delta,\,0,\,a\right),\qquad
+  n^a=\frac1{2\Sigma}\left(r^2+a^2,\,-\Delta,\,0,\,a\right),\\
+  m^a=\frac1{\sqrt2\,(r+\ii a\cos\theta)}\left(\ii a\sin\theta,\,0,\,1,\,\frac{\ii}{\sin\theta}\right),
+\end{gathered}
+\end{equation}
+where the components are ordered as $(t,r,\theta,\phi)$, the only scalar different from zero is~\cite{Teukolsky}
+\begin{equation}\label{eq:kerr-psi2}
+  \Psi_2 = -\frac M{(r-\ii a\cos\theta)^3} .
+\end{equation}
+This is the Schwarzschild value $-M/r^3$ with $r$ replaced by the complex combination $r-\ii a\cos\theta$, whose modulus squared is $\Sigma$.
+
+\subsection{Ingoing and outgoing Kerr coordinates}\label{sec:kerr-eddington}
+
+We now label events by the ingoing principal ray on which they lie. Along $k_-$ we have $\dd t=-\frac{r^2+a^2}\Delta\dd r$ and $\dd\phi=-\frac a\Delta\dd r$, so the combinations
+\begin{equation}\label{eq:kerr-ingoing}
+  \dd v = \dd t+\frac{r^2+a^2}\Delta\,\dd r,\qquad \dd\tilde\varphi = \dd\phi+\frac a\Delta\,\dd r
+\end{equation}
+are zero along it. The coordinates $(v,r,\theta,\tilde\varphi)$ are the \emph{ingoing Kerr coordinates}, and in them $k_-^a=(0,-1,0,0)$: the ingoing rays are the lines on which only $r$ changes. Integrating with $r_\pm$ the zeros of $\Delta$, we have $v=t+r_*$ with the tortoise coordinate
+\begin{equation}\label{eq:kerr-tortoise}
+  r_* = \int\frac{r^2+a^2}\Delta\,\dd r = r+\frac{2M}{r_+-r_-}\left[r_+\ln\left|\frac{r-r_+}{2M}\right|-r_-\ln\left|\frac{r-r_-}{2M}\right|\right],
+\end{equation}
+and $\tilde\varphi=\phi+\frac a{r_+-r_-}\ln\left|\frac{r-r_+}{r-r_-}\right|$.
+
+To transform the metric, insert \cref{eq:kerr-ingoing} in the one-forms of \cref{eq:kerr-squares}:
+\[
+  \dd t-a\sin^2\theta\,\dd\phi = W-\frac\Sigma\Delta\dd r,\qquad
+  (r^2+a^2)\dd\phi-a\,\dd t = (r^2+a^2)\dd\tilde\varphi-a\,\dd v,
+\]
+where $W=\dd v-a\sin^2\theta\,\dd\tilde\varphi$. In the first and third terms of the metric the square of $\frac\Sigma\Delta\dd r$ cancels, $-\frac\Delta\Sigma\left(W-\frac\Sigma\Delta\dd r\right)^2+\frac\Sigma\Delta\dd r^2=-\frac\Delta\Sigma W^2+2W\,\dd r$, and
+\begin{equation}\label{eq:kerr-ingoing-metric}
+\begin{aligned}
+  \dd s^2 ={}& -\frac\Delta\Sigma\left(\dd v-a\sin^2\theta\,\dd\tilde\varphi\right)^2+\frac{\sin^2\theta}\Sigma\left[(r^2+a^2)\dd\tilde\varphi-a\,\dd v\right]^2\\
+  &+2\,\dd r\left(\dd v-a\sin^2\theta\,\dd\tilde\varphi\right)+\Sigma\,\dd\theta^2 .
+\end{aligned}
+\end{equation}
+No component diverges where $\Delta=0$, and the determinant is still $-\Sigma^2\sin^2\theta$. The zeros of $\Delta$ were a defect of the Boyer--Lindquist coordinates. The ingoing coordinates are regular on the future horizon and beyond, and describe matter that falls into the hole.
+
+The outgoing rays give in the same way the \emph{outgoing Kerr coordinates},
+\begin{equation}\label{eq:kerr-outgoing}
+  \dd u = \dd t-\frac{r^2+a^2}\Delta\,\dd r,\qquad \dd\hat\varphi = \dd\phi-\frac a\Delta\,\dd r ,
+\end{equation}
+where $k_+^a=(0,1,0,0)$. The metric is \cref{eq:kerr-ingoing-metric} with $v\to u$, $\tilde\varphi\to\hat\varphi$ and the opposite sign in the term with $\dd r$. These coordinates are regular across the \emph{past} horizon, that of the white hole.
+
+% =============================================================================
+\section{The Kerr--Schild form}\label{sec:kerr-schild}
+
+The mass appears in \cref{eq:kerr-ingoing-metric} only through $\Delta=(r^2+a^2)-2Mr$, linearly. Separating it isolates the whole gravitational field in a single term, $\frac{2Mr}\Sigma W^2$. For the rest, expand the squares: the coefficient of $\dd v^2$ is $[-(r^2+a^2)+a^2\sin^2\theta]/\Sigma=-1$, the terms in $\dd v\,\dd\tilde\varphi$ cancel, and the coefficient of $\dd\tilde\varphi^2$ is $(r^2+a^2)\sin^2\theta\,[(r^2+a^2)-a^2\sin^2\theta]/\Sigma=(r^2+a^2)\sin^2\theta$. With a new time coordinate
+\begin{equation}\label{eq:kerr-ks-time}
+  T = v-r ,\qquad -\dd v^2+2\,\dd v\,\dd r = -\dd T^2+\dd r^2 ,
+\end{equation}
+the metric becomes
+\begin{equation}\label{eq:kerr-ks-spheroidal}
+\begin{aligned}
+  \dd s^2 ={}& \Big[-\dd T^2+\dd r^2+\Sigma\,\dd\theta^2+(r^2+a^2)\sin^2\theta\,\dd\tilde\varphi^2-2a\sin^2\theta\,\dd r\,\dd\tilde\varphi\Big]\\
+  &+\frac{2Mr}\Sigma\left(\dd T+\dd r-a\sin^2\theta\,\dd\tilde\varphi\right)^2 .
+\end{aligned}
+\end{equation}
+
+The bracket does not contain $M$, and for $M=0$ the spacetime is flat, so the bracket is the Minkowski metric. The Cartesian coordinates that show it are, in complex notation, $x+\ii y=(r+\ii a)\,\e^{\ii\tilde\varphi}\sin\theta$, that is,
+\begin{equation}\label{eq:kerr-ks-cartesian}
+\begin{aligned}
+  x&=(r\cos\tilde\varphi-a\sin\tilde\varphi)\sin\theta,\\
+  y&=(r\sin\tilde\varphi+a\cos\tilde\varphi)\sin\theta,
+\end{aligned}
+\qquad z=r\cos\theta .
+\end{equation}
+Indeed, $\dd(x+\ii y)=\e^{\ii\tilde\varphi}\left\{\sin\theta\,\dd r+(r+\ii a)\left[\cos\theta\,\dd\theta+\ii\sin\theta\,\dd\tilde\varphi\right]\right\}$, and the square of its modulus plus $\dd z^2=(\cos\theta\,\dd r-r\sin\theta\,\dd\theta)^2$ is
+\[
+  \dd r^2+(r^2+a^2\cos^2\theta)\,\dd\theta^2+(r^2+a^2)\sin^2\theta\,\dd\tilde\varphi^2-2a\sin^2\theta\,\dd r\,\dd\tilde\varphi .
+\]
+This is the spatial part of the bracket. The one-form in the last term of \cref{eq:kerr-ks-spheroidal} can be written in Cartesian coordinates too. The real and imaginary parts of $(x-\ii y)\,\dd(x+\ii y)$ are
+\begin{align*}
+  x\,\dd x+y\,\dd y &= r\sin^2\theta\,\dd r+(r^2+a^2)\sin\theta\cos\theta\,\dd\theta,\\
+  x\,\dd y-y\,\dd x &= -a\sin^2\theta\,\dd r+(r^2+a^2)\sin^2\theta\,\dd\tilde\varphi .
+\end{align*}
+We multiply the first by $r$, the second by $-a$, add them and divide by $r^2+a^2$. The result is $\sin^2\theta\,\dd r+r\sin\theta\cos\theta\,\dd\theta-a\sin^2\theta\,\dd\tilde\varphi$. Adding $\frac zr\,\dd z=\cos^2\theta\,\dd r-r\sin\theta\cos\theta\,\dd\theta$, the terms with $\dd\theta$ cancel and what remains is $\dd r-a\sin^2\theta\,\dd\tilde\varphi$, which is the one-form we need, without $\dd T$. This proves the main part of the following statement.
+
+\begin{theorem}[Kerr--Schild form]\label{thm:kerr-schild}
+In the coordinates $(T,x,y,z)$ the Kerr metric is
+\begin{equation}\label{eq:kerr-schild}
+  g_{ab} = \eta_{ab}+H\,\ell_a\ell_b,\qquad H = \frac{2Mr^3}{r^4+a^2z^2},
+\end{equation}
+with $\eta=\diag(-1,1,1,1)$ and
+\begin{equation}\label{eq:kerr-schild-l}
+  \ell_a\,\dd x^a = \dd T+\frac{r(x\,\dd x+y\,\dd y)-a(x\,\dd y-y\,\dd x)}{r^2+a^2}+\frac zr\,\dd z ,
+\end{equation}
+where $r(x,y,z)$ is defined implicitly by
+\begin{equation}\label{eq:kerr-r-implicit}
+  r^4-r^2\left(x^2+y^2+z^2-a^2\right)-a^2z^2 = 0 .
+\end{equation}
+The covector $\ell_a$ is null with respect to $\eta$ and with respect to $g$. The inverse metric is $g^{ab}=\eta^{ab}-H\ell^a\ell^b$, and $\det g=-1$.
+\end{theorem}
+\begin{proof}
+Only the last statements and \cref{eq:kerr-r-implicit} are left. From \cref{eq:kerr-ks-cartesian}, $x^2+y^2=(r^2+a^2)\sin^2\theta$ and $z=r\cos\theta$, hence
+\begin{equation}\label{eq:kerr-ellipsoid}
+  \frac{x^2+y^2}{r^2+a^2}+\frac{z^2}{r^2} = 1 ,
+\end{equation}
+which is \cref{eq:kerr-r-implicit} divided by $r^2(r^2+a^2)$; also $\Sigma=r^2+a^2z^2/r^2$, which gives $H=2Mr/\Sigma$. The covector is $\ell_a=-k_a$ for the ingoing principal ray, which can be seen from $k_-^a=-\partial_r$ and \cref{eq:kerr-ingoing-metric}, so it is null for $g$ for every $M$, including $M=0$. Then $(\eta_{ac}+H\ell_a\ell_c)(\eta^{cb}-H\ell^c\ell^b)=\delta_a^b$, because $\ell_c\ell^c=0$, and $\det g=\det\eta\,(1+H\ell_c\ell^c)=-1$.
+\end{proof}
+
+Metrics of the form $\eta+H\ell\ell$, with $\ell$ null, are called \emph{Kerr--Schild metrics}~\cite{KerrSchild}. The Kerr metric is thus the flat metric plus an exact correction proportional to the mass, not an approximation for small $M$. For this class with $\ell$ geodesic the components $R^a{}_b$ are \emph{linear} in $H$, which is what made a systematic search possible. For $a=0$, $\ell=\dd T+\dd r$ and $H=2M/r$, the ingoing Eddington--Finkelstein form of Schwarzschild.
+
+Starting with the outgoing coordinates and $x^0=u+r$, $x+\ii y=(r-\ii a)\,\e^{\ii\hat\varphi}\sin\theta$, the same steps lead to
+\begin{equation}\label{eq:kerr-schild-outgoing}
+\begin{aligned}
+  \dd s^2 ={}& -(\dd x^0)^2+\dd x^2+\dd y^2+\dd z^2\\
+  &+\frac{2Mr^3}{r^4+a^2z^2}\left\{\dd x^0-\frac{r(x\,\dd x+y\,\dd y)+a(x\,\dd y-y\,\dd x)}{r^2+a^2}-\frac zr\,\dd z\right\}^2 .
+\end{aligned}
+\end{equation}
+It is \cref{eq:kerr-schild} with $T\to-x^0$ and $a\to-a$, two reversals that leave the rotation unchanged. With $x^0=-t$ this is the form in which Kerr presented his solution~\cite{Kerr}. Reversing the time alone also reverses the rotation, so with the sign of $a$ of that paper the angular momentum is $-aM$; later publications change the sign. We use \cref{eq:kerr-schild} because it is regular on the future horizon; for the same reason it is a standard choice in numerical simulations of matter around black holes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/kerr-congruence.pdf}
+  \caption{Ingoing principal null rays in the Kerr--Schild Cartesian coordinates, for $a=0.8M$. For constant $\theta$ and $\tilde\varphi$, $x+\ii y$ and $z$ in \cref{eq:kerr-ks-cartesian} are linear in $r$, so the rays are straight lines. (a) The rays of each $\theta$ are the generators of a hyperboloid of one sheet that passes through the disc bounded by the ring. (b) The rays in the equatorial plane, seen from above; the hole rotates counterclockwise. They are tangent to the ring $r=0$ and turn with the hole. For $a=0$ they would all point to the centre.}
+  \label{fig:kerr-congruence}
+\end{figure}
+
+\Cref{fig:kerr-congruence} shows what the congruence looks like. The rays are twisted around the axis, and those of the equatorial plane end on a circle of radius $a$ instead of a point. That circle deserves a closer look.
+
+% =============================================================================
+\section{Horizons and singularity}\label{sec:kerr-horizons}
+
+Two values of the coordinates need attention: $\Delta=0$, where the Boyer--Lindquist form fails, and $\Sigma=0$, where every form given so far fails.
+
+\subsection{Null surfaces and regions}
+
+The normal to a surface of constant $r$ is $\nabla_ar$, and its norm is $g^{rr}=\Delta/\Sigma$ in all the coordinate systems that contain $r$. The surface is null where
+\begin{equation}\label{eq:kerr-horizons}
+  \Delta = (r-r_+)(r-r_-) = 0 ,\qquad r_\pm = M\pm\sqrt{M^2-a^2} .
+\end{equation}
+For $0<a<M$ the two roots are real, positive and different. As in Reissner--Nordstr\"om, they separate three regions:
+\begin{itemize}
+  \item[I:] $r>r_+$, with $\Delta>0$. The surfaces of constant $r$ are timelike, and one can stay at constant $r$. It extends to $r\to\infty$.
+  \item[II:] $r_-<r<r_+$, with $\Delta<0$. The coordinate $r$ is timelike.
+  \item[III:] $r<r_-$, with $\Delta>0$ again. We shall see that it extends to $r\to-\infty$.
+\end{itemize}
+
+\begin{proposition}\label{prop:kerr-horizon}
+In the ingoing extension, $r$ decreases along every future-directed causal curve in region II. No such curve can return to region I.
+\end{proposition}
+\begin{proof}
+In region II the vector $N^a=\nabla^ar$ is timelike, since $N_aN^a=\Delta/\Sigma<0$. The ingoing ray $k_-$ is future-directed, and $N_ak_-^a=\dot r=-1<0$, so $N$ is future-directed too. Two future-directed causal vectors, one of them timelike, have a negative scalar product. Therefore a future-directed causal curve with tangent $u^a$ has $\dot r=u^a\nabla_ar=N_au^a<0$. To go back to region I, it would have to cross $r=r_+$ outwards, with $r$ increasing at some point of region II.
+\end{proof}
+
+The surface $r=r_+$ is the \emph{event horizon}. The surface $r=r_-$ is an inner horizon and, as in \cref{ch:rn}, a \emph{Cauchy horizon}: beyond it the evolution is not determined by initial data given outside.
+
+The horizon rotates. On $r=r_+$, with $\dd r=0$, \cref{eq:kerr-ingoing-metric} reduces to
+\begin{equation}\label{eq:kerr-horizon-metric}
+  \dd s^2\big|_{r_+} = \Sigma_+\,\dd\theta^2+\frac{(r_+^2+a^2)^2\sin^2\theta}{\Sigma_+}\left(\dd\tilde\varphi-\OmH\,\dd v\right)^2,\qquad
+  \OmH = \frac a{r_+^2+a^2} = \frac a{2Mr_+} ,
+\end{equation}
+with $\Sigma_+=r_+^2+a^2\cos^2\theta$. The degenerate direction, which is that of the light rays that generate the horizon, satisfies $\dd\tilde\varphi=\OmH\dd v$. It is the direction of the Killing vector $\chi=\xi+\OmH\psi$. All the generators turn with the same angular velocity $\OmH$ whatever their latitude, as the rigidity theorem requires.
+
+For $a=M$ the two horizons coincide at $r=M$, and the hole is \emph{extremal}. For $a>M$ there is no horizon and the singularity is visible from infinity. According to the cosmic censorship conjecture (\cref{sec:rn-censorship}) this does not occur in a realistic collapse. The bound~\labelcref{eq:kerr-bound} is the condition for a black hole.
+
+The event horizon does not coincide with the surface where $g_{tt}=0$. That surface, $r_e(\theta)=M+\sqrt{M^2-a^2\cos^2\theta}$, is called the \emph{static limit}. It lies outside the horizon except at the poles, and the region between the two is the ergosphere (\cref{sec:ergosphere}).
+
+\subsection{The ring}
+
+In vacuum the curvature is contained in the Weyl tensor, and for a type D metric its scalars are functions of $\Psi_2$ alone. The Kretschmann scalar is
+\begin{equation}\label{eq:kerr-kretschmann}
+  R_{abcd}R^{abcd} = 48\,\mathrm{Re}\left(\Psi_2^2\right)
+  = \frac{48M^2\left(r^2-a^2\cos^2\theta\right)\left(\Sigma^2-16\,a^2r^2\cos^2\theta\right)}{\Sigma^6} .
+\end{equation}
+It is finite at $r=r_\pm$. It reduces to $48M^2/r^6$ for $a=0$, and also for $\theta=\pi/2$. Since $\abs{\Psi_2}=M/\Sigma^{3/2}$, the curvature is unbounded only where $\Sigma=r^2+a^2\cos^2\theta=0$, which means
+\begin{equation}\label{eq:kerr-ring-condition}
+  r=0\qquad\text{and}\qquad\theta=\frac\pi2 .
+\end{equation}
+This is strange if we think of $r=0$ as a centre: the singularity is there when we approach it along the equator, and not in any other direction. The Kerr--Schild coordinates remove the ambiguity. According to \cref{eq:kerr-ellipsoid}, the surfaces of constant $r$ are ellipsoids of revolution, with semi-axes $\sqrt{r^2+a^2}$ on the equator and $\abs r$ along the axis. All of them have the same foci. In the limit $r\to0$ the ellipsoid does not shrink to a point: it flattens to the disc
+\begin{equation}\label{eq:kerr-disc}
+  x^2+y^2\le a^2,\qquad z=0 .
+\end{equation}
+On the disc $x^2+y^2=a^2\sin^2\theta$, so the values $0\le\theta<\pi/2$ with $r=0$ cover its interior, from the centre to the edge, and the singular point~\labelcref{eq:kerr-ring-condition} is the edge itself,
+\begin{equation}\label{eq:kerr-ring}
+  x^2+y^2=a^2,\qquad z=0 .
+\end{equation}
+The singularity of a rotating black hole is a \emph{ring}, and it is the only singularity of the spacetime. It lies inside $r_-$, in a region where $r$ is a spacelike coordinate, so it is timelike, like that of Reissner--Nordstr\"om. An observer who has fallen in can avoid it. The surfaces of constant $\theta$ are hyperboloids confocal with the ellipsoids, $\frac{x^2+y^2}{a^2\sin^2\theta}-\frac{z^2}{a^2\cos^2\theta}=1$, and they cross the disc.
+
+\subsection{Through the disc}
+
+What happens to somebody who goes through the disc? The curvature is finite there, but something must be decided. The points just above the disc have small $r$ and $\theta<\pi/2$; those just below have small $r$ and $\theta>\pi/2$. If we insist on $r\ge0$ on both sides, $r$ behaves like $\abs z$ near the disc. The function $H=2Mr/\Sigma$ then has a kink, and its second derivatives would imply a layer of matter on the disc. If we want a vacuum solution, $r$ has to continue smoothly from positive to negative values. \Cref{eq:kerr-r-implicit} is an equation for $r^2$, and it allows both signs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/kerr-sheets.pdf}
+  \caption{A meridional plane of the Kerr spacetime in Kerr--Schild coordinates, with the rotation axis vertical. Ellipses: constant $r$, marked with its value; hyperbolae: constant $\theta$, every $15^\circ$. The two dots are the section of the singular ring, which is the common focus of all the curves. For $a=0.8M$ the horizons are the solid ellipses $r_+=2a$ and $r_-=a/2$. The top face of the disc on the left is identified with the bottom face of the disc on the right (red), and the bottom face with the top one (green). There are no horizons on the sheet $r<0$.}
+  \label{fig:kerr-sheets}
+\end{figure}
+
+The maximal extension takes a second copy of the space, with coordinates $(x',y',z')$, on which $r$ is the negative root (\cref{fig:kerr-sheets}). The points of the top face of the disc in the first chart are identified with the points of the bottom face in the second, with the same $x$ and $y$, and the points of the bottom face in the first with those of the top face in the second. A traveller who goes down through the ring at $\theta<\pi/2$ appears in the second sheet still moving downwards, with the same $\theta$ and $r<0$. The ring is like the edge of a window: to go round it once is not enough to return to the starting point. With this construction $r$, and with it the metric, is analytic everywhere except on the ring, and region III is $-\infty<r<r_-$.
+
+The world on the other side is peculiar. The metric~\labelcref{eq:kerr-metric} does not change under $(r,M)\to(-r,-M)$, so the sheet $r<0$ is an asymptotically flat region in which the ring has \emph{negative} mass $-M$. Since $\Delta>0$ there, it has no horizon. Moreover
+\[
+  g_{\phi\phi} = \left(r^2+a^2+\frac{2Mra^2\sin^2\theta}\Sigma\right)\sin^2\theta
+\]
+becomes negative close to the ring for small $r<0$. The Killing vector $\psi$ is timelike there, and its orbits, the circles $0\le\phi<2\pi$, are \emph{closed timelike curves} (\cref{exr:kerr-ring}). Carter showed that they are not confined to that neighbourhood: any event of region III can be joined to any other, or to itself in the past, by a timelike curve~\cite{Carter68}. We should read this as a sign that the inner region of the exact solution is not to be trusted as a description of nature, a point to which we now turn.
+
+% =============================================================================
+\section{The Penrose diagram along the axis}\label{sec:kerr-penrose}
+
+A Penrose diagram represents a two-dimensional surface. In a spherically symmetric spacetime every point of the diagram is a sphere and nothing is lost. The Kerr spacetime does not have that symmetry, and we must choose a surface. The best choice is the axis $\theta=0$ with all values of $t$ and $r$. It consists of the points left fixed by the rotations, and therefore a geodesic that starts on it, tangent to it, stays on it. There $\Sigma=r^2+a^2$, $\sin\theta=0$, and
+\begin{equation}\label{eq:kerr-axis}
+  \dd s^2 = -F\,\dd t^2+\frac{\dd r^2}F,\qquad F(r) = \frac\Delta{r^2+a^2} = 1-\frac{2Mr}{r^2+a^2} .
+\end{equation}
+This has the same structure as the $(t,r)$ part of Reissner--Nordstr\"om, with $f=1-2M/r+Q^2/r^2$ replaced by $F$, and the steps are those of \cref{sec:rn-penrose}: define $r_*$ by $\dd r_*/\dd r=1/F$, which is \cref{eq:kerr-tortoise}; introduce $u=t-r_*$ and $v=t+r_*$; use exponentials to cross each horizon, with
+\begin{equation}\label{eq:kerr-axis-kappa}
+  \kappa_\pm = \tfrac12\abs{F'(r_\pm)} = \frac{r_+-r_-}{2(r_\pm^2+a^2)} ;
+\end{equation}
+and glue the resulting blocks. The two zeros of $F$ are simple, so the pattern of horizons is the same. The difference is in region III. For Reissner--Nordstr\"om $f\to+\infty$ at $r=0$, which is the end. On the axis of Kerr $F(0)=1$ and nothing special happens at $r=0$: it is the centre of the disc. The coordinate continues to $r\to-\infty$, where $F\to1$ and there is another infinity.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/kerr-penrose.pdf}
+  \caption{Penrose diagrams computed from $u$ and $v$ in each block. Solid blue: constant $r$; dashed red: constant $t$; thick dashed: horizons. In each block the null coordinates are compactified with $\arctan(u/3M)$ and $\arctan(v/3M)$, which is conformal inside the blocks and continuous across the horizons; the regular extension through a horizon needs the exponentials with $\kappa_\pm$. (a) Reissner--Nordstr\"om: region III ends at the timelike singularity. (b) Kerr, axis $\theta=0$: $r=0$ is a regular point of the axis, and each region III continues to another asymptotically flat end, $r\to-\infty$. Both patterns repeat indefinitely upwards and downwards.}
+  \label{fig:kerr-penrose}
+\end{figure}
+
+The two diagrams are compared in \cref{fig:kerr-penrose}. An observer who falls along the axis has $\dot r^2=E^2-F(r)$, goes from I to II and crosses $r_-$ into III. Since $F(0)=1$, with $E>1$ the observer passes through the disc into the region $r<0$, and reaches the other infinity if $E^2$ exceeds the maximum of $F$, $1+M/a$ at $r=-a$. Otherwise gravity becomes repulsive enough to turn the observer back, towards another horizon $r_-$ and a white hole region that leads to a new exterior. For other values of $\theta$ the diagram is only a guide. In particular, for motion in the equatorial plane $r=0$ is the ring, and the diagram resembles that of Reissner--Nordstr\"om.
+
+The warnings of \cref{sec:rn-cauchy} apply without change. The diagram represents the exact vacuum solution, eternal and without perturbations. A hole formed by collapse has no white hole, no second exterior and no past horizon. The Cauchy horizon $r=r_-$ receives infinitely blueshifted radiation from the exterior and is unstable~\cite{SimpsonPenrose,PoissonIsrael}. For vacuum initial data given just inside the event horizon, of the kind expected when the exterior settles down to a Kerr hole with $0<\abs a<M$, the solution has a piece of Cauchy horizon up to which the metric remains continuous~\cite{DafermosLuk}, while its derivatives are expected to blow up there. The tunnels to other universes, the negative masses and the closed timelike curves all lie beyond $r_-$. The part of the solution with a clear physical meaning is region I and the outer part of region II, and this is the part that the uniqueness theorems and the observations refer to.
+
+% =============================================================================
+\section{Geodesics in the equatorial plane}\label{sec:kerr-geodesics}
+
+The metric is symmetric under $\theta\to\pi-\theta$, so a geodesic that starts in the plane $\theta=\pi/2$ with $\dot\theta=0$ stays in it. There $\Sigma=r^2$, and the Lagrangian $\Lag=\frac12g_{ab}\dot x^a\dot x^b$ is
+\begin{equation}\label{eq:kerr-lagrangian}
+  \Lag = \frac12\left[-\left(1-\frac{2M}r\right)\dot t^2-\frac{4aM}r\,\dot t\dot\phi+\frac{r^2}\Delta\,\dot r^2+\left(r^2+a^2+\frac{2Ma^2}r\right)\dot\phi^2\right].
+\end{equation}
+
+\subsection{First integrals}
+
+Since $\Lag$ does not depend on $t$ or $\phi$, the momenta $p_t=-E$ and $p_\phi=L$ are constant:
+\begin{align}
+  E &= \left(1-\frac{2M}r\right)\dot t+\frac{2aM}r\,\dot\phi, \label{eq:kerr-E}\\
+  L &= \left(r^2+a^2+\frac{2Ma^2}r\right)\dot\phi-\frac{2aM}r\,\dot t. \label{eq:kerr-L}
+\end{align}
+This is a linear system for $\dot t$ and $\dot\phi$. Its determinant is $\left(1-\frac{2M}r\right)\left(r^2+a^2+\frac{2Ma^2}r\right)+\frac{4a^2M^2}{r^2}=\Delta$, the value found after \cref{eq:kerr-squares}, and Cramer's rule gives $\dot t$ and $\dot\phi$ in terms of $E$ and $L$.
+
+The third integral is the Hamiltonian $\Ham=\Lag$ (\cref{sec:geo-hamiltonian}). With the parameter normalised as in \cref{eq:geo-norm} its value is $-\epsilon/2$, where $\epsilon=1$ for massive particles, with proper time as the parameter, and $\epsilon=0$ for light. Grouping the terms with $\dot t$ and those with $\dot\phi$,
+\begin{equation}\label{eq:kerr-hamiltonian}
+  2\Ham = p_t\dot t+p_\phi\dot\phi+p_r\dot r = -E\,\dot t+L\,\dot\phi+\frac{r^2}\Delta\,\dot r^2 = -\epsilon .
+\end{equation}
+Substituting $\dot t$ and $\dot\phi$ and solving for $\dot r^2$,
+\[
+  r^2\dot r^2 = \Delta\left(E\dot t-L\dot\phi-\epsilon\right)
+  = \left(r^2+a^2+\frac{2Ma^2}r\right)E^2-\frac{4aM}rEL-\left(1-\frac{2M}r\right)L^2-\epsilon\Delta .
+\]
+The three terms proportional to $2M/r$ form a perfect square, $a^2E^2-2aEL+L^2=(aE-L)^2$. The complete set of equations is
+\begin{equation}\label{eq:kerr-equatorial}
+\begin{aligned}
+  \dot t &= \frac1\Delta\left[\left(r^2+a^2+\frac{2Ma^2}r\right)E-\frac{2aM}r\,L\right],\\
+  \dot\phi &= \frac1\Delta\left[\left(1-\frac{2M}r\right)L+\frac{2aM}r\,E\right],\\
+  \dot r^2 &= \frac1{r^2}\left[r^2E^2+\frac{2M}r\,(aE-L)^2+a^2E^2-L^2-\epsilon\Delta\right].
+\end{aligned}
+\end{equation}
+These are the components of the four-velocity of any equatorial geodesic. Together with the sign of $\dot r$, which changes at the turning points, they reduce the problem to quadratures. Written in powers of $1/r$,
+\begin{equation}\label{eq:kerr-radial-powers}
+  \dot r^2 = E^2-\epsilon+\frac{2M\epsilon}r-\frac{L^2-a^2(E^2-\epsilon)}{r^2}+\frac{2M(L-aE)^2}{r^3},
+\end{equation}
+to be compared with Schwarzschild (\cref{sec:sch-orbits}). The terms have the same powers. The Newtonian term does not change, the centrifugal one is corrected, and the last term, attractive and responsible for the capture of particles at small $r$, now depends on $L-aE$. For the same $\abs L$ it is smaller if $L>0$, when the particle orbits in the direction of the rotation, than if $L<0$.
+
+\begin{example}[A particle with zero angular momentum]\label{ex:kerr-drop}
+For $L=0$ the first two equations give
+\[
+  \dv\phi t = \frac{\dot\phi}{\dot t} = \frac{2aM/r}{r^2+a^2+2Ma^2/r} = \frac{2aM}{r^3+a^2r+2Ma^2} = \omega(r) > 0 ,
+\]
+in agreement with the interpretation of $\omega$ in \cref{sec:kerr-axisymmetric}. Consider a stone released with $\dot r=0$ and $L=0$. It is at rest with respect to a local observer of zero angular momentum, although not with respect to infinity, since $\dd\phi/\dd t=\omega$ from the start. The stone does not fall along a radius: it is turned in the direction of rotation of the hole (\cref{fig:kerr-orbits}a). As $r\to r_+$ this angular velocity tends to $\OmH$, while $t\to\infty$; so $\phi$ increases without bound and the curve winds around the horizon for ever. The regular angle $\tilde\varphi$ of \cref{eq:kerr-ingoing} shows that the winding is due to the coordinates. The stone crosses the horizon at a definite place and in a finite proper time.
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/kerr-orbits.pdf}
+  \caption{Equatorial geodesics around a hole with $a=0.9M$ that rotates counterclockwise, integrated numerically and drawn with $x+\ii y=\sqrt{r^2+a^2}\,\e^{\ii\phi}$. Grey: $r<r_+$; dashed circle: static limit $r=2M$. (a) A particle released at $r=6M$ with $\dot r=0$ and $L=0$, in the Boyer--Lindquist angle $\phi$ (solid) and in the regular angle $\tilde\varphi$ (dashed). (b) A bound orbit between $r=3M$ and $r=12M$, with $E=0.9373$ and $L=2.637M$; the pericentre advances by $289^\circ$ in each radial period. (c) Two light rays with the same $\abs b=\abs L/E=6.9M$, coming from the left. The one that passes the hole in the direction of rotation is deflected by $48^\circ$, the other by $188^\circ$.}
+  \label{fig:kerr-orbits}
+\end{figure}
+
+\subsection{Circular orbits}
+
+For a circular orbit the radial component of the Euler--Lagrange equations is $\partial_r\Lag=0$ with $\dot r=0$, which is a quadratic equation for the angular velocity $\Omega=\dot\phi/\dot t$:
+\[
+  \partial_rg_{tt}+2\Omega\,\partial_rg_{t\phi}+\Omega^2\,\partial_rg_{\phi\phi}
+  = -\frac{2M}{r^2}+\frac{4aM}{r^2}\Omega+\left(2r-\frac{2Ma^2}{r^2}\right)\Omega^2 = 0 .
+\]
+Multiplying by $r^2/2$ and regrouping, $r^3\Omega^2=M(1-a\Omega)^2$, and hence
+\begin{equation}\label{eq:kerr-kepler}
+  \Omega = \pm\frac{\sqrt M}{r^{3/2}\pm a\sqrt M} .
+\end{equation}
+Here and below the upper sign corresponds to \emph{prograde} orbits, which turn with the hole, and the lower sign to \emph{retrograde} ones. This is Kepler's third law with a correction due to the spin. The normalisation $g_{ab}\dot x^a\dot x^b=-1$ then gives
+\[
+  \dot t^{-2} = 1-\frac{2M}r(1-a\Omega)^2-(r^2+a^2)\Omega^2
+  = \frac{r^{3/2}P_\pm(r)}{\left(r^{3/2}\pm a\sqrt M\right)^2},\qquad
+  P_\pm(r) = r^{3/2}-3M\sqrt r\pm2a\sqrt M ,
+\]
+and inserting $\dot t$ and $\dot\phi=\Omega\dot t$ in \cref{eq:kerr-E,eq:kerr-L}~\cite{BPT}
+\begin{equation}\label{eq:kerr-circular}
+  E = \frac{r^{3/2}-2M\sqrt r\pm a\sqrt M}{r^{3/4}\sqrt{P_\pm(r)}},\qquad
+  L = \pm\frac{\sqrt M\left(r^2\mp2a\sqrt{Mr}+a^2\right)}{r^{3/4}\sqrt{P_\pm(r)}} .
+\end{equation}
+
+\emph{Photon orbits.} Circular orbits of massive particles exist only if $P_\pm(r)>0$. When $P_\pm\to0$ the energy per unit mass diverges, and in the limit the orbit is that of light. The equation $P_\pm=0$ with $r=4M\cos^2\alpha$ becomes $4\cos^3\alpha-3\cos\alpha=\cos3\alpha=\mp a/M$, and
+\begin{equation}\label{eq:kerr-photon}
+  r_{\mathrm{ph}} = 2M\left\{1+\cos\left[\tfrac23\arccos\left(\mp\frac aM\right)\right]\right\} .
+\end{equation}
+For $a=0$ this is $3M$.
+
+\emph{The innermost stable circular orbit.} Let $\mathcal R(r;E,L)$ be the right-hand side of the last equation in~\labelcref{eq:kerr-equatorial}. A circular orbit satisfies $\mathcal R=\partial_r\mathcal R=0$ and is stable if $\partial_r^2\mathcal R<0$. Moving along the family of circular orbits, the derivatives of these two conditions are
+\[
+  \partial_E\mathcal R\,E'+\partial_L\mathcal R\,L'=0,\qquad
+  \partial_r^2\mathcal R+\partial_E\partial_r\mathcal R\,E'+\partial_L\partial_r\mathcal R\,L'=0 .
+\]
+At a minimum of the energy $E'=0$; the first equation gives $L'=0$ and the second $\partial_r^2\mathcal R=0$. Marginal stability can thus be found by differentiating $E(r)$ in \cref{eq:kerr-circular}, and the numerator of the derivative is
+\begin{equation}\label{eq:kerr-isco-condition}
+  r^2-6Mr\pm8a\sqrt{Mr}-3a^2 = 0 .
+\end{equation}
+The orbits are stable outside the root and unstable inside. The solution of this quartic in $\sqrt r$ is~\cite{BPT}
+\begin{equation}\label{eq:kerr-isco}
+\begin{gathered}
+  r_{\mathrm{ISCO}} = M\left\{3+Z_2\mp\sqrt{(3-Z_1)(3+Z_1+2Z_2)}\right\},\\
+  Z_1 = 1+\left(1-\tfrac{a^2}{M^2}\right)^{1/3}\left[\left(1+\tfrac aM\right)^{1/3}+\left(1-\tfrac aM\right)^{1/3}\right],\qquad
+  Z_2 = \sqrt{\tfrac{3a^2}{M^2}+Z_1^2} .
+\end{gathered}
+\end{equation}
+For $a=0$, $Z_1=Z_2=3$ and $r_{\mathrm{ISCO}}=6M$. The energy at this orbit has a simple expression (\cref{exr:kerr-isco}),
+\begin{equation}\label{eq:kerr-isco-energy}
+  E_{\mathrm{ISCO}} = \sqrt{1-\frac{2M}{3\,r_{\mathrm{ISCO}}}} .
+\end{equation}
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{prograde} & \multicolumn{3}{c}{retrograde}\\
+    \cmidrule(lr){3-5}\cmidrule(l){6-8}
+    $a/M$ & $r_+/M$ & $r_{\mathrm{ph}}/M$ & $r_{\mathrm{ISCO}}/M$ & $1-E_{\mathrm{ISCO}}$ & $r_{\mathrm{ph}}/M$ & $r_{\mathrm{ISCO}}/M$ & $1-E_{\mathrm{ISCO}}$\\
+    \midrule
+    $0$     & $2.000$ & $3.000$ & $6.000$ & $5.72\,\%$  & $3.000$ & $6.000$ & $5.72\,\%$\\
+    $0.7$   & $1.714$ & $2.013$ & $3.393$ & $10.36\,\%$ & $3.725$ & $8.143$ & $4.18\,\%$\\
+    $0.998$ & $1.063$ & $1.074$ & $1.237$ & $32.10\,\%$ & $3.998$ & $8.994$ & $3.78\,\%$\\
+    $1$     & $1.000$ & $1.000$ & $1.000$ & $42.26\,\%$ & $4.000$ & $9.000$ & $3.77\,\%$\\
+    \bottomrule
+  \end{tabular}
+  \caption{Horizon, circular photon orbit, innermost stable circular orbit and its binding energy per unit rest mass, from \cref{eq:kerr-photon,eq:kerr-isco,eq:kerr-isco-energy}.}
+  \label{tab:kerr-radii}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/kerr-radii.pdf}
+  \caption{(a) Radii of the horizon, the circular photon orbits and the innermost stable circular orbits as functions of the spin, in Boyer--Lindquist coordinates. Solid: prograde; dashed: retrograde. (b) Binding energy per unit rest mass at the ISCO. It rises steeply only when the hole is close to extremal.}
+  \label{fig:kerr-radii}
+\end{figure}
+
+\Cref{tab:kerr-radii,fig:kerr-radii} give the values. Rotation separates the two directions: prograde orbits can come closer to the hole and retrograde ones are pushed away. The consequences are observable. Gas in a thin accretion disc loses energy slowly while it spirals through almost circular orbits until it reaches the ISCO, and then falls in quickly. The energy radiated per unit of accreted rest mass is about $1-E_{\mathrm{ISCO}}$. It is $5.7\,\%$ for a hole without rotation and can reach $42\,\%$ for an extremal one, whereas the fusion of hydrogen into helium releases $0.7\,\%$. The orbital frequency at the ISCO of a hole of $10\,\Msun$ goes from $220\,$Hz for $a=0$ to $465\,$Hz for $a=0.7M$, according to \cref{eq:kerr-kepler}. The inner edge of discs is one of the ways to measure spins. The companion notebook \nb{04\_kerr\_black\_holes} computes these radii and integrates equatorial orbits.
+
+For $a\to M$ the prograde radii $r_{\mathrm{ph}}$ and $r_{\mathrm{ISCO}}$ and the horizon all tend to $r=M$. The orbits do not merge: the proper radial distance between them, $\int\dd r\,r/\sqrt\Delta$, does not go to zero, because $\Delta$ has a double zero in the limit~\cite{BPT}. The coordinate $r$ does not resolve that part of space.
+
+% =============================================================================
+\section{Carter's constant}\label{sec:kerr-carter}
+
+Outside the equatorial plane there are four functions $t,r,\theta,\phi$ to find and, up to now, three constants of motion: $E$, $L$ and the rest mass $\mu$. In Schwarzschild the fourth came from the full spherical symmetry, which keeps the orbit in a plane. The Kerr metric is only axisymmetric, and in general the orbits are not plane. It was therefore a surprise when Carter discovered that a fourth constant exists~\cite{Carter68}.
+
+He found it with the method of Hamilton and Jacobi. For a particle of mass $\mu$, with momentum $p_a=\partial_aS$, the equation is $g^{ab}\partial_aS\,\partial_bS=-\mu^2$. In this section $E$ and $L$ are the energy and angular momentum of the particle, not divided by $\mu$; for $\mu=1$ they are the previous ones. Because of the two symmetries we look for a solution of the form
+\begin{equation}\label{eq:kerr-hj-ansatz}
+  S = -Et+L\phi+S_r(r)+S_\theta(\theta) .
+\end{equation}
+There is no guarantee that $S_r$ and $S_\theta$ can be separated. Insert it in \cref{eq:kerr-inverse}, multiplied by $\Sigma=r^2+a^2\cos^2\theta$:
+\[
+  \Delta\,S_r'^2-\frac{\left[(r^2+a^2)E-aL\right]^2}\Delta+\mu^2r^2
+  = -\left[S_\theta'^2+\left(aE\sin\theta-\frac L{\sin\theta}\right)^2+\mu^2a^2\cos^2\theta\right].
+\]
+The left side depends only on $r$ and the right side only on $\theta$. Both are equal to a constant, which we call $-K$. It is convenient to subtract from $K$ its value for an equatorial orbit, $C=K-(L-aE)^2$. Since
+\[
+  \left(aE\sin\theta-\frac L{\sin\theta}\right)^2-(L-aE)^2
+  = -a^2E^2\cos^2\theta+L^2\,\frac{\cos^2\theta}{\sin^2\theta} ,
+\]
+the angular equation gives \emph{Carter's constant}
+\begin{equation}\label{eq:kerr-carter}
+  C = p_\theta^2+\cos^2\theta\left[a^2(\mu^2-E^2)+\frac{L^2}{\sin^2\theta}\right] .
+\end{equation}
+
+The momenta are $p_r=S_r'=\Sigma\dot r/\Delta$ and $p_\theta=S_\theta'=\Sigma\dot\theta$, where the dot now corresponds to the parameter $\lambda=\tau/\mu$, for which $p^a=\dot x^a$. The equations of motion follow at once:
+\begin{equation}\label{eq:kerr-geodesics-general}
+\begin{aligned}
+  \Sigma^2\dot r^2 &= \left[(r^2+a^2)E-aL\right]^2-\Delta\left[\mu^2r^2+(L-aE)^2+C\right],\\
+  \Sigma^2\dot\theta^2 &= C-\cos^2\theta\left[a^2(\mu^2-E^2)+\frac{L^2}{\sin^2\theta}\right],\\
+  \Sigma\,\dot\phi &= \frac L{\sin^2\theta}-aE+\frac a\Delta\left[(r^2+a^2)E-aL\right],\\
+  \Sigma\,\dot t &= a\left(L-aE\sin^2\theta\right)+\frac{r^2+a^2}\Delta\left[(r^2+a^2)E-aL\right].
+\end{aligned}
+\end{equation}
+The last two come from $\dot x^a=g^{ab}p_b$ with \cref{eq:kerr-inverse}. With four constants $E$, $L$, $\mu$ and $C$ for four degrees of freedom, the geodesic problem in Kerr is completely integrable.
+
+Some properties help to interpret the new constant.
+\begin{itemize}
+  \item Equatorial orbits have $C=0$, and for them the first equation reduces to the radial equation in~\labelcref{eq:kerr-equatorial}.
+  \item For $a=0$, $C=p_\theta^2+L^2\cos^2\theta/\sin^2\theta=L_{\mathrm{tot}}^2-L^2$, where $L_{\mathrm{tot}}$ is the total angular momentum. In Kerr no such vector is conserved, and $C$ is what is left of it.
+  \item Principal null geodesics, with $L=aE\sin^2\theta$ and $p_\theta=0$, have $K=0$, the smallest possible value.
+  \item $E$ and $L$ are linear in the momentum and come from Killing vectors. $K$ is quadratic, $K=K^{ab}p_ap_b$, and does not come from an isometry. The symmetric tensor $K_{ab}$ satisfies $\nabla_{(a}K_{bc)}=0$, a generalisation of the Killing equation, and it is called a \emph{Killing tensor}. In that sense the Kerr spacetime has a symmetry that is not visible in the metric.
+\end{itemize}
+
+Practical applications rest on \cref{eq:kerr-geodesics-general}: the shape of the shadow of a rotating hole, for example, is computed from the unstable light orbits of constant $r$ outside the equatorial plane, which are labelled by $L/E$ and $C/E^2$.
+
+% =============================================================================
+\begin{summary}
+  \item A stationary, axisymmetric spacetime with the symmetry $(t,\phi)\to(-t,-\phi)$ is described by five functions of two variables: the lapse $\e^\nu$, the circumferential radius $\e^\psi$, the dragging velocity $\omega$, and two functions that depend on the choice of the meridional coordinates.
+  \item Under the hypotheses of the theorems of Israel, Hawking, Carter, Robinson and Mazur, a stationary black hole in electrovacuum belongs to the Kerr--Newman family and is determined by $M$, $J$ and $Q$. In astrophysics $Q\simeq0$.
+  \item The Kerr metric has two parameters, $M$ and $a=J/M\le M$. It is stationary and not static. Its mass enters only through $\Delta=r^2-2Mr+a^2$ in the squared form~\labelcref{eq:kerr-squares}.
+  \item The Kerr metric is of type D. Its two families of principal null geodesics replace the radial rays of Schwarzschild, and the coordinates attached to them are regular on the horizons.
+  \item In Kerr--Schild form $g_{ab}=\eta_{ab}+H\ell_a\ell_b$ exactly, with $\ell$ null.
+  \item The event horizon is at $r_+$ and the Cauchy horizon at $r_-$, with $r_\pm=M\pm\sqrt{M^2-a^2}$. The horizon rotates rigidly with $\OmH=a/(2Mr_+)$.
+  \item The singularity is a ring of radius $a$ in Kerr--Schild coordinates. The exact solution continues through the ring to $r<0$, where there are closed timelike curves; the region inside $r_-$ is not expected to exist in this form in real black holes.
+  \item Equatorial geodesics are determined by $E$ and $L$ through \cref{eq:kerr-equatorial}. The binding energy at the ISCO goes from $5.7\,\%$ for $a=0$ to $42\,\%$ for a prograde orbit with $a=M$.
+  \item Carter's constant completes the set of four constants of motion and makes the geodesic equations integrable.
+\end{summary}
+
+% =============================================================================
+\section*{Exercises}\addcontentsline{toc}{section}{Exercises}\markright{\MakeUppercase{Exercises}}
+
+\begin{exercise}[Spheroidal coordinates]\label{exr:kerr-flat}
+(a) Show that \cref{eq:kerr-spheroidal} transforms $\dd x^2+\dd y^2+\dd z^2$ into the spatial part of \cref{eq:kerr-flat}.
+(b) Show that the surfaces of constant $r$ are ellipsoids and those of constant $\theta$ hyperboloids, and that in a meridional plane both families have their foci at $\sqrt{x^2+y^2}=a$, $z=0$.
+(c) Which set of points is $r=0$? What is the distance from the centre of the disc to its edge?
+\end{exercise}
+
+\begin{exercise}[Determinant and inverse]\label{exr:kerr-inverse}
+(a) Use \cref{eq:kerr-squares} to show that $g_{tt}g_{\phi\phi}-g_{t\phi}^2=-\Delta\sin^2\theta$ and $\det g=-\Sigma^2\sin^2\theta$.
+(b) Find the frame dual to the one-forms of \cref{eq:kerr-squares} and derive \cref{eq:kerr-inverse}.
+(c) Show that $g^{tt}=-\mathcal A/(\Sigma\Delta)$. Conclude that $t$ is a good time function in region I, that is, its gradient is timelike everywhere outside the horizon, including where $g_{tt}>0$.
+\end{exercise}
+
+\begin{exercise}[Spin and charge of real objects]\label{exr:kerr-numbers}
+(a) Compute $a/M=cJ/(GM^2)$ for the Sun ($J=1.9\times10^{41}\,\mathrm{kg\,m^2\,s^{-1}}$), the Earth ($J=5.9\times10^{33}\,\mathrm{kg\,m^2\,s^{-1}}$) and a vinyl record of mass $130\,$g and radius $15\,$cm at $33\frac13$ revolutions per minute.
+(b) The merger GW150914 left a black hole with $M\simeq62\,\Msun$ and $a/M\simeq0.67$. Compute $J$ in SI units and compare it with the angular momentum of the Sun. (Its horizon is studied in \cref{exr:energy-remnant}.)
+(c) What charge must a hole of $10\,\Msun$ have for the electrostatic repulsion of a distant proton to balance its gravitational attraction? Give $Q/M$ in geometrised units and $Q$ in coulombs. (A charge $Q=M$ corresponds to $1.71\times10^{20}\,$C per solar mass.)
+\end{exercise}
+
+\begin{exercise}[Straight light rays]\label{exr:kerr-rays}
+(a) Show that along an ingoing principal null ray the Kerr--Schild coordinates $T,x,y,z$ are linear functions of $r$, and that its velocity in the flat metric $\eta$ is $1$.
+(b) Show that the rays with a given $\theta$ generate the hyperboloid $\frac{x^2+y^2}{a^2\sin^2\theta}-\frac{z^2}{a^2\cos^2\theta}=1$.
+(c) Show that the rays with $\theta=\pi/2$ are tangent to the ring.
+\end{exercise}
+
+\begin{exercise}[Horizon geometry]\label{exr:kerr-horizon}
+Consider the section $v=\text{const}$ of the horizon, with metric given by \cref{eq:kerr-horizon-metric}.
+(a) Show that its area is $4\pi(r_+^2+a^2)=8\pi Mr_+$.
+(b) Compute the lengths of the equator and of a meridian for $a=M$ (the second numerically), and compare them with those of a sphere of the same area.
+(c) The Gaussian curvature is $\mathcal K=(r_+^2+a^2)(r_+^2-3a^2\cos^2\theta)/\Sigma_+^3$. Verify it with the formula $\mathcal K=-\frac1{2\sqrt{\mathcal E\mathcal G}}\,\partial_\theta\!\left(\frac{\partial_\theta\mathcal G}{\sqrt{\mathcal E\mathcal G}}\right)$ for a metric $\mathcal E(\theta)\dd\theta^2+\mathcal G(\theta)\dd\varphi^2$, and show that it is negative at the poles for $a>\frac{\sqrt3}2M$.
+\end{exercise}
+
+\begin{exercise}[Near the ring]\label{exr:kerr-ring}
+(a) Evaluate the Kretschmann scalar~\labelcref{eq:kerr-kretschmann} on the disc $r=0$, $\theta\ne\pi/2$. Is it finite? What is its sign, and what happens as $\theta\to\pi/2$?
+(b) Show that in the equatorial plane the circles of constant $t$ and $r$ are timelike when $r_{\mathrm c}<r<0$, where $r_{\mathrm c}$ is the real root of $r^3+a^2r+2Ma^2=0$. Find $r_{\mathrm c}$ for $a=M$.
+(c) Can the same thing happen for $r>0$?
+\end{exercise}
+
+\begin{exercise}[The ISCO]\label{exr:kerr-isco}
+Let $u=1/r$ and $x=L-aE$.
+(a) Show that \cref{eq:kerr-radial-powers} for a massive particle is $\dot r^2=E^2-1+2Mu-\alpha u^2+2Mx^2u^3$, with $\alpha=x^2+2aEx+a^2$.
+(b) Impose that $\dot r^2$ and its first two derivatives with respect to $u$ vanish, and deduce $x^2=r^2/3$, $\alpha=2Mr$ and \cref{eq:kerr-isco-energy}.
+(c) For $a=M$ show that $r=M$ (prograde) and $r=9M$ (retrograde) are solutions, and give $E$ and $L$ exactly in both cases.
+(d) A hole accretes $0.1\,\Msun$ per year through a thin disc. What luminosity do you expect for $a=0$ and for $a=0.998M$?
+\end{exercise}
+
+\begin{exercise}[Carter's constant at work]\label{exr:kerr-carter}
+(a) Show that for $a=0$ Carter's constant is $C=L_{\mathrm{tot}}^2-L^2$.
+(b) Compute $C$ for the principal null geodesics, and verify that $K=0$.
+(c) Show that a massive particle with $E<\mu$ that is not confined to the equatorial plane has $C>0$, and that if its orbit is bounded between two values of $r>r_+$ it crosses that plane repeatedly.
+(d) Which values of $L$ allow a particle to reach the axis? What is $C$ in terms of $p_\theta$ there?
+\end{exercise}
+
+\begin{exercise}[Coding: vacuum and a falling stone]\label{exr:kerr-code}
+(a) Write a program with SymPy that computes $R_{ab}$ for a given metric, and check that it vanishes for \cref{eq:kerr-metric}. To make it fast, use $x=\cos\theta$ as a coordinate, so that all the components are rational functions, and evaluate the result at a point with rational coordinates.
+(b) Integrate numerically \cref{eq:kerr-equatorial} for a particle released at $r=10M$ with $\dot r=0$ and $L=0$, for $a=0$, $0.5M$ and $0.9M$. Compute the proper time until it reaches $r_+$ and the value of $\tilde\varphi$ there, with $\tilde\varphi=0$ at the start.
+\end{exercise}

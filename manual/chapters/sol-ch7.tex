@@ -1,0 +1,104 @@
+\section*{Chapter 7}
+
+\begin{solution}{exr:thermo-spin}
+(a) Each hole has mass $M$ and $\Mirr^2=M^2/2$. The final hole has $J_f=0$ and $M_f=M_{\mathrm{irr},f}\ge\sqrt{M^2/2+M^2/2}=M$. Up to $M$ of the initial $2M$ can be radiated, $50\%$.
+
+(b) An extremal Reissner--Nordstr\"om hole has $r_+=M$, so $\Mirr=M/2$. The final hole has neither charge nor spin, $M_f\ge\sqrt{M^2/4+M^2/4}=M/\sqrt2$, and the fraction is $1-1/(2\sqrt2)=64.6\%$. Here rotational or electrostatic energy is released together with the $29.3\%$ of the case without spin and charge.
+
+(c) $M_{\mathrm{irr},f}^2\ge(36^2+29^2)\,\Msun^2=2137\,\Msun^2$ and $\Mirr^2=\frac12(1+\sqrt{1-0.67^2})\,M_f^2=0.871\,M_f^2$. Therefore $M_f\ge49.5\,\Msun$, and at most $15.5\,\Msun c^2$ could be radiated. The spin of the final hole lowers the bound, because rotational energy adds to the mass without adding to the area.
+\end{solution}
+
+\begin{solution}{exr:thermo-focus}
+(a) The outgoing rays have affine parameter $\lambda=r$ and the area of a bundle grows as $r^2$, so $\vartheta=2/r$. Then $\dd\vartheta/\dd r=-2/r^2=-\frac12(2/r)^2$.
+
+(b) To first order $\vartheta^2$ and $\sigma^2$ are negligible, and $\dd\vartheta/\dd\lambda=-8\pi\epsilon$. With $\vartheta(\lambda_1)=0$, $\vartheta(\lambda)=8\pi\int_\lambda^{\lambda_1}\epsilon(\lambda')\,\dd\lambda'\ge0$. The relative growth of the area is
+\[
+  \frac{\delta A}A = \int_0^{\lambda_1}\vartheta\,\dd\lambda = 8\pi\int_0^{\lambda_1}\!\dd\lambda\int_\lambda^{\lambda_1}\!\dd\lambda'\,\epsilon(\lambda') = 8\pi\int_0^{\lambda_1}\!\lambda'\,\epsilon(\lambda')\,\dd\lambda' ,
+\]
+exchanging the order of integration. The event horizon is defined by its future: it is the surface that becomes stationary at the end. If we imposed $\vartheta=0$ \emph{before} the matter arrives we would follow light rays that are focused by it and fall into the hole. The horizon expands in advance, as in \cref{fig:thermo-horizon}, and the matter stops the expansion.
+\end{solution}
+
+\begin{solution}{exr:thermo-rn}
+(a) With $A=4\pi r_+^2$ and $M=(r_+^2+Q^2)/2r_+$,
+\[
+  \pd M{r_+} = \frac12-\frac{Q^2}{2r_+^2} = \frac{r_+^2-r_+r_-}{2r_+^2} = \frac{r_+-r_-}{2r_+} = \kappa\,r_+ ,\qquad
+  \pd MQ = \frac Q{r_+} ,
+\]
+where $Q^2=r_+r_-$. Since $\dd A=8\pi r_+\,\dd r_+$, the first term is $\kappa\,r_+\,\dd r_+=\kappa\,\dd A/8\pi$.
+
+(b) $M(\ell^2A,\ell Q)=\ell\,M(A,Q)$, so Euler's theorem gives $M=2A\cdot\kappa/8\pi+Q\,\Phi_{\mathrm H}$. Check: $\kappa A/4\pi=\frac12(r_+-r_-)$ and $\Phi_{\mathrm H}Q=r_-$, with sum $\frac12(r_++r_-)=M$.
+
+(c) Put $s=\sqrt{1-Q^2/M^2}=1-\delta$. Then $4M\kappa=4s/(1+s)^2=1-\delta^2/(2-\delta)^2$. With $\delta\simeq Q^2/2M^2$, $\kappa\simeq\frac1{4M}\bigl(1-Q^4/16M^4\bigr)$. The correction is of fourth order in the charge. For Kerr $4M\kappa=2s/(1+s)\simeq1-\delta/2$, and the correction is already of second order in $a$.
+\end{solution}
+
+\begin{solution}{exr:thermo-unruh}
+(a) By \cref{eq:thermo-hawking}, $T_{\mathrm{loc}}=\hbar\kappa/(2\pi\kB\sqrt f)$. The acceleration of a static observer is $a_{\mathrm{loc}}=f'/2\sqrt f$, which tends to $\kappa/\sqrt f$ at the horizon. The factor $\sqrt f$ cancels and $T_{\mathrm{loc}}=\hbar\,a_{\mathrm{loc}}/2\pi\kB$. In SI units there is an additional factor $1/c$.
+
+(b) $T=\hbar a/2\pi c\kB=4.0\times10^{-20}$~K. The effect is not noticeable for ordinary accelerations.
+\end{solution}
+
+\begin{solution}{exr:thermo-small}
+(a) $M=\hbar c^3/8\pi G\kB T=4.5\times10^{22}$~kg, with radius $2GM/c^2=6.7\times10^{-5}$~m, less than a tenth of a millimetre.
+
+(b) From \cref{eq:thermo-lifetime}, $M=(\hbar c^4\cdot1\,\mathrm s/5120\pi G^2)^{1/3}=2.3\times10^5$~kg. All of it becomes energy, $Mc^2=2.1\times10^{22}$~J, about five million megatons of TNT.
+
+(c) \Cref{eq:thermo-power} gives $3.6\times10^8$~W, and $\kB\TH=10.6$~MeV. At this temperature electrons and positrons are also emitted, so the true power is larger.
+\end{solution}
+
+\begin{solution}{exr:thermo-box}
+(a) The hole loses the entropy $\dd M/T$ with $\dd M=\dd E$, and the radiation carries $\frac43\,\dd E/T$. The change of the generalised entropy is $+\frac13\,\dd E/T>0$. The evaporation is irreversible.
+
+(b) The total entropy is $S=4\pi M^2+\frac43bVT^3$, with $M+bVT^4=E$ constant. Take $E_r$ as the variable. For the radiation $\dd S_r/\dd E_r=1/T$ and for the hole $\dd S_h/\dd M=8\pi M=1/\TH$. Hence $\dd S/\dd E_r=1/T-1/\TH$, which vanishes when $T=\TH$. The second derivative is
+\[
+  \frac{\dd^2S}{\dd E_r^2} = -\frac1{T^2}\dv T{E_r}-\frac1{\TH^2}\dv{\TH}M ,
+\]
+where we used $\dd M=-\dd E_r$. With $\dd T/\dd E_r=T/4E_r$ and $\dd\TH/\dd M=-\TH/M$, at equilibrium it is $\frac1T\bigl(\frac1M-\frac1{4E_r}\bigr)$. It is negative, and the entropy has a maximum, only if $E_r<M/4$. The radiation must have the smaller heat capacity, so that when the hole gets hotter by losing energy, the radiation gets hotter faster.
+\end{solution}
+
+\begin{solution}{exr:thermo-kerr-heat}
+(a) At constant $J$ the first law is $\dd M=T\,\dd S$ and $S\propto x$, so $T\propto(\partial M/\partial x)_J$.
+
+(b) The heat capacity is $C_J=T\,(\partial S/\partial T)_J\propto M'/M''$, where a prime is $\partial/\partial x$. It changes sign through infinity where $M''=0$. From $M^2=x(1+y)$, $2MM'=1-J^2/4x^2=1-y$. A second derivative gives $2M'^2+2MM''=2y/x$, so $M''=0$ requires $M'^2=y/x$. Then $(1-y)^2=4M^2y/x=4y(1+y)$, or $3y^2+6y-1=0$.
+
+(c) The positive root is $y=2/\sqrt3-1=0.1547$. Since $a^2/M^2=J^2/M^4=4y/(1+y)^2$, we find $a^2/M^2=2\sqrt3-3$ and $a/M=0.681$. For $y$ above the root $M''>0$, so the heat capacity is positive for fast rotation, $a>0.681\,M$. For slow rotation it is negative, as for Schwarzschild.
+\end{solution}
+
+\begin{solution}{exr:thermo-planck}
+(a) With $x=-\hat u$, $\tilde\varphi(\sigma)=\int_0^\infty x^{\ii\omega/\kappa}\,\e^{-\ii\sigma x}\dd x=\Gamma\bigl(1+\tfrac{\ii\omega}\kappa\bigr)\,(\ii\sigma)^{-1-\ii\omega/\kappa}$, where $p=\ii\sigma$ is understood as the limit of $\ii\sigma+\varepsilon$ with $\varepsilon\to0^+$. For $\sigma>0$ write $\ii\sigma=\sigma\,\e^{\ii\pi/2}$; then $\abs{(\ii\sigma)^{-\ii\omega/\kappa}}=\e^{\pi\omega/2\kappa}$. For the frequency $-\sigma$ we have $-\ii\sigma=\sigma\,\e^{-\ii\pi/2}$ and the modulus is $\e^{-\pi\omega/2\kappa}$. The other factors have equal moduli, and the ratio is $\e^{-\pi\omega/\kappa}$.
+
+(b) The ratio does not depend on $\sigma$, so $\abs\beta^2=\e^{-2\pi\omega/\kappa}\abs\alpha^2$. With $\abs\alpha^2-\abs\beta^2=1$,
+\[
+  \abs\beta^2 = \frac1{\e^{2\pi\omega/\kappa}-1} .
+\]
+This is the Planck distribution $1/(\e^{\hbar\omega/\kB T}-1)$ with $\kB T=\hbar\kappa/2\pi$. The calculation neglects the scattering by the curvature outside, which adds the greybody factor.
+\end{solution}
+
+\begin{solution}{exr:thermo-code}
+\begin{verbatim}
+import sympy as sp
+v, r, th, ph = X = sp.symbols('v r theta phi')
+a = sp.Rational(3, 5)
+rp = sp.Rational(9, 5)
+Om = a / (rp**2 + a**2)                              # 1/6
+Sig, D = r**2 + a**2*sp.cos(th)**2, r**2 - 2*r + a**2
+s2 = sp.sin(th)**2
+# one-forms as column vectors in the basis (dv, dr, dtheta, dphi)
+Xf, dr = sp.Matrix([1, 0, 0, -a*s2]), sp.Matrix([0, 1, 0, 0])
+dth, Y = sp.Matrix([0, 0, 1, 0]), sp.Matrix([-a, 0, 0, r**2 + a**2])
+g = (-D/Sig*Xf*Xf.T + Xf*dr.T + dr*Xf.T
+     + Sig*dth*dth.T + s2/Sig*Y*Y.T)
+chi = g * sp.Matrix([1, 0, 0, Om])                   # chi_a
+F = sp.Matrix(4, 4, lambda i, j:
+              (sp.diff(chi[j], X[i]) - sp.diff(chi[i], X[j])) / 2)
+
+def kappa2(r0, th0):
+    at = {r: r0, th: th0}
+    ginv, Fn = g.subs(at).evalf().inv(), F.subs(at).evalf()
+    up = ginv * Fn * ginv.T                          # indices raised
+    return -sum(up[i, j]*Fn[i, j] for i in range(4) for j in range(4))/2
+
+for th0 in (0.3, 0.8, 1.5):
+    print(kappa2(rp, th0), kappa2(2.5, th0))
+\end{verbatim}
+At $r=r_+=1.8$ the result is $0.0493827=4/81$ for the three angles, so $\kappa=\frac29$, in agreement with \cref{eq:thermo-kappa-kerr}. At $r=2.5$ the values are $0.0081$, $0.0058$ and $0.0037$: outside the horizon the expression depends on $\theta$ and has no special meaning.
+\end{solution}

@@ -1,0 +1,145 @@
+\section*{Chapter 5}
+
+\begin{solution}{exr:kerr-flat}
+(a) Let $\rho=\sqrt{x^2+y^2}=\sqrt{r^2+a^2}\,\sin\theta$. Then $\dd x^2+\dd y^2+\dd z^2=\dd\rho^2+\rho^2\dd\phi^2+\dd z^2$, with
+\[
+  \dd\rho = \frac{r\sin\theta}{\sqrt{r^2+a^2}}\,\dd r+\sqrt{r^2+a^2}\,\cos\theta\,\dd\theta,\qquad
+  \dd z = \cos\theta\,\dd r-r\sin\theta\,\dd\theta .
+\]
+The cross terms, $\pm2r\sin\theta\cos\theta\,\dd r\,\dd\theta$, cancel. The coefficient of $\dd r^2$ is $\frac{r^2\sin^2\theta}{r^2+a^2}+\cos^2\theta=\frac{r^2+a^2\cos^2\theta}{r^2+a^2}=\frac\Sigma{r^2+a^2}$, and that of $\dd\theta^2$ is $(r^2+a^2)\cos^2\theta+r^2\sin^2\theta=\Sigma$.
+
+(b) Eliminating $\theta$, $\frac{\rho^2}{r^2+a^2}+\frac{z^2}{r^2}=1$: an ellipse of semi-axes $\sqrt{r^2+a^2}$ and $\abs r$, whose focal distance is $\sqrt{(r^2+a^2)-r^2}=a$. Eliminating $r$, $\frac{\rho^2}{a^2\sin^2\theta}-\frac{z^2}{a^2\cos^2\theta}=1$: a hyperbola with focal distance $\sqrt{a^2\sin^2\theta+a^2\cos^2\theta}=a$. The foci, on the axis $z=0$, are the same for all the curves. Revolution around the $z$ axis gives the surfaces, and the foci become a circle of radius $a$.
+
+(c) $r=0$ gives $z=0$ and $\rho=a\sin\theta\le a$: a disc of radius $a$. With \cref{eq:kerr-flat} the distance from the centre ($\theta=0$) to the edge ($\theta=\pi/2$) is $\int_0^{\pi/2}\sqrt\Sigma\,\dd\theta=\int_0^{\pi/2}a\cos\theta\,\dd\theta=a$, as it must be in flat space.
+\end{solution}
+
+\begin{solution}{exr:kerr-inverse}
+(a) The first two one-forms are $\dd t-a\sin^2\theta\,\dd\phi$ and $-a\,\dd t+(r^2+a^2)\dd\phi$. The determinant of their coefficients is $(r^2+a^2)-a^2\sin^2\theta=\Sigma$. The determinant of the $(t,\phi)$ block is that of the diagonal form times the square of this one,
+\[
+  g_{tt}g_{\phi\phi}-g_{t\phi}^2 = -\frac\Delta\Sigma\cdot\frac{\sin^2\theta}\Sigma\cdot\Sigma^2 = -\Delta\sin^2\theta ,
+\]
+and multiplying by $g_{rr}g_{\theta\theta}=\Sigma^2/\Delta$, $\det g=-\Sigma^2\sin^2\theta$.
+
+(b) The orthonormal frame dual to the one-forms is
+\[
+  e_0=\frac{(r^2+a^2)\partial_t+a\,\partial_\phi}{\sqrt{\Sigma\Delta}},\quad
+  e_1=\sqrt{\frac\Delta\Sigma}\,\partial_r,\quad
+  e_2=\frac{\partial_\theta}{\sqrt\Sigma},\quad
+  e_3=\frac1{\sqrt\Sigma}\left(a\sin\theta\,\partial_t+\frac{\partial_\phi}{\sin\theta}\right).
+\]
+For example, $a\sin\theta\,\partial_t+\partial_\phi/\sin\theta$ is annihilated by the first one-form, $a\sin\theta-a\sin\theta=0$, and gives $\frac{\sin\theta}{\sqrt\Sigma}\left(\frac{r^2+a^2}{\sin\theta}-a^2\sin\theta\right)=\sqrt\Sigma$ with the third. Then $g^{ab}p_ap_b=-p(e_0)^2+p(e_1)^2+p(e_2)^2+p(e_3)^2$, which is \cref{eq:kerr-inverse}.
+
+(c) The coefficient of $p_t^2$ in \cref{eq:kerr-inverse} is $\Sigma g^{tt}=a^2\sin^2\theta-(r^2+a^2)^2/\Delta=-\mathcal A/\Delta$. For $r>r_+$, $\Delta>0$ and $\Delta<r^2+a^2$, so $\mathcal A>(r^2+a^2)^2-a^2(r^2+a^2)=r^2(r^2+a^2)>0$. The gradient of $t$ has norm $g^{tt}<0$: it is timelike in the whole of region I. The Killing vector $\partial_t$ and the gradient of $t$ are different vectors, and the first one can be spacelike where the second is timelike.
+\end{solution}
+
+\begin{solution}{exr:kerr-numbers}
+(a) \emph{Sun}: $GM^2/c=8.8\times10^{41}\,\mathrm{kg\,m^2\,s^{-1}}$ and $a/M=0.22$. \emph{Earth}: $GM^2/c=7.9\times10^{30}$ and $a/M=740$. \emph{Record}: $J=\frac12mR^2\omega=\frac12(0.13)(0.15)^2(3.49)=5.1\times10^{-3}\,\mathrm{kg\,m^2\,s^{-1}}$ and $Gm^2/c=3.8\times10^{-21}$, so $a/m=1.4\times10^{18}$. Ordinary objects are far above the limit of a black hole, which matters only for compact ones: for a body of radius $R$ rotating at speed $V$ at its surface, $a/M\sim(V/c)\,(Rc^2/GM)$.
+
+(b) For $62\,\Msun$, $GM^2/c=62^2\times8.8\times10^{41}=3.4\times10^{45}\,\mathrm{kg\,m^2\,s^{-1}}$ and $J=0.67\,GM^2/c=2.3\times10^{45}\,\mathrm{kg\,m^2\,s^{-1}}$, about $1.2\times10^4$ times the angular momentum of the Sun.
+
+(c) By \cref{eq:rn-ratio} the forces balance when $Q/M=\mu/e=1/(1.11\times10^{18})=9.0\times10^{-19}$. For $10\,\Msun$, $Q=9.0\times10^{-19}\times1.71\times10^{21}\,\mathrm C\simeq1.5\times10^3\,$C, a tiny charge for an object of that mass. A larger positive charge repels protons and attracts electrons, and the hole tends to discharge.
+\end{solution}
+
+\begin{solution}{exr:kerr-rays}
+(a) Along the ray $v$, $\theta$ and $\tilde\varphi$ are constant and $r$ decreases. $T=v-r$, $z=r\cos\theta$ and $x+\ii y=(r+\ii a)\,\e^{\ii\tilde\varphi}\sin\theta$ are linear in $r$. The derivatives are $\dd T/\dd r=-1$ and $\dd(x+\ii y,z)/\dd r=(\e^{\ii\tilde\varphi}\sin\theta,\cos\theta)$, a unit vector. So the speed is $1$, and the ray is a straight null line of the flat metric as well as a null geodesic of $g$.
+
+(b) From $x^2+y^2=(r^2+a^2)\sin^2\theta$ and $r=z/\cos\theta$, $x^2+y^2=a^2\sin^2\theta+z^2\tan^2\theta$; dividing by $a^2\sin^2\theta$ gives the hyperboloid. Changing $\tilde\varphi$ rotates the line about the $z$ axis and covers the surface.
+
+(c) For $\theta=\pi/2$, $z=0$ and $x+\ii y=(r+\ii a)\,\e^{\ii\tilde\varphi}$. The line has the direction $\e^{\ii\tilde\varphi}$, and its point nearest to the origin is that with $r=0$, $\ii a\,\e^{\ii\tilde\varphi}$, at distance $a$ and perpendicular to the direction of the line. It is therefore tangent to the circle of radius $a$.
+\end{solution}
+
+\begin{solution}{exr:kerr-horizon}
+(a) The area element is $\sqrt{\Sigma_+}\cdot\frac{(r_+^2+a^2)\sin\theta}{\sqrt{\Sigma_+}}\,\dd\theta\,\dd\tilde\varphi=(r_+^2+a^2)\sin\theta\,\dd\theta\,\dd\tilde\varphi$, whose integral is $4\pi(r_+^2+a^2)$. Since $\Delta(r_+)=0$, $r_+^2+a^2=2Mr_+$.
+
+(b) For $a=M$, $r_+=M$. The equator has length $2\pi(r_+^2+a^2)/r_+=4\pi M=12.57M$, and a closed meridian (from pole to pole and back) $2\int_0^\pi\sqrt{\Sigma_+}\,\dd\theta=2M\int_0^\pi\sqrt{1+\cos^2\theta}\,\dd\theta=7.64M$. The area is $8\pi M^2$, and a great circle of a sphere with this area has length $2\pi\sqrt2\,M=8.89M$. The horizon is flattened at the poles, as a rotating body is.
+
+(c) Here $\mathcal E=\Sigma_+$, $\mathcal G=(r_+^2+a^2)^2\sin^2\theta/\Sigma_+$, and $\sqrt{\mathcal E\mathcal G}=(r_+^2+a^2)\sin\theta$. With $R^2=r_+^2+a^2$,
+\[
+  \partial_\theta\mathcal G = \frac{2R^4\sin\theta\cos\theta\,(\Sigma_++a^2\sin^2\theta)}{\Sigma_+^2} = \frac{2R^6\sin\theta\cos\theta}{\Sigma_+^2},
+\]
+because $\Sigma_++a^2\sin^2\theta=R^2$. Dividing by $R^2\sin\theta$ and differentiating,
+\[
+  \mathcal K = -\frac1{2R^2\sin\theta}\,\partial_\theta\!\left(\frac{2R^4\cos\theta}{\Sigma_+^2}\right)
+  = \frac{R^2}{\Sigma_+^3}\left(\Sigma_+-4a^2\cos^2\theta\right) = \frac{R^2\left(r_+^2-3a^2\cos^2\theta\right)}{\Sigma_+^3} .
+\]
+At the poles the sign is that of $r_+^2-3a^2$. The limiting case $r_+=\sqrt3\,a$ gives $M=(r_+^2+a^2)/(2r_+)=2a/\sqrt3$, that is, $a=\frac{\sqrt3}2M\simeq0.866M$. For larger spins $r_+/a$ is smaller and the curvature of the poles is negative. A convex surface of Euclidean space has non-negative Gaussian curvature, so the horizon of a rapidly rotating hole cannot be represented by one.
+\end{solution}
+
+\begin{solution}{exr:kerr-ring}
+(a) With $r=0$, $\Sigma=a^2\cos^2\theta$ and
+\[
+  R_{abcd}R^{abcd} = \frac{48M^2(-a^2\cos^2\theta)(a^4\cos^4\theta)}{a^{12}\cos^{12}\theta} = -\frac{48M^2}{a^6\cos^6\theta} .
+\]
+It is finite and negative in the interior of the disc, with value $-48M^2/a^6$ at the centre, and it diverges at the edge, $\theta\to\pi/2$. The Kretschmann scalar can be negative because the metric is not positive definite.
+
+(b) In the equatorial plane $g_{\phi\phi}=r^2+a^2+2Ma^2/r=(r^3+a^2r+2Ma^2)/r$. The numerator $N(r)$ is an increasing function, positive at $r=0$ and negative for large negative $r$; it has one real root $r_{\mathrm c}<0$. For $r_{\mathrm c}<r<0$ the numerator is positive and the denominator negative, and the circle is a closed timelike curve. For $a=M$, $N=r^3+M^2r+2M^3=(r+M)(r^2-Mr+2M^2)$ and $r_{\mathrm c}=-M$.
+
+(c) No. For $r>0$ all the terms in $g_{\phi\phi}$ are positive. These circles are timelike only on the side $r<0$, although there are other closed timelike curves that pass through both sides.
+\end{solution}
+
+\begin{solution}{exr:kerr-isco}
+(a) With $L=x+aE$, $L^2-a^2(E^2-1)=x^2+2aEx+a^2=\alpha$, and the last term of \cref{eq:kerr-radial-powers} is $2Mx^2u^3$.
+
+(b) The derivatives are $2M-2\alpha u+6Mx^2u^2=0$ and $-2\alpha+12Mx^2u=0$. The second gives $\alpha=6Mx^2u$, and then the first gives $2M=6Mx^2u^2$, that is, $x^2=1/(3u^2)=r^2/3$ and $\alpha=2M/u=2Mr$. Finally, $\dot r^2=0$ gives
+\[
+  E^2 = 1-2Mu+\alpha u^2-2Mx^2u^3 = 1-2Mu+2Mu-\tfrac23Mu = 1-\frac{2M}{3r} .
+\]
+
+(c) In \cref{eq:kerr-isco-condition} with $a=M$: prograde, $r=M$, $1-6+8-3=0$; retrograde, $r=9M$, $81-54-24-3=0$. The energies are $E=1/\sqrt3$ and $E=\sqrt{25/27}=5/(3\sqrt3)=0.962$. The sign of $x=\pm r/\sqrt3$ follows from $\alpha=x^2+2aEx+a^2=2Mr$. For $r=M$, $\frac13+\frac23+1=2$ requires $x=+M/\sqrt3$, and $L=x+ME=2M/\sqrt3$. For $r=9M$ and $x=-9M/\sqrt3$, $\alpha/M^2=27-10+1=18=2r/M$, as required, and $L=-\frac{27M}{3\sqrt3}+\frac{5M}{3\sqrt3}=-\frac{22M}{3\sqrt3}=-4.23M$.
+
+(d) $L=(1-E_{\mathrm{ISCO}})\dot Mc^2$ with $\dot M=0.1\,\Msun/\mathrm{yr}=6.3\times10^{21}\,\mathrm{kg/s}$ and $\dot Mc^2=5.7\times10^{38}\,$W. For $a=0$ the luminosity is $3.2\times10^{37}\,$W, and for $a=0.998M$ it is $1.8\times10^{38}\,$W, almost six times larger with the same fuel.
+\end{solution}
+
+\begin{solution}{exr:kerr-carter}
+(a) For $a=0$, $C=p_\theta^2+L^2\cot^2\theta$. The square of the total angular momentum of a particle in a spherically symmetric field is $L_{\mathrm{tot}}^2=p_\theta^2+L^2/\sin^2\theta$, and $1/\sin^2\theta=1+\cot^2\theta$.
+
+(b) With $\mu=0$, $p_\theta=0$ and $L=aE\sin^2\theta$,
+\[
+  C = \cos^2\theta\left(-a^2E^2+a^2E^2\sin^2\theta\right) = -a^2E^2\cos^4\theta .
+\]
+Also $L-aE=-aE\cos^2\theta$, so $K=C+(L-aE)^2=0$. From the definition, $K$ is a sum of squares when $\mu=0$, and each of them vanishes here.
+
+(c) For $E<\mu$ the bracket in \cref{eq:kerr-carter} is not negative, so $C\ge0$. If $C=0$, both terms must vanish: $p_\theta=0$ and $\cos\theta=0$ at all times, an equatorial orbit. Otherwise $C>0$. At $\theta=\pi/2$, $\Sigma^2\dot\theta^2=C>0$: the particle cannot turn around on the plane. In terms of $w=\cos\theta$ and a parameter $\eta$ with $\dd\eta=\dd\lambda/\Sigma$, $(\dd w/\dd\eta)^2=C(1-w^2)-w^2\left[a^2(\mu^2-E^2)(1-w^2)+L^2\right]$. This is a quadratic polynomial in $w^2$ with positive value at $w=0$ and value $-L^2$ at $w^2=1$. If $L\ne0$, it has exactly one zero $w_0^2$ between $0$ and $1$, and $w$ oscillates between $\pm w_0$. If $L=0$, it factorises as $(1-w^2)\left[C-a^2(\mu^2-E^2)w^2\right]$, and $w$ oscillates again (between $\pm1$ when the bracket does not vanish before, in which case the particle passes over the poles). The only exception is $C=a^2(\mu^2-E^2)$, where the zero is double and $w\to\pm1$ without coming back. But then \cref{eq:kerr-geodesics-general} gives $\Sigma^2\dot r^2=(r^2+a^2)^2\left[E^2-\mu^2F(r)\right]$ with the $F$ of \cref{eq:kerr-axis}, which increases for $r>r_+$: there is only one turning point outside the horizon, and the orbit is not bounded between two radii. In all the other cases, if $r$ stays bounded, $\eta$ grows without limit and there are infinitely many oscillations.
+
+(d) The term $L^2/\sin^2\theta$ must remain finite, so only particles with $L=0$ reach the axis. There $C=p_\theta^2+a^2(\mu^2-E^2)$.
+\end{solution}
+
+\begin{solution}{exr:kerr-code}
+(a) A possible program is the following. With $x=\cos\theta$, $\dd\theta^2=\dd x^2/(1-x^2)$.
+{\small\begin{verbatim}
+import sympy as sp
+t, r, x, ph = X = sp.symbols('t r x phi')
+M, a = sp.Integer(1), sp.Rational(7, 10)
+S, D, s2 = r**2 + a**2*x**2, r**2 - 2*M*r + a**2, 1 - x**2
+g = sp.zeros(4)
+g[0, 0] = -(1 - 2*M*r/S);  g[0, 3] = g[3, 0] = -2*M*a*r*s2/S
+g[1, 1] = S/D;             g[2, 2] = S/s2
+g[3, 3] = (r**2 + a**2 + 2*M*r*a**2*s2/S)*s2
+gi = g.inv().applyfunc(sp.cancel)
+N = range(4)
+G = [[[sp.cancel(sum(gi[i, l]*(g[l, j].diff(X[k]) + g[l, k].diff(X[j])
+      - g[j, k].diff(X[l])) for l in N)/2) for k in N] for j in N] for i in N]
+def ricci(j, k):
+    return sum(G[i][j][k].diff(X[i]) - G[i][j][i].diff(X[k])
+               + sum(G[i][i][m]*G[m][j][k] - G[i][k][m]*G[m][j][i]
+                     for m in N) for i in N)
+point = {r: sp.Rational(13, 5), x: sp.Rational(1, 3)}
+print(all(ricci(j, k).subs(point) == 0 for j in N for k in N))   # True
+\end{verbatim}}
+\noindent The arithmetic is exact, so the zeros are true zeros at that point. Replacing $2M$ by $2.1M$ in only one of the components gives a non-zero result, which is a good test of the program.
+
+(b) At the start $\dot r=0$ and $L=0$, so $E^2=\Delta/(r^2+a^2+2Ma^2/r)$ at $r=10M$. Differentiating the equation for $\dot r^2$ gives a second-order equation, $\ddot r=\frac12\dd(\dot r^2)/\dd r$, which has no difficulty at the starting point. For the angle, \cref{eq:kerr-ingoing} gives $\dot{\tilde\varphi}=\dot\phi+a\dot r/\Delta$, a difference of two terms that diverge at the horizon; it is better to use $\dot\phi=2aME/(r\Delta)$ and stop at $r=r_+(1+10^{-6})$. The functions \nb{equations} and \nb{orbit} of the notebook \nb{04\_kerr\_black\_holes} do this integration for $r$ and $\phi$; one has to add $\tilde\varphi$ as a fourth unknown.
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+  \toprule
+  $a/M$ & $E$ & $\tau/M$ & $\tilde\varphi$ at $r_+$\\
+  \midrule
+  $0$ & $0.8944$ & $33.70$ & $0$\\
+  $0.5$ & $0.8945$ & $33.78$ & $-3.4^\circ$\\
+  $0.9$ & $0.8946$ & $34.01$ & $-8.4^\circ$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+The angle at which the stone enters is finite. It is slightly negative because $\tilde\varphi$ is measured with respect to the principal null rays, which have $L=aE>0$ and turn more than the stone. The proper time for $a=0$ agrees with the cycloid of Schwarzschild, $\tau=\sqrt{r_0^3/8M}\,(\eta+\sin\eta)$ with $\cos\eta=2r_+/r_0-1$.
+\end{solution}

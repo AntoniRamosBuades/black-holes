@@ -1,0 +1,147 @@
+\section*{Chapter 1}
+
+\begin{solution}{exr:geo-signals}
+(a) Take the origin at the event $(t,x)=(t_0,d)$. The emissions are at $(\Delta t,\Delta x)=(0,-d)$ for C and $(0,d)$ for D. The Lorentz transformation $t'=\gamma(\Delta t-v\Delta x)$, $x'=\gamma(\Delta x-v\Delta t)$ gives
+\[
+  \text{C: }(t',x')=(\gamma vd,-\gamma d) ,\qquad \text{D: }(t',x')=(-\gamma vd,\gamma d) .
+\]
+The distances are equal and D emits earlier by $2\gamma vd$.
+
+(b) From \cref{eq:geo-signals}, the coordinate time that passes until each signal arrives is $d/(1\pm v)$, and the proper time of B is this divided by $\gamma$:
+\[
+  \tau_D = \frac{d\sqrt{1-v^2}}{1+v} = d\sqrt{\frac{1-v}{1+v}} ,\qquad \tau_C = d\sqrt{\frac{1+v}{1-v}} .
+\]
+In the rest frame of B the light covers the distance $\gamma d$ at unit speed, so the arrivals are at $\gamma d\mp\gamma vd=\gamma d(1\mp v)$ (upper sign for D), which are the same numbers. These factors are those of the Doppler effect.
+
+(c) $\tau_D=0.655$~s and $\tau_C=1.528$~s. With $\gamma=1.091$, D has emitted $2\gamma vd=0.873$~s before C, which is the difference.
+\end{solution}
+
+\begin{solution}{exr:geo-twins}
+(a) The two events are timelike separated, so there is an inertial frame in which they happen at the same place, separated by a time $T$. The inertial world line is at rest there and has $\tau=T$. Any other timelike curve between them can be parametrised by $t$ and has $\tau=\int_0^T\sqrt{1-\bm v^2}\,\dd t\le T$, with equality only if $\bm v=0$ at all times.
+
+(b) On Earth $T=8/0.8=10$ years. On board, $10\sqrt{1-0.64}=6$ years.
+
+(c) $\sqrt{1-\alpha^2\cos^2}\simeq1-\frac12\alpha^2\cos^2$, and the mean of $\cos^2(\pi t/T)$ over the interval is $\frac12$. In orbit the speed is constant and the factor is $1-v^2/(2c^2)$, with $v^2/(2c^2)=3.3\times10^{-10}$. In six months ($1.58\times10^7$~s) the astronaut ages $5.2$~ms less. The gravitational effect has the opposite sign and is smaller at this height.
+\end{solution}
+
+\begin{solution}{exr:geo-affine}
+(a) By the chain rule $\dot x^a=\sigma'\,\dd x^a/\dd\sigma$ and $\ddot x^a=(\sigma')^2\,\dd^2x^a/\dd\sigma^2+\sigma''\,\dd x^a/\dd\sigma$. Substituting in \cref{eq:geodesic} and dividing by $(\sigma')^2$ gives the result. The right-hand side vanishes only if $\sigma''=0$.
+
+(b) Let $\mu=\dd\lambda/\dd\sigma=1/\sigma'$. Then $\dd\mu/\dd\sigma=-\sigma''/(\sigma')^3=\kappa\mu$, so
+\[
+  \dv\lambda\sigma = \exp\Big(\int\kappa\,\dd\sigma\Big) ,
+\]
+and one more integration gives $\lambda(\sigma)$. The two integration constants are the affine freedom $k\lambda+k_0$.
+
+(c) In flat spacetime $\Gamma=0$, and $t=x=\e^\sigma$ satisfies $\dd^2t/\dd\sigma^2=\dd t/\dd\sigma$, so $\kappa=1$. From (b), $\lambda=\e^\sigma=t$ up to an affine change, as expected. The same exponential relation between an affine and a non-affine parameter appears on black hole horizons, with $\kappa$ the surface gravity.
+\end{solution}
+
+\begin{solution}{exr:geo-sphere}
+(a) From $\Lag=\frac12(\dot\theta^2+\sin^2\theta\,\dot\phi^2)$ the Euler--Lagrange equations are
+\[
+  \ddot\theta-\sin\theta\cos\theta\,\dot\phi^2=0 ,\qquad \dv{}\lambda(\sin^2\theta\,\dot\phi)=0\;\Rightarrow\;\ddot\phi+2\cot\theta\,\dot\theta\dot\phi=0 .
+\]
+Comparing with \cref{eq:geodesic}, $\Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta$. The mixed term appears twice in the sum, so $\Gamma^\phi_{\theta\phi}=\Gamma^\phi_{\phi\theta}=\cot\theta$. The others vanish.
+
+(b) Let $\xi^\theta=\sin\phi$ and $\xi^\phi=\cot\theta\cos\phi$. The components of $\Lie_\xi g$ are
+\begin{align*}
+  \theta\theta:&\quad 2\,\partial_\theta\xi^\theta=0 ,\\
+  \theta\phi:&\quad \partial_\phi\xi^\theta+\sin^2\theta\,\partial_\theta\xi^\phi = \cos\phi-\sin^2\theta\,\frac{\cos\phi}{\sin^2\theta}=0 ,\\
+  \phi\phi:&\quad \xi^\theta\,\partial_\theta\sin^2\theta+2\sin^2\theta\,\partial_\phi\xi^\phi = 2\sin\theta\cos\theta\sin\phi-2\sin^2\theta\cot\theta\sin\phi=0 .
+\end{align*}
+The third Killing vector is $\partial_\phi$, since the metric does not depend on $\phi$. It is also the commutator of the other two, up to a sign.
+
+(c) The conserved quantities are
+\[
+  J_1=\sin\phi\,\dot\theta+\sin\theta\cos\theta\cos\phi\,\dot\phi ,\quad
+  J_2=\cos\phi\,\dot\theta-\sin\theta\cos\theta\sin\phi\,\dot\phi ,\quad
+  J_3=\sin^2\theta\,\dot\phi .
+\]
+Let $\bm n=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$ be the position on the sphere, embedded in $\R^3$. Computing $\bm n\times\dot{\bm n}$ one finds $(-J_1,J_2,J_3)$. This constant vector is orthogonal to $\bm n$ at all times, so the geodesic lies in a plane through the centre: it is a great circle.
+\end{solution}
+
+\begin{solution}{exr:geo-lie}
+(a) Write $\xi^c=g^{cd}\xi_d$. Then $g_{cb}\,\partial_a\xi^c=\partial_a\xi_b-\xi^c\partial_ag_{cb}$, and similarly for the other term, so
+\[
+  \Lie_\xi g_{ab} = \partial_a\xi_b+\partial_b\xi_a-\xi^c\big(\partial_ag_{cb}+\partial_bg_{ac}-\partial_cg_{ab}\big) = \partial_a\xi_b+\partial_b\xi_a-2\,\Gamma^c_{ab}\,\xi_c = \nabla_a\xi_b+\nabla_b\xi_a .
+\]
+
+(b) On functions, $\Lie_v\Lie_wf-\Lie_w\Lie_vf=v(w(f))-w(v(f))=[v,w](f)$. On a vector field $z$ the identity reads $[v,[w,z]]-[w,[v,z]]=[[v,w],z]$, which is the Jacobi identity. For a covector, apply both sides to the function $\omega_az^a$: they are derivations that obey the Leibniz rule and agree on functions and on vectors, so they agree on $\omega$. The same argument extends to $g_{ab}$ through $g(z,w)$. If $\Lie_\xi g=\Lie_\eta g=0$, then $\Lie_{[\xi,\eta]}g=\Lie_\xi\Lie_\eta g-\Lie_\eta\Lie_\xi g=0$.
+
+(c) With $K_x=x\partial_t+t\partial_x$ and $K_y=y\partial_t+t\partial_y$,
+\[
+  [K_x,K_y] = K_x(y)\,\partial_t+K_x(t)\,\partial_y-K_y(x)\,\partial_t-K_y(t)\,\partial_x = x\,\partial_y-y\,\partial_x ,
+\]
+a rotation in the $(x,y)$ plane. Two boosts in different directions do not commute; this is the origin of the Thomas precession.
+\end{solution}
+
+\begin{solution}{exr:geo-minkowski}
+(a) Let $A_{abc}=\partial_a\partial_b\xi_c$, symmetric in the first two indices. The derivative of the Killing equation says that $A_{abc}=-A_{acb}$: it is antisymmetric in the last two. Applying the two symmetries alternately,
+\[
+  A_{abc}=-A_{acb}=-A_{cab}=A_{cba}=A_{bca}=-A_{bac}=-A_{abc} ,
+\]
+so $A_{abc}=0$.
+
+(b) Hence $\xi_a$ is linear, $\xi_a=c_a+\omega_{ab}x^b$, and the Killing equation requires $\omega_{ab}=-\omega_{ba}$. There are four constants $c_a$ (translations) and six $\omega_{ab}$ (three rotations and three boosts), ten in all.
+
+(c) $J=K_a\dot x^a=-x\,\dot t+t\,\dot x=\gamma(-x+vt)=-\gamma x_0$. For one particle this only says that the motion is uniform. For a system of particles the sum of these quantities, with the masses, says that the centre of energy moves with constant velocity.
+\end{solution}
+
+\begin{solution}{exr:geo-rotating}
+(a) Substituting $\dd\phi=\dd\phi'+\Omega\,\dd t$,
+\[
+  \dd s^2 = -(1-\Omega^2\rho^2)\,\dd t^2+2\Omega\rho^2\,\dd t\,\dd\phi'+\dd\rho^2+\rho^2\dd\phi'^2+\dd z^2 .
+\]
+Nothing depends on $t$, so it is stationary, and $g_{t\phi'}=\Omega\rho^2$. At fixed $\phi'$ the old angle grows as $\Omega t$, so $\partial_t|_{\rm new}=\partial_t+\Omega\,\partial_\phi$: the world lines of the points of a rotating disc.
+
+(b) The covariant components are $\xi_t=-(1-\Omega^2\rho^2)$, $\xi_{\phi'}=\Omega\rho^2$, $\xi_\rho=\xi_z=0$. They depend only on $\rho$, so
+\[
+  6\,\xi_{[t}\partial_\rho\xi_{\phi']} = \xi_t\,\partial_\rho\xi_{\phi'}-\xi_{\phi'}\,\partial_\rho\xi_t
+  = -(1-\Omega^2\rho^2)\,2\Omega\rho-\Omega\rho^2\cdot2\Omega^2\rho = -2\,\Omega\rho\neq0 .
+\]
+By Frobenius' theorem no surfaces are orthogonal to $\xi$: clocks on a rotating disc cannot be synchronised consistently. (The antisymmetrised partial derivatives may be replaced by covariant ones, since $\Gamma$ is symmetric.) The spacetime is static because it has \emph{another} Killing vector, the original $\partial_t=\partial_t|_{\rm new}-\Omega\,\partial_{\phi'}$, which is hypersurface orthogonal.
+
+(c) $\xi_a\xi^a=-(1-\Omega^2\rho^2)$ vanishes at $\rho=1/\Omega$, that is, at $c/\Omega=cP/2\pi$, where a point that rotates rigidly would move at the speed of light. For the Crab pulsar the radius of this \emph{light cylinder} is $2.998\times10^5\times0.0339/2\pi=1620$~km.
+\end{solution}
+
+\begin{solution}{exr:geo-redshift}
+(a) $2GM/(c^2R)=2\times1.02\times1.477/5640=5.34\times10^{-4}$, so $z=(1-2GM/c^2R)^{-1/2}-1=2.67\times10^{-4}$ and $cz=80$~km/s.
+
+(b) The ratio is $\sqrt{1-2\times1.4\times1.477/12}=0.810$, and the line is observed at $5.18$~keV ($z=0.235$).
+
+(c) For a clock at radius $r$ that moves with velocity $v$, \cref{eq:geo-proper-time} with the metric~\labelcref{eq:geo-sch} gives $\dd\tau/\dd t\simeq1-GM/(c^2r)-v^2/(2c^2)$ to first order. Subtracting the value for the clock on the ground we obtain the fraction of the statement. The first term is $4.435\times10^{-3}\,\mathrm{m}\times(1.5696-0.3765)\times10^{-7}\,\mathrm{m}^{-1}=5.29\times10^{-10}$, or $+45.7\,\mu$s per day. For the circular orbit $v^2=GM/r_s$, and the second is $8.35\times10^{-11}$, or $-7.2\,\mu$s per day. The net gain is $38.5\,\mu$s per day. Multiplied by $c$, the error in the distances would grow by $11.5$~km every day.
+\end{solution}
+
+\begin{solution}{exr:geo-code}
+With $f=1-2M/r$ and $f'=2M/r^2$, the equations in the equatorial plane are
+\[
+  \ddot t=-\frac{f'}f\,\dot r\,\dot t ,\qquad \ddot r=-\frac{ff'}2\,\dot t^2+\frac{f'}{2f}\,\dot r^2+rf\,\dot\phi^2 ,\qquad \ddot\phi=-\frac2r\,\dot r\,\dot\phi .
+\]
+A minimal program is
+\begin{verbatim}
+import numpy as np
+from scipy.integrate import solve_ivp
+
+M, L, r0 = 1.0, 4.0, 10.0
+f = lambda r: 1 - 2*M/r
+E = np.sqrt(f(r0)*(1 + L**2/r0**2))
+
+def rhs(tau, y):
+    t, r, phi, td, rd, phid = y
+    F, dF = f(r), 2*M/r**2
+    return [td, rd, phid, -dF/F*rd*td,
+            -F*dF/2*td**2 + dF/(2*F)*rd**2 + r*F*phid**2,
+            -2/r*rd*phid]
+
+y0 = [0, r0, 0, E/f(r0), 0, L/r0**2]
+sol = solve_ivp(rhs, [0, 2000], y0, rtol=1e-9, atol=1e-11)
+t, r, phi, td, rd, phid = sol.y
+print(E, r.max(), np.max(abs(f(r)*td - E)), np.max(abs(r**2*phid - L)),
+      np.max(abs(-f(r)*td**2 + rd**2/f(r) + r**2*phid**2 + 1)))
+import matplotlib.pyplot as plt
+plt.plot(r*np.cos(phi), r*np.sin(phi)); plt.show()
+\end{verbatim}
+(a) $E=\sqrt{0.8\times1.16}=0.96333$. The orbit is a rosette between two radii. The three quantities oscillate or drift at a level set by the tolerance. With $\mathtt{rtol}=10^{-6}$, $10^{-9}$ and $10^{-12}$ (and \nb{atol} a hundred times smaller) the largest error of $L$ is about $6\times10^{-6}$, $6\times10^{-9}$ and $6\times10^{-12}$, and the errors of $E$ and $2\Lag$ are smaller. Constants of the motion are an excellent test of any orbit code.
+
+(b) Setting $\dot r=0$ in \cref{eq:geo-sch-radial} gives $(E^2-1)r^3+2Mr^2-L^2r+2ML^2=0$, with roots $r=14.768$, $10$ and $3.009$. The motion takes place between the first two, and the integration gives a maximum of $14.768$. To locate the passages through the smallest radius, give \nb{solve\_ivp} the option \nb{events=low} with \nb{low = lambda tau, y: y[4]} and \nb{low.direction = 1}: it records the points where $\dot r$ changes from negative to positive, in \nb{sol.y\_events[0]}. Between successive passages through $r=10$ the angle advances by $8.921$~rad, that is, by $511^\circ$ instead of the $360^\circ$ of a Kepler ellipse. \Cref{ch:schwarzschild} explains this precession.
+\end{solution}

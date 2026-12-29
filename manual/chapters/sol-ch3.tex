@@ -1,0 +1,110 @@
+\section*{Chapter 3}
+
+\begin{solution}{exr:sch-shell}
+(a) With $\rho=0$ inside, $m(r)$ is constant, and regularity at $r=0$ requires $m=0$, so $h=1$. The second equation in \cref{eq:sch-einstein} gives $f'/f=h'/h=0$, and $f=C$.
+
+(b) Outside, Birkhoff's theorem gives $-g_{tt}=1-2M/r$. The proper time of a clock on the shell must be the same computed from both sides, so $C=1-2M/R_0$. (The other component, $g_{rr}$, does jump at a thin shell: $m$ goes from $0$ to $M$.)
+
+(c) A clock at rest inside advances $\sqrt C\,\dd t$. For $R_0=4M$, $\sqrt C=1/\sqrt2=0.707$: the clock runs $29\%$ slow, although an observer inside feels no gravitational field. For the Earth, $1-\sqrt C\simeq M/R_0=7.0\times10^{-10}$, some $22$~ms per year.
+\end{solution}
+
+\begin{solution}{exr:sch-coordinates}
+(a) With $\dd t=\dd v-\dd r/f$, $-f\,\dd t^2=-f\,\dd v^2+2\,\dd v\,\dd r-\dd r^2/f$, and the last term cancels $\dd r^2/f$. The block $(v,r)$ of the metric is $\begin{pmatrix}-f&1\\1&0\end{pmatrix}$, with inverse $\begin{pmatrix}0&1\\1&f\end{pmatrix}$. All the components are regular. What distinguishes $r=2M$ is $g^{rr}=f=0$: the normal $\partial_ar$ to the surface is null there, that is, the surface is null.
+
+(b) With $\dd t=\dd u+\dd r/f$, $\dd s^2=-f\,\dd u^2-2\,\dd u\,\dd r+r^2\dOm$. Along a causal curve with $r<2M$, $-2\,\dd u\,\dd r=\dd s^2+f\,\dd u^2-r^2\dOm\le0$. In the extension of region I, $\partial_r$ is null and points to the future (it is the direction of the outgoing rays), so $\dd u\ge0$, and it follows that $\dd r\ge0$, as in \cref{prop:sch-membrane}. This extension covers regions I and II$'$: the white hole.
+
+(c) $V/U=(\hat v+\hat u)/(\hat v-\hat u)=(\e^{v/4M}-\e^{-u/4M})/(\e^{v/4M}+\e^{-u/4M})$. Multiplying the numerator and the denominator by $\e^{-r_*/4M}$, they become $\e^{t/4M}\mp\e^{-t/4M}$, and the quotient is $\tanh(t/4M)$.
+\end{solution}
+
+\begin{solution}{exr:sch-lambert}
+(a) Let $w=r/2M-1\ge-1$. Then $U^2-V^2=w\,\e^{w+1}$, or $w\,\e^w=(U^2-V^2)/\e$, so $w=W_0((U^2-V^2)/\e)$. The branch point $z=-1/\e$ of the Lambert function corresponds to $U^2-V^2=-1$, the singularity.
+
+(b) For example,
+\begin{verbatim}
+import numpy as np, matplotlib.pyplot as plt
+from scipy.special import lambertw
+U, V = np.meshgrid(np.linspace(-3, 3, 601), np.linspace(-3, 3, 601))
+z = np.where(U**2 - V**2 > -1, U**2 - V**2, np.nan)   # beyond r=0: nothing
+r = 2*(1 + lambertw(z/np.e).real)                     # units of M
+c = plt.contour(U, V, r, levels=[1, 2, 3, 4])
+# the singularity r = 0:
+plt.contour(U, V, U**2 - V**2, levels=[-1], colors="k", linestyles="solid")
+plt.clabel(c); plt.gca().set_aspect("equal"); plt.show()
+\end{verbatim}
+The singularity $r=0$ is on the edge of the domain, where \nb{contour} finds no line, so we draw it separately as the curve $U^2-V^2=-1$. The contour $r=2M$ is formed by the two diagonals.
+\end{solution}
+
+\begin{solution}{exr:sch-interior}
+(a) For $r<2M$, with $F=2M/r-1>0$, the metric is $\dd s^2=-\dd r^2/F+F\,\dd t^2+r^2\dOm$. Hence $\dd\tau^2=\dd r^2/F-F\,\dd t^2-r^2\dOm\le\dd r^2/F$.
+
+(b) With $r=2M\sin^2\chi$, $F=\cot^2\chi$ and $\dd r=4M\sin\chi\cos\chi\,\dd\chi$, so
+\[
+  \tau_{\max} = \int_0^{2M}\frac{\dd r}{\sqrt{2M/r-1}} = 4M\int_0^{\pi/2}\sin^2\chi\,\dd\chi = \pi M .
+\]
+It is attained by the curves with constant $t$, $\theta$ and $\phi$. They are the geodesics with $E=0$, which cross the point $U=V=0$ of the Kruskal diagram.
+
+(c) $\pi M$ is $155\ \mu$s for $10\,\Msun$ and $67$~s for Sgr~A*. The fall with $E=1$ takes $4M/3$: $66\ \mu$s and $28$~s. The engines can prolong the life of the traveller only if they are used to approach the geodesic with $E=0$. Beyond that, using them to try to escape shortens it.
+\end{solution}
+
+\begin{solution}{exr:sch-fading}
+(a) With $r_{\mathrm o}\to\infty$, $1+z=1/(1-\sqrt{2M/r_{\mathrm e}})$: $2.37$ at $6M$, $5.45$ at $3M$ and $41.5$ at $2.1M$.
+
+(b) Near the horizon $1-\sqrt{2M/r}\simeq(r-2M)/4M$, so $1+z\simeq4M/(r_{\mathrm e}-2M)$. Since $1+z\propto\e^{t_{\mathrm a}/4M}$, the distance $r_{\mathrm e}-2M$ that corresponds to the image received at $t_{\mathrm a}$ decreases as $\e^{-t_{\mathrm a}/4M}$.
+
+(c) The wavelength must grow from $5\ \mu$m, when $1+z=10$, to $1$~cm, when $1+z=2\times10^4$: a factor $2000$. With the asymptotic law, $\Delta t=4M\ln2000=30.4M=1.50$~ms. At $1+z=10$ the rate~\labelcref{eq:sch-redshift-rate} is still $(0.9)^4=0.66$ of its final value. Integrating it exactly, $\Delta t=32.2M=1.59$~ms.
+\end{solution}
+
+\begin{solution}{exr:sch-tidal}
+(a) At $r=2GM/c^2$, $2GMd/r^3=c^6d/(4G^2M^2)$.
+
+(b) For $d=2$~m: $2.1\times10^8$~m\,s$^{-2}$ for $10\,\Msun$, $1.1\times10^{-3}$~m\,s$^{-2}$ for $4.3\times10^6\,\Msun$ and $4.9\times10^{-10}$~m\,s$^{-2}$ for $6.5\times10^9\,\Msun$.
+
+(c) $r=(2GMd/10g)^{1/3}$ gives $3.8\times10^3$~km, $2.9\times10^5$~km and $3.3\times10^6$~km. The horizons are at $29.5$~km, $1.27\times10^7$~km and $1.9\times10^{10}$~km. For the stellar black hole the limit is reached far outside the horizon, at $128\,r_{\mathrm S}$. For the other two it is deep inside: the traveller crosses the horizon without discomfort.
+\end{solution}
+
+\begin{solution}{exr:sch-circular}
+(a) $W=1-2M/r+L^2/r^2-2ML^2/r^3$, and $W'=\frac2{r^4}(Mr^2-L^2r+3ML^2)=0$ gives $L^2=Mr^2/(r-3M)$. Then $1+L^2/r^2=(r-2M)/(r-3M)$ and $E^2=W=(r-2M)^2/[r(r-3M)]$. From \cref{eq:sch-constants}, $\Omega=\dot\phi/\dot t=\frac{L}{r^2}\frac{f}{E}$, so
+\[
+  \Omega^2 = \frac{M}{r^2(r-3M)}\cdot\frac{(r-2M)^2}{r^2}\cdot\frac{r(r-3M)}{(r-2M)^2} = \frac{M}{r^3} .
+\]
+Differentiating again, $W''=-\frac{4M}{r^3}+\frac{6L^2}{r^4}-\frac{24ML^2}{r^5}$. With the value of $L^2$,
+\[
+  W'' = \frac{-4M(r-3M)+6Mr-24M^2}{r^3(r-3M)} = \frac{2M(r-6M)}{r^3(r-3M)} .
+\]
+(b) The static observer measures lengths $r\,\dd\phi$ and times $\sqrt f\,\dd t$, so $v=r\Omega/\sqrt f=\sqrt{M/(r-2M)}$: $\frac12$ at the ISCO, $0.707$ at $4M$ and $1$ at $3M$, where only light can move in a circle.
+
+(c) $\Omega=1/(6^{3/2}M)$. For $10\,\Msun$, $\Omega/2\pi=220$~Hz. For Sgr~A* the period is $2\pi\,6^{3/2}M=1.96\times10^3$~s, some $33$ minutes.
+\end{solution}
+
+\begin{solution}{exr:sch-deflection}
+(a) From $\dot r^2=E^2-W$ and $\dot\phi=L/r^2$, $(\dd w/\dd\phi)^2=b^{-2}-w^2+2Mw^3$. The ray goes from $w=0$ to the maximum $w_0$ and back, and the angle swept is twice the integral. In flat space it would be $\pi$.
+
+(b) Since $w_0$ is a root, the cubic factorises as $(w_0-w)\,q(w)$ with $q(w)=w_0+w-2M(w_0^2+w_0w+w^2)$. With $w=w_0(1-s^2)$, $\dd w=-2w_0s\,\dd s$ and $w_0-w=w_0s^2$, and the factor $s$ cancels:
+\begin{verbatim}
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+def deflection(b):                               # units of M
+    r0 = brentq(lambda r: r**3 - b**2*(r - 2), 3, 2*b)
+    w0 = 1/r0
+    def g(s):
+        w = w0*(1 - s**2)
+        return 2*w0/np.sqrt(w0*(w0 + w - 2*(w0**2 + w0*w + w**2)))
+    return 2*quad(g, 0, 1)[0] - np.pi
+for b in (5.2, 6, 10, 20, 100):
+    print(b, deflection(b), 4/b, 4/b + 15*np.pi/4/b**2)
+\end{verbatim}
+(c) The results, in radians, are
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+  \toprule
+  $b/M$ & $5.2$ & $6$ & $10$ & $20$ & $100$\\
+  \midrule
+  exact & $6.810$ & $1.719$ & $0.5904$ & $0.2361$ & $0.04122$\\
+  $4M/b$ & $0.769$ & $0.667$ & $0.4000$ & $0.2000$ & $0.04000$\\
+  second order & $1.205$ & $0.994$ & $0.5178$ & $0.2295$ & $0.04118$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+The expansions are excellent far away and useless near $b_{\mathrm c}$. At $b=5.2M$ the ray turns by more than $2\pi$: it goes once round the hole.
+\end{solution}

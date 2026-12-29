@@ -1,0 +1,439 @@
+\chapter{Ergosphere and energy extraction}\label{ch:energy}
+
+\begin{objectives}
+  \item locate the static limit and the ergosphere of a Kerr black hole, and explain why they are different from the event horizon;
+  \item distinguish static, stationary and zero-angular-momentum observers, and find the angular velocities allowed at a given point;
+  \item prove that everything inside the ergosphere rotates with the hole, and define the angular velocity $\OmH$ of the horizon;
+  \item explain how a particle can have negative energy, and carry out the energy balance of a Penrose process with numbers;
+  \item derive the irreducible mass and the maximal energy that can be extracted from a rotating or charged black hole;
+  \item derive the condition for superradiance and estimate the rotational energy of astrophysical black holes.
+\end{objectives}
+
+Nothing that crosses the event horizon of a black hole ever comes back. It seems to follow that a black hole can only gain mass. In 1969 Penrose noticed that this conclusion is wrong for a rotating hole \cite{Penrose69}. Part of the mass of a Kerr black hole is energy of rotation, and this part can be taken out by processes that happen entirely outside the horizon. This chapter describes the region where they happen, the mechanism, and the limit that nature puts on it. That limit is a quantity that can never decrease, and it is the bridge to the thermodynamics of \cref{ch:thermo}.
+
+Throughout, the metric is that of Kerr in Boyer--Lindquist coordinates, \cref{eq:kerr-metric}, with $\Sigma=r^2+a^2\cos^2\theta$ and $\Delta=r^2-2Mr+a^2$, and $0\le a\le M$ unless stated otherwise.
+
+% =============================================================================
+\section{The ergosphere}\label{sec:ergosphere}
+
+\subsection{Where the time translation becomes spacelike}
+
+Far from the hole the Killing vector $\xi=\partial_t$ generates the time translations of an observer at rest. Its norm is the metric component
+\begin{equation}\label{eq:energy-norm}
+  \xi_a\xi^a = g_{tt} = -\Bigl(1-\frac{2Mr}{\Sigma}\Bigr) = -\frac{\Delta-a^2\sin^2\theta}{\Sigma} .
+\end{equation}
+For the Schwarzschild and Reissner--Nordstr\"om black holes $g_{tt}$ vanishes exactly at the event horizon. Here it does not. The horizon is the outer root of $\Delta=0$, while $g_{tt}=0$ requires $\Delta=a^2\sin^2\theta$, that is, $r^2-2Mr+a^2\cos^2\theta=0$. The outer root of this equation is
+\begin{equation}\label{eq:energy-re}
+  r_e(\theta) = M+\sqrt{M^2-a^2\cos^2\theta}\ \ge\ r_+ = M+\sqrt{M^2-a^2} .
+\end{equation}
+
+\begin{definition}[Static limit and ergosphere]\label{def:energy-ergosphere}
+The surface $r=r_e(\theta)$ is the \emph{static limit}. The region outside the horizon and inside the static limit,
+\[
+  r_+<r<r_e(\theta),
+\]
+is the \emph{ergosphere}. In it $\xi_a\xi^a>0$: the Killing vector $\xi$ is spacelike.
+\end{definition}
+
+The static limit is also called the stationary limit surface, and some authors use the word ergosphere for the surface and \emph{ergoregion} for the region. The two surfaces $r_e$ and $r_+$ touch only on the axis, $\theta=0$ and $\theta=\pi$, where $\sin\theta=0$. The separation is largest at the equator. There $r_e=2M$ for every value of the spin, while $r_+$ decreases from $2M$ to $M$ as $a$ grows from $0$ to $M$. Without rotation there is no ergosphere. \Cref{fig:energy-ergosphere} shows the two surfaces for $a=0.96\,M$, a value that we shall use again because it gives round numbers: $r_+=1.28\,M$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/energy-ergosphere.pdf}
+  \caption{Horizon and static limit of a Kerr black hole with $a=0.96\,M$, computed from \cref{eq:energy-re} and drawn in Kerr--Schild coordinates, $\sqrt{x^2+y^2}=\sqrt{r^2+a^2}\,\sin\theta$ and $z=r\cos\theta$. (a) Plane containing the rotation axis: the ergosphere (light) surrounds the black hole (dark) and closes at the poles. (b) Equatorial plane seen along the axis: everything in the ergosphere has to turn in the direction of the rotation of the hole.}
+  \label{fig:energy-ergosphere}
+\end{figure}
+
+The static limit is not a horizon. Consider the function $F=r-r_e(\theta)$, whose gradient is normal to the surface. Its norm is
+\begin{equation}\label{eq:energy-sl-normal}
+  g^{ab}\,\partial_aF\,\partial_bF = \frac{\Delta+(r_e')^2}{\Sigma} ,
+\end{equation}
+which is positive wherever $\Delta>0$. The normal is spacelike, so the surface is timelike away from the poles, and it can be crossed in both directions like any sphere $r=\text{const}$ of flat space. One can enter the ergosphere and leave it again, and this is essential in what follows. The event horizon is different: its normal is null and it is crossed only inwards.
+
+\subsection{Static, stationary and zero-angular-momentum observers}
+
+A \emph{static} observer stays at fixed $r,\theta,\phi$, so that $u^a$ is proportional to $\xi^a$. A four-velocity must be timelike, and in the ergosphere $\xi$ is spacelike: an observer at rest with respect to infinity would have to move faster than light. No rocket can hold a body still there, however powerful it is. This is the origin of the name static limit. At the surface itself only a light ray can stay at rest. The surface is also one of infinite redshift for static sources, since the frequency received far away from a static emitter is reduced by the factor $\sqrt{-g_{tt}}$.
+
+A \emph{stationary} observer stays at fixed $r$ and $\theta$ and may move around the axis with constant angular velocity $\Omega=\dd\phi/\dd t$. The geometry that this observer sees does not change with time. The four-velocity is a combination of the two Killing vectors, $\xi=\partial_t$ and $\psi=\partial_\phi$,
+\begin{equation}\label{eq:energy-stationary}
+  u^a = u^t\,(\xi^a+\Omega\,\psi^a) ,\qquad
+  -\frac1{(u^t)^2} = g_{tt}+2\Omega\,g_{t\phi}+\Omega^2g_{\phi\phi}<0 .
+\end{equation}
+The remaining components of the metric are
+\begin{equation}\label{eq:energy-gphi}
+  g_{t\phi} = -\frac{2Mar\sin^2\theta}{\Sigma} ,\qquad
+  g_{\phi\phi} = \frac{\mathcal A\sin^2\theta}{\Sigma} ,\qquad
+  \mathcal A = (r^2+a^2)^2-\Delta\,a^2\sin^2\theta ,
+\end{equation}
+and they satisfy the identity $g_{t\phi}^2-g_{tt}\,g_{\phi\phi}=\Delta\sin^2\theta$, which follows from the squared form of the metric, \cref{eq:kerr-squares}. The quadratic condition in \cref{eq:energy-stationary} is therefore satisfied for
+\begin{equation}\label{eq:energy-omega-pm}
+  \Omega_-<\Omega<\Omega_+ ,\qquad
+  \Omega_\pm = \omega\pm\frac{\sqrt\Delta\,\sin\theta}{g_{\phi\phi}} ,\qquad
+  \omega = -\frac{g_{t\phi}}{g_{\phi\phi}} = \frac{2Mar}{\mathcal A} .
+\end{equation}
+The two limits correspond to light sent along the circle $r,\theta=\text{const}$, forwards and backwards. \Cref{fig:energy-omega} shows them in the equatorial plane. Three facts can be read from the formula.
+\begin{itemize}
+  \item The product of the roots is $\Omega_+\Omega_-=g_{tt}/g_{\phi\phi}$. Outside the static limit $\Omega_-<0<\Omega_+$ and both senses of rotation are possible. On the static limit $\Omega_-=0$. Inside it $\Omega_->0$: even light emitted backwards moves forwards.
+  \item The interval of allowed velocities shrinks as $\sqrt\Delta$ and closes at the horizon.
+  \item At the horizon all the angular velocities have the same limit, the value of $\omega$ at $\Delta=0$.
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/energy-omega.pdf}
+  \caption{Angular velocities allowed at fixed $r$ in the equatorial plane of a hole with $a=0.96\,M$ (light band). The band crosses zero at the static limit $r=2M$: closer to the hole every observer has $\dd\phi/\dd t>0$. It closes at the horizon on the single value $\OmH=0.375/M$.}
+  \label{fig:energy-omega}
+\end{figure}
+
+The central value $\omega$ has its own meaning. The angular momentum per unit mass of a stationary observer is $\psi_au^a=u^t(g_{t\phi}+\Omega\,g_{\phi\phi})$, and it vanishes when $\Omega=\omega$. An observer with this velocity is a \emph{zero-angular-momentum observer} (ZAMO), also called locally non-rotating. A body dropped from rest at infinity has $L=0$ and keeps it, so it arrives at $r$ turning with angular velocity $\omega(r)$. No force pushes it around. The rotation of the hole drags the local inertial frames, and at large distance the effect is $\omega\simeq2J/r^3$. Using the identity above, the normalised four-velocity of the ZAMO is
+\begin{equation}\label{eq:energy-zamo}
+  u_{\mathrm Z}^a = \frac1\alpha(\xi^a+\omega\,\psi^a) ,\qquad
+  \alpha^2 = \frac{\Delta\sin^2\theta}{g_{\phi\phi}} = \frac{\Sigma\Delta}{\mathcal A} .
+\end{equation}
+The factor $\alpha$ is the lapse $\e^\nu$ of \cref{eq:kerr-five-functions}. These observers exist everywhere outside the horizon, including the ergosphere, where static observers do not. Bardeen introduced them in 1970 for rotating stars, and Bardeen, Press and Teukolsky made them a practical tool for physics near Kerr black holes \cite{BPT}.
+
+\subsection{Everything rotates in the ergosphere}
+
+We have shown that \emph{stationary} observers rotate with the hole. The statement holds for any material body, whatever its motion in $r$ and $\theta$.
+
+\begin{proposition}\label{prop:energy-drag}
+Let $a>0$. Along every future-directed timelike curve in the ergosphere, $\dd\phi/\dd\tau>0$.
+\end{proposition}
+\begin{proof}
+The tangent vector satisfies $g_{ab}u^au^b=-1$, that is,
+\begin{equation}\label{eq:energy-drag}
+  g_{tt}\,(u^t)^2+2g_{t\phi}\,u^tu^\phi+g_{\phi\phi}\,(u^\phi)^2+\frac\Sigma\Delta(u^r)^2+\Sigma\,(u^\theta)^2 = -1 .
+\end{equation}
+In the ergosphere $g_{tt}>0$, $g_{\phi\phi}>0$ and $\Delta>0$. All the terms on the left are non-negative except possibly the second one, which must therefore be negative. Since $g_{t\phi}<0$, this means $u^tu^\phi>0$. It remains to show that $u^t>0$. The gradient of the coordinate $t$ is timelike outside the horizon, because
+\[
+  \nabla^at\,\nabla_at = g^{tt} = -\frac{\mathcal A}{\Sigma\Delta}<0 .
+\]
+The vector $\nabla^at$ has component $g^{tt}<0$ along $t$, so it points to the past; in fact $\nabla^at=-u_{\mathrm Z}^a/\alpha$, minus a multiple of the ZAMO velocity \labelcref{eq:energy-zamo}. Its product with a future-directed timelike vector is then positive: $u^t=u^a\nabla_at>0$. Hence $u^\phi=\dd\phi/\dd\tau>0$.
+\end{proof}
+
+A spacecraft that approaches the hole against its rotation has been turned around by the time it crosses the static limit, whatever its engines do. For light rays the right-hand side of \cref{eq:energy-drag} is zero, and the same argument gives $u^\phi>0$ again. The only change of behaviour is on the static limit itself, where $g_{tt}=0$ allows the ray $u^\phi=u^r=u^\theta=0$.
+
+\subsection{The horizon rotates rigidly}\label{sec:energy-horizon}
+
+At the horizon $\Delta=0$, so $\mathcal A=(r_+^2+a^2)^2$ and
+\begin{equation}\label{eq:energy-omegah}
+  \OmH = \omega\big|_{r=r_+} = \frac{a}{r_+^2+a^2} = \frac{a}{2Mr_+} ,
+\end{equation}
+where the last form uses $r_+^2+a^2=2Mr_+$. The dependence on $\theta$ has disappeared, although $\omega$ depends on $\theta$ everywhere else. We call $\OmH$ the \emph{angular velocity of the horizon}: it is the angular velocity, measured with the clocks of distant observers, of anything that hovers at the limit $r\to r_+$, and it is the same at all latitudes. The horizon rotates like a rigid body.
+
+The corresponding Killing vector is
+\begin{equation}\label{eq:energy-chi}
+  \chi^a = \xi^a+\OmH\,\psi^a .
+\end{equation}
+Its norm follows most quickly from the form of the metric as a sum of squares (\cref{eq:kerr-squares}),
+\begin{equation}\label{eq:energy-squares}
+  \dd s^2 = -\frac\Delta\Sigma\bigl(\dd t-a\sin^2\theta\,\dd\phi\bigr)^2
+   +\frac{\sin^2\theta}{\Sigma}\bigl[(r^2+a^2)\,\dd\phi-a\,\dd t\bigr]^2+\frac\Sigma\Delta\dd r^2+\Sigma\,\dd\theta^2 .
+\end{equation}
+Inserting $\dd t=1$, $\dd\phi=\OmH$, $\dd r=\dd\theta=0$ we get
+\begin{equation}\label{eq:energy-chi-norm}
+  \chi_a\chi^a = -\frac\Delta\Sigma\bigl(1-a\,\OmH\sin^2\theta\bigr)^2+\frac{\sin^2\theta}{\Sigma}\bigl[(r^2+a^2)\OmH-a\bigr]^2 .
+\end{equation}
+Both terms vanish at $r=r_+$, for every $\theta$. The Killing vector $\chi$ is null on the horizon and tangent to it, and its orbits are the null geodesics that generate the horizon. They wind around the axis at the rate $\OmH$. A photon that stays on the horizon for ever turns with it.
+
+\begin{example}[How fast do black holes turn?]\label{ex:energy-rates}
+In SI units $\OmH=\dfrac{c^3}{GM}\,\dfrac{a/M}{2(1+\sqrt{1-a^2/M^2})}$, and $GM/c^3=4.925\,\mu$s for one solar mass. For $a=0.9\,M$ the dimensionless factor is $0.3134$. A hole of $10\,\Msun$ has $\OmH=6.4\times10^3$~rad/s, or about $1010$ turns per second. A hole with the mass estimated for M87*, $6.5\times10^9\,\Msun$ \cite{EHT}, and the same spin (an assumption: its spin is not well known) takes $7.4$ days per turn, although its horizon is $1.4\times10^{13}$~m in radius, nearly a hundred times the distance from the Earth to the Sun.
+\end{example}
+
+% =============================================================================
+\section{The Penrose process}\label{sec:penrose-process}
+
+\subsection{Particles of negative energy}
+
+In this chapter and the next we follow particles of different rest masses, and light, at the same time. It is then convenient to use the total energy and angular momentum instead of those per unit mass. For a particle with four-momentum $p^a$ (equal to $\mu u^a$ if the rest mass is $\mu$),
+\begin{equation}\label{eq:energy-EL}
+  E = -p_a\,\xi^a = -p_t ,\qquad L = p_a\,\psi^a = p_\phi .
+\end{equation}
+Both are constant in free fall (\cref{ch:geodesics}). Dividing by $\mu$ gives the quantities of the previous chapters. Far from the hole $E$ is the energy that a laboratory at rest measures, and it is at least $\mu$.
+
+An observer with four-velocity $u^a$ measures the energy $-p_au^a$, which is always positive because both vectors are future-directed and causal. In the ergosphere, however, $\xi^a$ is spacelike. It is not proportional to the four-velocity of any observer, and nothing prevents $E=-p_a\xi^a$ from being negative. To see when this happens, let a ZAMO measure the particle. By \cref{eq:energy-zamo} the measured energy is $E_{\mathrm{loc}}=-p_au_{\mathrm Z}^a=(E-\omega L)/\alpha$, and therefore
+\begin{equation}\label{eq:energy-local}
+  E = \omega L+\alpha\,E_{\mathrm{loc}} ,\qquad
+  E_{\mathrm{loc}} = \sqrt{\mu^2+\frac{L^2}{g_{\phi\phi}}+\frac{p_r^2}{g_{rr}}+\frac{p_\theta^2}{g_{\theta\theta}}} .
+\end{equation}
+The second formula is the normalisation $p_ap^a=-\mu^2$ written in the orthonormal frame of the ZAMO. The first term of $E$ is the coupling of the angular momentum of the particle to the rotation of the hole. It is negative if $L<0$, and close enough to the horizon it wins, because $\alpha\to0$ there while $\omega\to\OmH$.
+
+For given $L$ the smallest energy at the point $(r,\theta)$ is reached with $p_r=p_\theta=0$,
+\begin{equation}\label{eq:energy-VL}
+  E\ \ge\ V_L(r,\theta) = \omega L+\alpha\sqrt{\mu^2+\frac{L^2}{g_{\phi\phi}}} .
+\end{equation}
+When is this minimum negative for some $L$? The best case is light or a large $\abs L$, for which $V_L\to-\abs L\,(\omega-\alpha/\sqrt{g_{\phi\phi}})$. Now $\alpha/\sqrt{g_{\phi\phi}}=\sqrt\Delta\sin\theta/g_{\phi\phi}$, so the bracket is $\Omega_-$ of \cref{eq:energy-omega-pm}, and
+\begin{equation}\label{eq:energy-inf}
+  \text{negative energies exist}\iff\Omega_-(r,\theta)>0\iff\text{the point lies in the ergosphere.}
+\end{equation}
+Orbits with $E<0$ have $L<0$ and are confined to the ergosphere. \Cref{fig:energy-negative} shows $V_L$ in the equatorial plane. For $L=-5\mu M$ the energy can go down to $\OmH L=-1.875\,\mu$ at the horizon.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/energy-negative.pdf}
+  \caption{Smallest energy $V_L(r)$, \cref{eq:energy-VL}, of a particle of mass $\mu$ and angular momentum $L$ in the equatorial plane of a hole with $a=0.96\,M$. A particle moves where $E\ge V_L$, with turning points at $E=V_L$. At the horizon $V_L=\OmH L$. For negative $L$ there are states with $E<0$, all of them inside the ergosphere, and since $V_L$ grows with $r$ there, a particle in such a state cannot avoid the hole.}
+  \label{fig:energy-negative}
+\end{figure}
+
+A particle with negative energy cannot leave the ergosphere, since outside it all energies are positive. It cannot remain in orbit either: for $L<0$ the function $V_L$ increases with $r$ throughout the equatorial ergosphere (\cref{exr:energy-turning}). The motion takes place where $V_L(r)\le E$, which is an interval that begins at the horizon. The particle may move outwards for a while, reaches a turning point, and falls into the hole.
+
+\begin{remark}[Orbits outside the equatorial plane]\label{rem:energy-carter}
+For general orbits the Hamilton--Jacobi equation separates in Boyer--Lindquist coordinates, and there is a fourth constant besides $E$, $L$ and $\mu$, found by Carter \cite{Carter68} and derived in \cref{sec:kerr-carter}:
+\[
+  C = p_\theta^2+\cos^2\theta\Bigl[a^2(\mu^2-E^2)+\frac{L^2}{\sin^2\theta}\Bigr] .
+\]
+Equatorial orbits have $C=0$. The condition \labelcref{eq:energy-inf} does not depend on this, because it follows from \cref{eq:energy-local} at any latitude.
+\end{remark}
+
+\subsection{The mechanism}
+
+Penrose's proposal \cite{Penrose69,PenroseFloyd} uses these states as follows (\cref{fig:energy-penrose}). From a laboratory far away we throw a particle with four-momentum $p_0^a$ towards the hole. Its energy $E_0=-p_{0a}\xi^a>0$ is constant while it falls. Inside the ergosphere it breaks up into two fragments, by its own decay or by an explosion that we have arranged. The breakup is a local event, and in a local inertial frame four-momentum is conserved,
+\begin{equation}\label{eq:energy-split}
+  p_0^a = p_1^a+p_2^a .
+\end{equation}
+Contracting with $\xi_a$ and with $\psi_a$ gives $E_0=E_1+E_2$ and $L_0=L_1+L_2$. We arrange the breakup so that fragment 1 is thrown backwards strongly enough to have $E_1<0$. Then
+\begin{equation}\label{eq:energy-gain}
+  E_2 = E_0-E_1 = E_0+\abs{E_1} > E_0 .
+\end{equation}
+If fragment 2 returns to the laboratory in free fall, its energy there is $E_2$, more than we put in. Fragment 1 falls into the hole, whose mass changes by $E_1$, to $M-\abs{E_1}$. The laboratory has gained exactly what the hole has lost. No signal has come out of the horizon, and the local energies of all the particles are positive at all times. What is negative is the contribution of fragment 1 to the total mass, the quantity conserved because of the symmetry under $\partial_t$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/energy-penrose.pdf}
+  \caption{A Penrose process in the equatorial plane of a hole with $a=0.96\,M$, seen from above. The curves are integrated geodesics, drawn in Kerr--Schild coordinates. A particle of mass $\mu_0$ falls from rest at infinity, reaches its turning point $r=1.5\,M$ in the ergosphere (dot) and decays into two photons. The photon with negative energy falls into the hole after a short path. The other goes around the hole once more and escapes with $1.077$ times the initial energy.}
+  \label{fig:energy-penrose}
+\end{figure}
+
+\subsection{A worked example}\label{sec:energy-example}
+
+We compute a complete example. Take $a=0.96\,M$, so that $r_+=1.28\,M$ and $\OmH=0.375/M$. A particle of mass $\mu_0$ falls from rest at infinity in the equatorial plane, $E_0=\mu_0$, with the angular momentum $L_0$ that gives it a turning point at $r=1.5\,M$, well inside the ergosphere. At that point it decays into two photons, emitted forwards and backwards along $\phi$, with $p^r=0$.
+
+\paragraph{Metric.} At $r=1.5\,M$, $\theta=\pi/2$, in units $M=1$, $\Delta=0.1716$ and
+\[
+  g_{tt}=\tfrac13 ,\quad g_{t\phi}=-1.28 ,\quad g_{\phi\phi}=4.4004 ,\quad
+  \omega=0.2909 ,\quad \Omega_-=0.19674 ,\quad \Omega_+=0.38502 .
+\]
+
+\paragraph{Incoming particle.} The turning point condition $E_0=V_{L_0}$, \cref{eq:energy-VL}, gives $L_0=2.4050\,\mu_0M$. The four-velocity follows from $p^a=g^{ab}p_b$, which in the plane of $t$ and $\phi$ reads
+\begin{equation}\label{eq:energy-raise}
+  p^t = \frac{g_{\phi\phi}\,E+g_{t\phi}\,L}{\Delta\sin^2\theta} ,\qquad
+  p^\phi = -\frac{g_{t\phi}\,E+g_{tt}\,L}{\Delta\sin^2\theta} .
+\end{equation}
+
+\paragraph{Energies of the photons.} For a decay into two photons there is a short way to the result. In the rest frame of the particle the photons have energy $\mu_0/2$ each and opposite directions $\pm n^a$, where $n$ is a unit vector orthogonal to the four-velocity $u_0$. Hence
+\[
+  p_1^a = \frac{\mu_0}2(u_0^a-n^a) ,\qquad p_2^a = \frac{\mu_0}2(u_0^a+n^a) .
+\]
+The vector $\xi$ lies in the plane of $u_0$ and $n$, because at the turning point both $u_0$ and $n$ are combinations of $\partial_t$ and $\partial_\phi$. Expanding it, $\xi=-(\xi\cdot u_0)\,u_0+(\xi\cdot n)\,n$ and $g_{tt}=\xi\cdot\xi=-(\xi\cdot u_0)^2+(\xi\cdot n)^2$. With $\xi\cdot u_0=-E_0/\mu_0$ this gives $(\xi\cdot n)^2=E_0^2/\mu_0^2+g_{tt}$. The forward direction is the one with $\xi\cdot n<0$, and
+\begin{equation}\label{eq:energy-e2}
+  E_{2,1} = \frac12\Bigl(E_0\pm\sqrt{E_0^2+\mu_0^2\,g_{tt}}\Bigr) .
+\end{equation}
+The result is transparent: $E_1<0$ if and only if $g_{tt}>0$, that is, if the decay takes place in the ergosphere. In our case $E_{2,1}=\frac{\mu_0}2\bigl(1\pm\sqrt{4/3}\bigr)$, so $E_2=1.07735\,\mu_0$ and $E_1=-0.07735\,\mu_0$. Light moving along $\phi$ has $E=\Omega_\pm L$ (because $p\cdot p=0$ and $p\propto\xi+\Omega_\pm\psi$ imply $p\cdot(\xi+\Omega_\pm\psi)=0$). Therefore $L_1=E_1/\Omega_-=-0.39315\,\mu_0M$ and $L_2=E_2/\Omega_+=2.79816\,\mu_0M$.
+
+\begin{table}[ht]
+  \centering\small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+     & $E/\mu_0$ & $L/\mu_0M$ & $p^t/\mu_0$ & $M\,p^\phi/\mu_0$ & $p_ap^a/\mu_0^2$\\
+    \midrule
+    incoming particle & $1.00000$ & $2.40501$ & $7.70390$ & $2.78747$ & $-1$\\
+    photon 1 (captured) & $-0.07735$ & $-0.39315$ & $0.94908$ & $0.18673$ & $0$\\
+    photon 2 (escapes) & $1.07735$ & $2.79816$ & $6.75482$ & $2.60075$ & $0$\\
+    \midrule
+    photon 1 + photon 2 & $1.00000$ & $2.40501$ & $7.70390$ & $2.78747$ & \\
+    \bottomrule
+  \end{tabular}
+  \caption{Balance of the example: decay at $r=1.5\,M$ in the equatorial plane of a hole with $a=0.96\,M$. All the components of the four-momentum are conserved.}
+  \label{tab:energy-example}
+\end{table}
+
+\Cref{tab:energy-example} verifies the conservation of four-momentum component by component. Note that $p^t$ and $p^\phi$ of photon 1 are both positive. It is emitted ``backwards'', with $L_1<0$, and it moves forwards all the same, as \cref{prop:energy-drag} requires.
+
+\paragraph{Does photon 2 escape?} The circular orbit of co-rotating light is at $r_{\mathrm{ph}}=1.344\,M$ for this spin (\cref{eq:kerr-photon}). The decay happens outside it, so the point where photon 2 has $p^r=0$ is its closest approach, and it escapes. The integrated trajectories of \cref{fig:energy-penrose} confirm it. The gain is $7.7$ per cent of the energy invested.
+
+\paragraph{The largest gain.} For a particle that falls from rest, $E_0=\mu_0$, and \cref{eq:energy-e2} gives, with $1+g_{tt}=2M/r$ in the equatorial plane,
+\begin{equation}\label{eq:energy-efficiency}
+  \eta = \frac{E_2-E_0}{E_0} = \frac12\Bigl(\sqrt{\frac{2M}{r}}-1\Bigr) \ \le\ \frac{\sqrt2-1}2 = 20.7\% .
+\end{equation}
+The bound follows from $r>r_+\ge M$ and is approached for $a=M$ and $r\to M$. For other spins the radius is limited by the turning points: a particle falling from rest at infinity can turn back only outside the marginally bound orbit, the unstable circular orbit with $E=\mu$, whose radius is $r_{\mathrm{mb}}=2M-a+2\sqrt{M(M-a)}$ for co-rotating particles \cite{BPT}. The largest gain of a decay at a turning point is \cref{eq:energy-efficiency} with $r=r_{\mathrm{mb}}$, shown in \cref{fig:energy-mirr}(b). It is $8.9\%$ for $a=0.96\,M$, and it vanishes when $r_{\mathrm{mb}}=2M$, at $a=2(\sqrt2-1)M\simeq0.83\,M$.
+
+If the fragments are massive the gain is smaller, and there is a threshold. To have $E_1<0$ the captured fragment must be ejected, in the rest frame of the parent, with more than $0.71$ of the speed of light if the parent falls from rest at infinity, and still with more than half of it if the parent is on the last stable circular orbit of an extremal hole (\cref{exr:energy-fragments}). Explosions and collisions of ordinary matter do not reach such speeds. For this reason the process is a matter of principle and not a practical source of energy \cite{BPT,WaldLimits}.
+
+% =============================================================================
+\section{The limit of extraction and the irreducible mass}\label{sec:energy-limit}
+
+\subsection{Angular momentum is the price}
+
+Can we repeat the process until nothing is left? No: the fragments that lower the mass also lower the angular momentum. When $J$ reaches zero the ergosphere disappears, and the process stops while the mass is still finite. The horizon generator $\chi$ makes the statement precise.
+
+Consider any particle or light ray that crosses the horizon. There $\chi^a$ is null and future-directed, and $p^a$ is future-directed and causal. The product of two such vectors is never positive, and it is zero only if both are null and parallel. Hence
+\begin{equation}\label{eq:energy-pchi}
+  0\ \ge\ p_a\chi^a = p_a(\xi^a+\OmH\psi^a) = -E+\OmH L ,
+\end{equation}
+with strict inequality for a massive particle. The same bound can be read from \cref{eq:energy-VL}, since $V_L=\OmH L$ at the horizon. We obtain
+\begin{equation}\label{eq:energy-bound}
+  L\le\frac E{\OmH} .
+\end{equation}
+\emph{A particle of negative energy that enters the hole carries negative angular momentum}, at least $\abs E/\OmH$ in absolute value.
+
+After swallowing a small body the hole settles down, and by the uniqueness theorems (\cref{sec:kerr-uniqueness}) the final state is again a Kerr black hole. If the gravitational waves emitted meanwhile are negligible, which is the case to first order in the mass of the body, its parameters have changed by $\delta M=E$ and $\delta J=L$. Consequently
+\begin{equation}\label{eq:energy-djdm}
+  \delta J\le\frac{\delta M}{\OmH} ,\qquad\text{or}\qquad \delta M-\OmH\,\delta J\ge0 .
+\end{equation}
+In the example of \cref{sec:energy-example}, $E_1/\OmH=-0.2063\,\mu_0M$ and $L_1=-0.3932\,\mu_0M$: the bound is satisfied, with a wide margin.
+
+\subsection{Integrating the bound}
+
+\Cref{eq:energy-djdm} is an inequality between small changes. Christodoulou \cite{Christodoulou} showed that it means that a certain function of $M$ and $J$ can never decrease. To find it, we ask which transformations saturate the bound, $\dd M=\OmH\,\dd J$. In terms of $M$ and $J=aM$, \cref{eq:energy-omegah} reads
+\begin{equation}\label{eq:energy-omegaMJ}
+  \OmH = \frac{J}{2M\bigl(M^2+\sqrt{M^4-J^2}\bigr)} .
+\end{equation}
+With $x=M^2$, so that $\dd x=2M\,\dd M$, the equation for the limiting curves becomes
+\[
+  \dv xJ = \frac{J}{x+\sqrt{x^2-J^2}} = \frac{x-\sqrt{x^2-J^2}}J .
+\]
+It is homogeneous. Setting $x=Jy(J)$ gives $J\,y'=-\sqrt{y^2-1}$, whose integral is $\operatorname{arccosh}y=-\ln J+\text{const}$. Since $\operatorname{arccosh}y=\ln\bigl(y+\sqrt{y^2-1}\bigr)$, the combination $J\bigl(y+\sqrt{y^2-1}\bigr)=x+\sqrt{x^2-J^2}$ is constant along the curve. We normalise it so that it reduces to $M$ when $J=0$.
+
+\begin{definition}[Irreducible mass]\label{def:energy-mirr}
+The \emph{irreducible mass} of a Kerr black hole is
+\begin{equation}\label{eq:energy-mirr-def}
+  \Mirr^2 = \frac12\Bigl[M^2+\sqrt{M^4-J^2}\Bigr] = \frac{Mr_+}2 .
+\end{equation}
+\end{definition}
+
+For a general change we differentiate \cref{eq:energy-mirr-def} and use \cref{eq:energy-omegaMJ} to eliminate $J$ from the coefficient of $\delta J$:
+\[
+  2\,\delta(\Mirr^2) = \frac{2M\bigl(M^2+\sqrt{M^4-J^2}\bigr)\,\delta M-J\,\delta J}{\sqrt{M^4-J^2}}
+   = \frac{4M\Mirr^2}{\sqrt{M^4-J^2}}\,\bigl(\delta M-\OmH\,\delta J\bigr) .
+\]
+With $\sqrt{M^4-J^2}=M\sqrt{M^2-a^2}$ this is
+\begin{equation}\label{eq:energy-deltamirr}
+  \delta\Mirr = \frac{\Mirr}{\sqrt{M^2-a^2}}\,\bigl(\delta M-\OmH\,\delta J\bigr)\ \ge\ 0 .
+\end{equation}
+
+\begin{theorem}[Christodoulou]\label{thm:energy-mirr}
+The irreducible mass of a non-extremal Kerr black hole does not decrease when the hole absorbs a test particle or light ray. It increases strictly if the particle is massive.
+\end{theorem}
+
+Here ``test'' means that changes of second order in the energy of the particle are neglected. The area theorem of the next chapter removes this restriction.
+
+\subsection{Rotational energy}
+
+Solving \cref{eq:energy-mirr-def} for $M$ is easy: $(2\Mirr^2-M^2)^2=M^4-J^2$ gives $4\Mirr^4-4\Mirr^2M^2=-J^2$, or
+\begin{equation}\label{eq:energy-mirr}
+  M^2 = \Mirr^2+\frac{J^2}{4\Mirr^2}\ \ge\ \Mirr^2 .
+\end{equation}
+The formula has the structure of the relativistic energy, $E^2=m^2+p^2$, with the irreducible mass in the role of the rest mass and $J/2\Mirr$ in that of the momentum. The mass of the hole cannot be brought below $\Mirr$. The difference
+\begin{equation}\label{eq:energy-erot}
+  E_{\mathrm{rot}} = M-\Mirr = M\Bigl[1-\sqrt{\tfrac12\bigl(1+\sqrt{1-a^2/M^2}\bigr)}\,\Bigr]
+\end{equation}
+is the \emph{rotational energy} of the hole, the most that can be extracted from it. For slow rotation $E_{\mathrm{rot}}\simeq\frac18\,a^2/M$. For a maximally rotating hole, $J=M^2$, we have $\Mirr=M/\sqrt2$ and
+\begin{equation}\label{eq:energy-29}
+  \frac{E_{\mathrm{rot}}}M = 1-\frac1{\sqrt2} = 29.3\% .
+\end{equation}
+For our example $a=0.96\,M$ the irreducible mass is exactly $0.8\,M$, and $20\%$ of the mass is rotational energy.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/energy-mirr.pdf}
+  \caption{(a) Plane of mass and angular momentum. Thin grey curves have constant $\Mirr$; no Kerr black hole exists in the grey area. A maximally rotating hole of mass $M_0$ (dot) absorbs many small photons of negative energy, emitted along $-\phi$ in the equatorial plane at $r=r_++x\,(2M-r_+)$. In the limit $x\to0$ (solid) the change is reversible and the hole ends with $0.707\,M_0$. With $x=0.1$ (dash-dotted) and $x=0.5$ (dashed) the paths cross to larger $\Mirr$, and less energy is recovered. (b) Rotational energy as a fraction of $M$ (solid), and largest relative gain \labelcref{eq:energy-efficiency} of a single decay at a turning point (dashed).}
+  \label{fig:energy-mirr}
+\end{figure}
+
+\subsection{Reversible and irreversible transformations}
+
+Transformations with $\delta\Mirr=0$ are called \emph{reversible}. They need $L=E/\OmH$, that is, a particle that crosses the horizon with $E_{\mathrm{loc}}\,\alpha\to0$ in \cref{eq:energy-local}. This is the limit in which the particle is released at rest in $r$, at the horizon itself. Its effect can be undone by a second particle with energy $-E$ and angular momentum $-L$. If $\delta\Mirr>0$ the transformation is \emph{irreversible}: no later process with test particles can bring the hole back to its initial state, because this would require $\Mirr$ to decrease.
+
+\Cref{fig:energy-mirr}(a) shows what this means in practice. Starting from a maximal hole, a sequence of small steps carried out close to the horizon follows a curve of constant $\Mirr$ and recovers almost all the rotational energy. The same steps carried out halfway across the ergosphere take the angular momentum away faster than the energy, and the hole reaches $J=0$ with $0.946\,M_0$: only $5.4\%$ has been extracted, and the rest of the rotational energy has been converted for ever into irreducible mass. The analogy with a heat engine, which reaches its maximal efficiency only when it works reversibly, is close, and \cref{ch:thermo} shows that it is no accident.
+
+\paragraph{Charged black holes.} Electric charge can also store extractable energy. A particle of charge $e$ in the field of a charged hole has the potential energy $eQ/r$, which is negative for opposite charges, and near the horizon the total energy can be negative even without rotation. Christodoulou and Ruffini \cite{ChristodoulouRuffini} generalised \cref{eq:energy-mirr} to a black hole with charge $Q$,
+\begin{equation}\label{eq:energy-cr}
+  M^2 = \Bigl(\Mirr+\frac{Q^2}{4\Mirr}\Bigr)^2+\frac{J^2}{4\Mirr^2} ,\qquad
+  \Mirr = \frac12\sqrt{r_+^2+a^2} .
+\end{equation}
+For an extremal hole without rotation, $Q=M$, we have $r_+=M$ and $\Mirr=M/2$: half of the mass can in principle be extracted. \Cref{exr:energy-charged} derives the case $J=0$. Astrophysical black holes are expected to have negligible charge, because they attract opposite charges from the surrounding plasma (\cref{sec:rn-neutral}), so this reservoir is of theoretical interest only.
+
+% =============================================================================
+\section{Mechanisms that may work}\label{sec:energy-mechanisms}
+
+\subsection{Superradiance}
+
+Waves can do what particles do, without any explosion. Zel'dovich proposed in the early 1970s that a rotating body amplifies certain waves scattered by it, and Starobinsky computed the effect for Kerr black holes; see \cite{Brito} for the history and a complete treatment. The condition for amplification follows from the inequality \labelcref{eq:energy-djdm}.
+
+Send towards the hole a wave with dependence $\e^{-\ii\omega t+\ii m\phi}$, where $\omega>0$ is the frequency and the integer $m$ is the azimuthal number. (In this section $\omega$ is a wave frequency and not the angular velocity of the ZAMOs.) Its fluxes of angular momentum and energy are in the ratio $m/\omega$, as one sees by counting quanta with energy $\hbar\omega$ and angular momentum $\hbar m$ along the axis. Therefore the part of the wave that enters the hole changes its parameters by $\delta J=(m/\omega)\,\delta M$. Inserting this in \cref{eq:energy-djdm},
+\begin{equation}\label{eq:energy-sr}
+  \delta M\Bigl(1-\frac{m\,\OmH}\omega\Bigr)\ge0 .
+\end{equation}
+If $\omega>m\OmH$ the hole absorbs energy, as expected. If
+\begin{equation}\label{eq:energy-superradiance}
+  0<\omega<m\,\OmH
+\end{equation}
+the bracket is negative and $\delta M\le0$: the hole \emph{loses} energy, and by conservation of energy the scattered wave is stronger than the incoming one. This is \emph{superradiant scattering}, the wave analogue of the Penrose process. The derivation assumes that $\Mirr$ does not decrease, which for fields is the area theorem. It holds for scalar, electromagnetic and gravitational waves. Dirac fields do not satisfy the energy condition behind that theorem, and they show no superradiance.
+
+The amplification is small for most waves. Its largest values, for nearly extremal holes, are about $0.4\%$ for scalar waves, $4.4\%$ for electromagnetic waves and $138\%$ for gravitational waves with $l=m=2$ \cite{TeukolskyPress,Brito}. Press and Teukolsky \cite{PressTeukolsky} pointed out a spectacular variant. If the hole is surrounded by a mirror, the wave returns again and again and grows exponentially: a \emph{black-hole bomb}. A massive bosonic field provides its own mirror, because its mass keeps it bound to the hole. The condition for the instability is $\mu_{\mathrm b}c^2<m\hbar\OmH$. For a hole of $10\,\Msun$ with $a=0.9\,M$, $\hbar\OmH=4\times10^{-12}$~eV, so measuring the spins of stellar black holes tests the existence of extremely light particles that no accelerator could detect \cite{Brito}.
+
+\subsection{Magnetic fields: the Blandford--Znajek mechanism}
+
+The mechanism thought to matter most in nature is electromagnetic. The gas that falls into a black hole carries a magnetic field, and the field lines that thread the horizon are dragged by the rotation. In the ergosphere no field line can stay at rest. Blandford and Znajek \cite{BlandfordZnajek} showed that, if there is enough plasma to carry currents, the twisted field transports energy and angular momentum outwards along the field lines, at the expense of the rotation of the hole. If the surrounding gas collimates these lines, the outflow is a jet along the axis. The power scales as $P\propto\Phi^2\OmH^2$ for slow rotation, where $\Phi$ is the magnetic flux through the horizon. The condition for extraction is that the field lines rotate more slowly than the hole, $0<\Omega_F<\OmH$, which is the superradiance condition again, with $\omega/m$ replaced by $\Omega_F$. This mechanism is a leading explanation of the relativistic jets of active galaxies such as M87. It is supported by simulations, and it is still an active subject of research; it is not established observationally in the way the existence of the jets is.
+
+\begin{example}[The reservoir]\label{ex:energy-reservoir}
+For $a=0.9\,M$, \cref{eq:energy-mirr-def} gives $\Mirr=0.847\,M$, so $15.3\%$ of the mass is rotational energy.
+\begin{itemize}
+  \item A hole of $10\,\Msun$ stores $1.53\,\Msun c^2=2.7\times10^{47}$~J. The Sun radiates about $1.2\times10^{44}$~J in ten billion years, two thousand times less.
+  \item A hole of $6.5\times10^9\,\Msun$ stores $1.8\times10^{56}$~J. If this energy were released at $10^{37}$~W, a power of the order attributed to strong jets, it would last for $6\times10^{11}$ years, some forty times the age of the universe.
+\end{itemize}
+The energy is there. The physical question is how fast the surroundings of the hole can extract it. The companion notebook \nb{05\_energy\_and\_thermodynamics} computes the irreducible mass and follows a sequence of Penrose processes.
+\end{example}
+
+\begin{summary}
+  \item The static limit $r_e=M+\sqrt{M^2-a^2\cos^2\theta}$ is where $\xi=\partial_t$ becomes null. The ergosphere is the region between it and the horizon. The two surfaces touch at the poles.
+  \item At fixed $r,\theta$ the angular velocity lies between $\Omega_-$ and $\Omega_+$. In the ergosphere $\Omega_->0$, and $\dd\phi/\dd\tau>0$ for every timelike curve.
+  \item The horizon rotates rigidly with $\OmH=a/(2Mr_+)$. Its generators are the orbits of the Killing vector $\chi=\xi+\OmH\psi$, which is null on the horizon.
+  \item In the ergosphere the conserved energy $E=-p_a\xi^a$ can be negative. A particle that splits there can send out a fragment with more energy than it had. For a parent falling from rest the gain is at most $20.7\%$.
+  \item Whatever enters the hole satisfies $\delta M\ge\OmH\,\delta J$. Equivalently, the irreducible mass $\Mirr^2=\frac12[M^2+\sqrt{M^4-J^2}]$ never decreases.
+  \item $M^2=\Mirr^2+J^2/4\Mirr^2$. The rotational energy $M-\Mirr$ is at most $29.3\%$ of the mass. Extracting all of it requires reversible steps.
+  \item Waves with $0<\omega<m\OmH$ are amplified (superradiance). Magnetic fields anchored in plasma are the most promising mechanism in astrophysics.
+\end{summary}
+
+% =============================================================================
+\section*{Exercises}\addcontentsline{toc}{section}{Exercises}\markright{\MakeUppercase{Exercises}}
+
+\begin{exercise}[Light at the static limit]\label{exr:energy-light}
+(a) Find the limits of $\Omega_\pm$ for $r\gg M$ and interpret them. (b) A lamp in the equatorial plane at $r=2M$ sends light in the directions $+\phi$ and $-\phi$. Show that initially the two rays have $\dd\phi/\dd t=2a/(4M^2+2a^2)$ and $0$, and evaluate the first for $a=0.96\,M$. (c) For the same spin, how do the two rays leave a lamp at $r=1.5\,M$?
+\end{exercise}
+
+\begin{exercise}[The static limit is not a horizon]\label{exr:energy-surface}
+Derive \cref{eq:energy-sl-normal} and show that on the static limit it is equal to $a^2\sin^2\theta\,\bigl[1+a^2\cos^2\theta/(M^2-a^2\cos^2\theta)\bigr]/\Sigma$. Conclude that the surface is timelike for $\theta\ne0,\pi$. What is the norm of the normal of the surface $r=r_+$?
+\end{exercise}
+
+\begin{exercise}[A black hole made by a merger]\label{exr:energy-remnant}
+The final black hole of GW150914 had $M\simeq62\,\Msun$ and $a\simeq0.67\,M$ \cite{GW150914}. Compute (a) the radii of the horizon and of the equatorial static limit in kilometres; (b) $\OmH$ and the number of turns per second; (c) the irreducible mass and the rotational energy in solar masses. Compare the last number with the energy radiated in the merger, $3\,\Msun c^2$.
+\end{exercise}
+
+\begin{exercise}[Massive fragments]\label{exr:energy-fragments}
+A particle of mass $\mu_0$ and energy $E_0$ ejects in the ergosphere a fragment of mass $\mu_1$, which has speed $v$ in the rest frame of the parent. (a) Show that the energy of the fragment is at least
+\[
+  E_1^{\min} = \frac{\mu_1}{\sqrt{1-v^2}}\Bigl[\frac{E_0}{\mu_0}-v\sqrt{\frac{E_0^2}{\mu_0^2}+g_{tt}}\,\Bigr] .
+\]
+(b) Show that $E_1<0$ requires $v>(1+\mu_0^2\,g_{tt}/E_0^2)^{-1/2}$. (c) Evaluate the smallest possible speed for a parent that falls from rest at infinity. (d) Evaluate it for a parent on the innermost stable circular orbit of an extremal hole, which lies at $r\to M$ and has $E_0=\mu_0/\sqrt3$.
+\end{exercise}
+
+\begin{exercise}[Negative energy means capture]\label{exr:energy-turning}
+In the equatorial plane, let $L<0$ and $r_+<r<2M$. (a) From $g_{tt}+2\Omega_-g_{t\phi}+\Omega_-^2g_{\phi\phi}=0$ show that
+\[
+  \dv{\Omega_-}{r} = -\frac1{\sqrt\Delta}\Bigl[\frac{M}{r^2}(1-a\Omega_-)^2-r\,\Omega_-^2\Bigr] ,
+\]
+and that this is negative if $\Omega_-<\sqrt M/(r^{3/2}+a\sqrt M)$, the angular velocity of a circular orbit. (b) Check numerically that the condition holds in the ergosphere, and that $\alpha^2$ increases with $r$. (c) Deduce that $\dd V_L/\dd r>0$ in the ergosphere. What does this imply for a particle with $E<0$?
+\end{exercise}
+
+\begin{exercise}[Extracting energy from a charged hole]\label{exr:energy-charged}
+A radially moving particle of mass $\mu$ and charge $e$ near a Reissner--Nordstr\"om hole has the conserved energy $E=\mu f\,\dot t+eQ/r$. (a) Show that a particle that crosses the horizon has $E\ge eQ/r_+$. (b) Write the limiting case as $\dd M=(Q/r_+)\,\dd Q$ and show that $r_+$ is constant along these transformations. (c) With $\Mirr=r_+/2$, derive \cref{eq:energy-cr} for $J=0$ and find the largest fraction of the mass that can be extracted.
+\end{exercise}
+
+\begin{exercise}[Which waves are amplified?]\label{exr:energy-sr}
+A hole has $M=10\,\Msun$ and $a=0.9\,M$. (a) Below which frequency (in Hz) are gravitational waves with $m=2$ amplified? (b) Compare the reduced wavelength $c/\omega$ at the threshold with $GM/c^2$. (c) Interstellar gas with $0.03$ electrons per cm$^3$ reflects electromagnetic waves below its plasma frequency, $1.6$~kHz. Can amplified electromagnetic waves with $m=1$ reach us? (d) For which boson masses, in eV, can the mode $m=1$ of a massive field be unstable?
+\end{exercise}
+
+\begin{exercise}[Coding: many small Penrose steps]\label{exr:energy-steps}
+Start with $M=1$ and $a=0.96$. In each step the hole absorbs a photon with $E_1=-\epsilon$, $\epsilon=10^{-4}$, emitted along $-\phi$ in the equatorial plane at $r=r_++x\,(2M-r_+)$, so that $L_1=E_1/\Omega_-(r)$. Update $M$ and $J$ and repeat while $J>0.05$. (a) Plot $M$ and $\Mirr$ against $J$ for $x=0.01$, $0.1$ and $0.5$. (b) How much energy is extracted in each case? Compare with the maximum. (c) Check that $\Mirr$ grows at every step. Repeat with $\epsilon=10^{-3}$ and $x=0.01$: in a few of the last steps $\Mirr$ decreases slightly. Which assumption has failed?
+\end{exercise}
