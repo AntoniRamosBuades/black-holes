@@ -19,7 +19,7 @@ Each chapter has learning objectives, worked examples, a summary and exercises. 
 | 📄 Manual (PDF) | [`manual/bh-manual.pdf`](manual/bh-manual.pdf) |
 | 🧮 Companion notebooks (Python) | [`notebooks/`](notebooks/) |
 | 🌐 Course page | https://antoniramosbuades.github.io/black-holes/ |
-| 🔖 DOI | *(assigned by Zenodo on first release)* |
+| 🔖 DOI | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25793166.svg)](https://doi.org/10.5281/zenodo.25793166) |
 
 ## Companion notebooks
 
@@ -46,7 +46,7 @@ Only standard LaTeX packages are used (TeX Live or MiKTeX). The figures in `manu
 
 See [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button), or cite as:
 
-> A. Ramos Buades, *Black Holes: an open course manual*, version 1.0, Universitat de les Illes Balears (2026). DOI: 10.5281/zenodo.XXXXXXX
+> A. Ramos Buades, *Black Holes: an open course manual*, version 1.0.1, Universitat de les Illes Balears (2026). DOI: 10.5281/zenodo.25793166
 
 ## Licence
 

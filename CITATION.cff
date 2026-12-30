@@ -7,12 +7,12 @@ authors:
     given-names: "Antoni"
     affiliation: "Departament de Física, Universitat de les Illes Balears"
     orcid: "https://orcid.org/0000-0002-6874-7421"
-version: "1.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 license: CC-BY-4.0
 repository-code: "https://github.com/antoniramosbuades/black-holes"
 url: "https://antoniramosbuades.github.io/black-holes/"
-# doi: "10.5281/zenodo.XXXXXXX"   # add the concept DOI after the first Zenodo release
+doi: "10.5281/zenodo.25793166"
 keywords:
   - black holes
   - general relativity
